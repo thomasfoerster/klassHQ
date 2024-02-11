@@ -1,5 +1,5 @@
 # Start local [127.0.0.1:8000](127.0.0.1:8000)
-    - db engine program start
+    - "dbngine" program start
     - php artisan serve
 
 # Reset to fresh DB
