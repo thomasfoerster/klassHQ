@@ -16,3 +16,9 @@ Livewire (Volt Class API) with Alpine
 
 # Backend and Frontend User-Auth with Laravel Breeze
 composer require laravel/breeze --dev
+
+# Database
+
+https://laravel.com/docs/10.x/migrations
+
+https://laravel.com/docs/10.x/eloquent-relationships
