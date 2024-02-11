@@ -1,10 +1,10 @@
 # Start local [127.0.0.1:8000](127.0.0.1:8000)
-    - "dbngine" program start
-    - php artisan serve
-    - npm run dev
+    "dbngine" program start
+    php artisan serve
+    npm run dev
 
-# Reset to fresh DB
-    - php artisan migrate:fresh
+# Reset to fresh DB & run seeders
+    php artisan migrate:fresh --seed
 
 # Cache clear
     php artisan optimize:clear
