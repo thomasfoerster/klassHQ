@@ -16,7 +16,8 @@ return new class extends Migration
             $table->uuid();
             $table->foreignId('company_id')->constrained();
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('email')->unique()->nullable();
+            $table->string('phone')->nullable();
             $table->timestamps();
         });
     }
