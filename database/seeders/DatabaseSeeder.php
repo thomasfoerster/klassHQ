@@ -17,5 +17,10 @@ class DatabaseSeeder extends Seeder
              'name' => 'Tom Teacher',
              'email' => 'post@bergcoder.de',
         ]);
+
+        $this->call([
+            CompanySeeder::class,
+            StudentSeeder::class,
+        ]);
     }
 }
