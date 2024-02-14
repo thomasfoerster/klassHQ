@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
+            $table->uuid();
             $table->foreignId('company_id')->constrained();
             $table->string('name');
             $table->string('email')->unique();
