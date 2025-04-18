@@ -3,12 +3,17 @@
 use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
+use function Livewire\Volt\layout;
 
-new #[Layout('layouts.guest')] class extends Component
+new class extends Component
 {
     public string $password = '';
+    
+    public function mount()
+    {
+        layout('layouts.guest');
+    }
 
     /**
      * Confirm the current user's password.

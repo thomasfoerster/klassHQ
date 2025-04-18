@@ -4,11 +4,15 @@ use App\Livewire\Actions\Logout;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
+use function Livewire\Volt\layout;
 
-new #[Layout('layouts.guest')] class extends Component
+new class extends Component
 {
+    public function mount()
+    {
+        layout('layouts.guest');
+    }
     /**
      * Send an email verification notification to the user.
      */
