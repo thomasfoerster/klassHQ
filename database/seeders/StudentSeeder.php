@@ -14,12 +14,34 @@ class StudentSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('students')->insert([
-            'uuid' => (string) Str::uuid(),
-            'company_id' => 1,
-            'name' => 'Max Student',
-            'email' => Str::random(10).'@example.com',
-            'phone' => '040-123456789',
-        ]);
+        $europeanAmericanNames = [
+            'Emma Johnson',
+            'Thomas Schmidt',
+            'Sophie Martin',
+            'Michael Williams',
+            'Anna Müller',
+            'David Garcia',
+            'Marie Dubois',
+            'James Smith',
+            'Laura Rossi',
+            'Alexander Brown'
+        ];
+        
+        foreach ($europeanAmericanNames as $name) {
+            $nameParts = explode(' ', $name);
+            $firstName = $nameParts[0];
+            $lastName = $nameParts[1];
+            $email = strtolower(substr($firstName, 0, 1) . $lastName) . '@klasshq.com';
+            
+            $phone = '+' . rand(30, 49) . ' ' . rand(100, 999) . ' ' . rand(1000000, 9999999);
+            
+            DB::table('students')->insert([
+                'uuid' => (string) Str::uuid(),
+                'company_id' => 1,
+                'name' => $name,
+                'email' => $email,
+                'phone' => $phone,
+            ]);
+        }
     }
 }
