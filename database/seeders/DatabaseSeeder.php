@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
              'name' => 'Tom Teacher',
              'email' => 'post@bergcoder.de',
-             'password' => Hash::make('password'),
+             'password' => Hash::make('geheim123'),
         ]);
 
         $this->call([
