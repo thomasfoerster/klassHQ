@@ -12,7 +12,7 @@ new class extends Component
     
     public function mount()
     {
-        layout('layouts.guest');
+        layout('components.layouts.guest');
     }
 
     /**

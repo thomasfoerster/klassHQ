@@ -11,7 +11,7 @@ new class extends Component
 {
     public function mount()
     {
-        layout('layouts.guest');
+        layout('components.layouts.guest');
     }
     /**
      * Send an email verification notification to the user.
