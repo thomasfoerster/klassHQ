@@ -15,7 +15,7 @@ class StudentSeeder extends Seeder
     public function run(): void
     {
         DB::table('students')->insert([
-            'uuid' => Str::uuid(),
+            'uuid' => (string) Str::uuid(),
             'company_id' => 1,
             'name' => 'Max Student',
             'email' => Str::random(10).'@example.com',
