@@ -13,7 +13,6 @@ new class extends Component
     {
         layout('layouts.guest');
     }
-{
     /**
      * Send an email verification notification to the user.
      */
