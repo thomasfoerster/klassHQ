@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\StudentsController;
+use App\Http\Controllers\TimetableController;
+use App\Http\Controllers\WaitingListController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,5 +26,12 @@ Route::view('dashboard', 'dashboard')
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/timetable', [TimetableController::class, 'index'])->name('timetable');
+    Route::get('/students', [StudentsController::class, 'index'])->name('students');
+    Route::get('/waiting-list', [WaitingListController::class, 'index'])->name('waiting-list');
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
+});
 
 require __DIR__.'/auth.php';
