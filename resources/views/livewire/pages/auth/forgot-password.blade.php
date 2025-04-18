@@ -1,12 +1,17 @@
 <?php
 
 use Illuminate\Support\Facades\Password;
-use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
+use function Livewire\Volt\layout;
 
-new #[Layout('layouts.guest')] class extends Component
+new class extends Component
 {
     public string $email = '';
+    
+    public function mount()
+    {
+        layout('layouts.guest');
+    }
 
     /**
      * Send a password reset link to the provided email address.

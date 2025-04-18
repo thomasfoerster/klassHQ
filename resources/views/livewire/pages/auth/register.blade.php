@@ -6,15 +6,20 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
-use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
+use function Livewire\Volt\layout;
 
-new #[Layout('layouts.guest')] class extends Component
+new class extends Component
 {
     public string $name = '';
     public string $email = '';
     public string $password = '';
     public string $password_confirmation = '';
+    
+    public function mount()
+    {
+        layout('layouts.guest');
+    }
 
     /**
      * Handle an incoming registration request.

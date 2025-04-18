@@ -3,12 +3,17 @@
 use App\Livewire\Forms\LoginForm;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Session;
-use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
+use function Livewire\Volt\layout;
 
-new #[Layout('layouts.guest')] class extends Component
+new class extends Component
 {
     public LoginForm $form;
+
+    public function mount()
+    {
+        layout('layouts.guest');
+    }
 
     /**
      * Handle an incoming authentication request.

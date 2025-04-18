@@ -6,11 +6,11 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
-use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
+use function Livewire\Volt\layout;
 
-new #[Layout('layouts.guest')] class extends Component
+new class extends Component
 {
     #[Locked]
     public string $token = '';
@@ -23,6 +23,8 @@ new #[Layout('layouts.guest')] class extends Component
      */
     public function mount(string $token): void
     {
+        layout('layouts.guest');
+        
         $this->token = $token;
 
         $this->email = request()->string('email');
