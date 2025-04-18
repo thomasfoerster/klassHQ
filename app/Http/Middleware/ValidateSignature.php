@@ -19,4 +19,11 @@ class ValidateSignature extends Middleware
         // 'utm_source',
         // 'utm_term',
     ];
+    
+    /**
+     * Specify if the signature is using temporary signing.
+     *
+     * @var bool
+     */
+    protected $temporary = true;
 }
