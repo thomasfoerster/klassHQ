@@ -30,6 +30,7 @@ Route::view('profile', 'profile')
 Route::middleware(['auth'])->group(function () {
     Route::get('/timetable', [TimetableController::class, 'index'])->name('timetable');
     Route::get('/students', [StudentsController::class, 'index'])->name('students');
+    Route::get('/students/{uuid}', [StudentsController::class, 'show'])->name('students.show');
     Route::get('/waiting-list', [WaitingListController::class, 'index'])->name('waiting-list');
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
 });
