@@ -67,4 +67,47 @@ class InventoryTest extends TestCase
 
         $this->assertInstanceOf(Company::class, $inventory->company);
     }
+
+    public function test_inventory_can_be_created(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+        $this->actingAs($user);
+
+        $response = $this->post(route('inventory.store'), [
+            'name' => 'New Inventory Item',
+            'description' => 'New Description',
+        ]);
+
+        $response->assertRedirect(route('inventory.index'));
+        $response->assertSessionHas('success', 'Inventory item created successfully.');
+        
+        $this->assertDatabaseHas('inventories', [
+            'company_id' => $company->id,
+            'name' => 'New Inventory Item',
+            'description' => 'New Description',
+        ]);
+    }
+
+    public function test_inventory_requires_name(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+        $this->actingAs($user);
+
+        $response = $this->post(route('inventory.store'), [
+            'description' => 'New Description',
+        ]);
+
+        $response->assertSessionHasErrors('name');
+        $this->assertDatabaseMissing('inventories', [
+            'description' => 'New Description',
+        ]);
+    }
 }
