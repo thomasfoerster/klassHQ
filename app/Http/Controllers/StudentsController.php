@@ -66,7 +66,7 @@ class StudentsController extends Controller
             ->where('company_id', $company->id)
             ->firstOrFail();
 
-        $guardians = $student->guardians;
+        $guardians = $student->guardians->sortBy('name');
 
         $attendanceRecords = $student->attendances()
             ->orderBy('date', 'desc')
