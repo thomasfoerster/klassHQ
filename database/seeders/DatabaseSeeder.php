@@ -25,6 +25,8 @@ class DatabaseSeeder extends Seeder
             StudentSeeder::class,
             GuardianSeeder::class,
             StudentAttendanceSeeder::class,
+            InventorySeeder::class,
+            StudentInventoryLendingSeeder::class,
         ]);
     }
 }
