@@ -23,6 +23,39 @@ class StudentsController extends Controller
     }
     
     /**
+     * Store a newly created student in storage.
+     */
+    public function store(Request $request)
+    {
+        $company = Auth::user()->company;
+        
+        $validated = $request->validate([
+            'name' => 'required|string|min:3',
+            'email' => 'required|email|unique:students,email',
+            'phone' => 'nullable|string',
+            'street' => 'nullable|string',
+            'zipcode' => 'nullable|string',
+            'city' => 'nullable|string',
+            'countryCode' => 'nullable|string|size:2',
+        ]);
+        
+        $student = new Student();
+        $student->uuid = \Illuminate\Support\Str::uuid();
+        $student->company_id = $company->id;
+        $student->name = $validated['name'];
+        $student->email = $validated['email'];
+        $student->phone = $validated['phone'] ?? null;
+        $student->street = $validated['street'] ?? null;
+        $student->zipcode = $validated['zipcode'] ?? null;
+        $student->city = $validated['city'] ?? null;
+        $student->countryCode = $validated['countryCode'] ?? 'DE';
+        $student->save();
+        
+        return redirect()->route('students')
+            ->with('success', 'Student created successfully.');
+    }
+    
+    /**
      * Display the specified student.
      */
     public function show(string $uuid)
