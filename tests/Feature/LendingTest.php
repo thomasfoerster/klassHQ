@@ -15,7 +15,7 @@ class LendingTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_lending_create_page_can_be_rendered(): void
+    public function test_inventory_and_student_pages_have_lending_modals(): void
     {
         $user = User::factory()->create();
         $company = Company::create([
@@ -24,9 +24,28 @@ class LendingTest extends TestCase
         ]);
         $this->actingAs($user);
 
-        $response = $this->get(route('lendings.create'));
+        $inventory = Inventory::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
+            'name' => 'Test Inventory',
+            'description' => 'Test Description',
+        ]);
 
-        $response->assertStatus(200);
+        $student = Student::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
+            'name' => 'Test Student',
+            'email' => 'test@example.com',
+            'phone' => '123456789',
+        ]);
+
+        $inventoryResponse = $this->get(route('inventory.show', $inventory->uuid));
+        $studentResponse = $this->get(route('students.show', $student->uuid));
+
+        $inventoryResponse->assertStatus(200);
+        $inventoryResponse->assertSee('add-lending-modal');
+        $studentResponse->assertStatus(200);
+        $studentResponse->assertSee('add-lending-modal');
     }
 
     public function test_lending_can_be_created(): void
