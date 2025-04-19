@@ -7,6 +7,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Student extends Model
 {
+    protected $fillable = [
+        'uuid',
+        'company_id',
+        'name',
+        'email',
+        'phone',
+        'street',
+        'zipcode',
+        'city',
+        'countryCode',
+    ];
+
     /**
      * Get the company teaching the student.
      */
@@ -15,4 +27,11 @@ class Student extends Model
         return $this->belongsTo(Company::class);
     }
 
+    /**
+     * Get the guardians for the student.
+     */
+    public function guardians()
+    {
+        return $this->hasMany(Guardian::class);
+    }
 }

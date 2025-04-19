@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CompanySeeder::class,
             StudentSeeder::class,
+            GuardianSeeder::class,
         ]);
     }
 }

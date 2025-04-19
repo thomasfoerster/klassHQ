@@ -41,6 +41,10 @@ class StudentSeeder extends Seeder
                 'name' => $name,
                 'email' => $email,
                 'phone' => $phone,
+                'street' => 'Street ' . rand(1, 100),
+                'zipcode' => rand(10000, 99999),
+                'city' => ['Berlin', 'Munich', 'Hamburg', 'Frankfurt', 'Cologne'][rand(0, 4)],
+                'countryCode' => 'DE',
             ]);
         }
     }
