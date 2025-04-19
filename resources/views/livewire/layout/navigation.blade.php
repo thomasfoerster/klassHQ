@@ -43,7 +43,7 @@ new class extends Component
                     <x-nav-link :href="route('timetable')" :active="request()->routeIs('timetable')" wire:navigate>
                         {{ __('Timetable') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('students')" :active="request()->routeIs('students')" wire:navigate>
+                    <x-nav-link :href="route('students')" :active="request()->routeIs('students') || request()->routeIs('students.show')" wire:navigate>
                         {{ __('Students') }}
                     </x-nav-link>
                     <x-nav-link :href="route('waiting-list')" :active="request()->routeIs('waiting-list')" wire:navigate>
@@ -110,7 +110,7 @@ new class extends Component
             <x-responsive-nav-link :href="route('timetable')" :active="request()->routeIs('timetable')" wire:navigate>
                 {{ __('Timetable') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('students')" :active="request()->routeIs('students')" wire:navigate>
+            <x-responsive-nav-link :href="route('students')" :active="request()->routeIs('students') || request()->routeIs('students.show')" wire:navigate>
                 {{ __('Students') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('waiting-list')" :active="request()->routeIs('waiting-list')" wire:navigate>
