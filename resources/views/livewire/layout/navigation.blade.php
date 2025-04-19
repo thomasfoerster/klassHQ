@@ -49,7 +49,7 @@ new class extends Component
                     <x-nav-link :href="route('waiting-list')" :active="request()->routeIs('waiting-list')" wire:navigate>
                         {{ __('Waiting list') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('inventory')" :active="request()->routeIs('inventory')" wire:navigate>
+                    <x-nav-link :href="route('inventory.index')" :active="request()->routeIs('inventory.index') || request()->routeIs('inventory.show')" wire:navigate>
                         {{ __('Inventory') }}
                     </x-nav-link>
                 </div>
@@ -116,7 +116,7 @@ new class extends Component
             <x-responsive-nav-link :href="route('waiting-list')" :active="request()->routeIs('waiting-list')" wire:navigate>
                 {{ __('Waiting list') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('inventory')" :active="request()->routeIs('inventory')" wire:navigate>
+            <x-responsive-nav-link :href="route('inventory.index')" :active="request()->routeIs('inventory.index') || request()->routeIs('inventory.show')" wire:navigate>
                 {{ __('Inventory') }}
             </x-responsive-nav-link>
         </div>

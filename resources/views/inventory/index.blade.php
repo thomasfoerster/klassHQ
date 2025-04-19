@@ -19,11 +19,11 @@
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
                             @foreach ($inventories as $inventory)
-                                <tr>
+                                <tr class="hover:bg-gray-100 cursor-pointer" onclick="window.location='{{ route('inventory.show', $inventory->uuid) }}'">
                                     <td class="px-6 py-4 whitespace-nowrap">{{ $inventory->name }}</td>
                                     <td class="px-6 py-4">{{ $inventory->description }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                        <a href="{{ route('inventory.show', $inventory->uuid) }}" class="text-indigo-600 hover:text-indigo-900">View</a>
+                                        <a href="{{ route('inventory.show', $inventory->uuid) }}" class="text-indigo-600 hover:text-indigo-900" onclick="event.stopPropagation()">View</a>
                                     </td>
                                 </tr>
                             @endforeach
