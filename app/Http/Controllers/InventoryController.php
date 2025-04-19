@@ -120,4 +120,23 @@ class InventoryController extends Controller
         return redirect()->route('inventory.show', $inventory->uuid)
             ->with('success', 'Lending created successfully.');
     }
+
+    /**
+     * Remove the specified inventory item from storage.
+     */
+    public function destroy(string $uuid)
+    {
+        $company = Auth::user()->company;
+        
+        $inventory = Inventory::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->firstOrFail();
+        
+        $inventory->lendings()->delete();
+        
+        $inventory->delete();
+
+        return redirect()->route('inventory.index')
+            ->with('success', 'Inventory item deleted successfully.');
+    }
 }
