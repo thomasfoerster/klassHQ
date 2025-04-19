@@ -63,6 +63,30 @@ class InventoryController extends Controller
             
         return view('inventory.show', compact('inventory', 'lendings'));
     }
+    
+    /**
+     * Update the specified inventory in storage.
+     */
+    public function update(Request $request, string $uuid)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $company = Auth::user()->company;
+        
+        $inventory = Inventory::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->firstOrFail();
+            
+        $inventory->name = $validated['name'];
+        $inventory->description = $validated['description'] ?? null;
+        $inventory->save();
+
+        return redirect()->route('inventory.show', $inventory->uuid)
+            ->with('success', 'Inventory item updated successfully.');
+    }
 
 
     /**

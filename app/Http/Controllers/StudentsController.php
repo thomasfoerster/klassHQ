@@ -104,6 +104,40 @@ class StudentsController extends Controller
     }
 
     /**
+     * Update the specified student in storage.
+     */
+    public function update(Request $request, string $uuid)
+    {
+        $company = Auth::user()->company;
+
+        $student = Student::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'name' => 'required|string|min:3',
+            'email' => 'required|email|unique:students,email,' . $student->id,
+            'phone' => 'nullable|string',
+            'street' => 'nullable|string',
+            'zipcode' => 'nullable|string',
+            'city' => 'nullable|string',
+            'countryCode' => 'nullable|string|size:2',
+        ]);
+
+        $student->name = $validated['name'];
+        $student->email = $validated['email'];
+        $student->phone = $validated['phone'] ?? null;
+        $student->street = $validated['street'] ?? null;
+        $student->zipcode = $validated['zipcode'] ?? null;
+        $student->city = $validated['city'] ?? null;
+        $student->countryCode = $validated['countryCode'] ?? 'DE';
+        $student->save();
+
+        return redirect()->route('students.show', $student->uuid)
+            ->with('success', 'Student updated successfully.');
+    }
+
+    /**
      * Remove the specified student from storage.
      */
     public function destroy(string $uuid)
