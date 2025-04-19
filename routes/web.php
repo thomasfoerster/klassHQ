@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/students', [StudentsController::class, 'index'])->name('students');
     Route::post('/students', [StudentsController::class, 'store'])->name('students.store');
     Route::get('/students/{uuid}', [StudentsController::class, 'show'])->name('students.show');
+    Route::put('/students/{uuid}', [StudentsController::class, 'update'])->name('students.update');
     Route::delete('/students/{uuid}', [StudentsController::class, 'destroy'])->name('students.destroy');
     Route::post('/students/{uuid}/attendance', [StudentsController::class, 'storeAttendance'])->name('students.attendance.store');
     Route::post('/students/{uuid}/guardians', [GuardiansController::class, 'store'])->name('guardians.store');
@@ -41,6 +42,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
     Route::get('/inventory/{uuid}', [InventoryController::class, 'show'])->name('inventory.show');
+    Route::put('/inventory/{uuid}', [InventoryController::class, 'update'])->name('inventory.update');
     Route::post('/lendings', [InventoryController::class, 'storeLending'])->name('lendings.store');
 });
 
