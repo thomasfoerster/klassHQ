@@ -16,19 +16,19 @@ class StudentsController extends Controller
     public function index()
     {
         $company = Auth::user()->company;
-        
-        $students = Student::where('company_id', $company->id)->get();
-        
+
+        $students = Student::where('company_id', $company->id)->get()->sortBy('name');
+
         return view('students.index', compact('students'));
     }
-    
+
     /**
      * Store a newly created student in storage.
      */
     public function store(Request $request)
     {
         $company = Auth::user()->company;
-        
+
         $validated = $request->validate([
             'name' => 'required|string|min:3',
             'email' => 'required|email|unique:students,email',
@@ -38,7 +38,7 @@ class StudentsController extends Controller
             'city' => 'nullable|string',
             'countryCode' => 'nullable|string|size:2',
         ]);
-        
+
         $student = new Student();
         $student->uuid = \Illuminate\Support\Str::uuid();
         $student->company_id = $company->id;
@@ -50,45 +50,45 @@ class StudentsController extends Controller
         $student->city = $validated['city'] ?? null;
         $student->countryCode = $validated['countryCode'] ?? 'DE';
         $student->save();
-        
+
         return redirect()->route('students')
             ->with('success', 'Student created successfully.');
     }
-    
+
     /**
      * Display the specified student.
      */
     public function show(string $uuid)
     {
         $company = Auth::user()->company;
-        
+
         $student = Student::where('uuid', $uuid)
             ->where('company_id', $company->id)
             ->firstOrFail();
-            
+
         $guardians = $student->guardians;
-        
+
         $attendanceRecords = $student->attendances()
             ->orderBy('date', 'desc')
             ->orderBy('time', 'desc')
             ->get();
-        
+
         $hours = [];
         for ($i = 0; $i < 24; $i++) {
             $hours[$i] = sprintf('%02d', $i);
         }
-        
+
         $minutes = [];
         for ($i = 0; $i <= 55; $i += 5) {
             $minutes[$i] = sprintf('%02d', $i);
         }
-        
+
         $currentHour = (int)now()->format('H');
         $currentMinute = (int)(floor(now()->format('i') / 5) * 5);
-        
+
         return view('students.show', compact(
-            'student', 
-            'guardians', 
+            'student',
+            'guardians',
             'attendanceRecords',
             'hours',
             'minutes',
@@ -96,38 +96,38 @@ class StudentsController extends Controller
             'currentMinute'
         ));
     }
-    
+
     /**
      * Remove the specified student from storage.
      */
     public function destroy(string $uuid)
     {
         $company = Auth::user()->company;
-        
+
         $student = Student::where('uuid', $uuid)
             ->where('company_id', $company->id)
             ->firstOrFail();
-        
+
         $student->guardians()->delete();
         $student->attendances()->delete();
-        
+
         $student->delete();
-        
+
         return redirect()->route('students')
             ->with('success', 'Student and all related data deleted successfully.');
     }
-    
+
     /**
      * Store a new attendance record for a student.
      */
     public function storeAttendance(Request $request, string $uuid)
     {
         $company = Auth::user()->company;
-        
+
         $student = Student::where('uuid', $uuid)
             ->where('company_id', $company->id)
             ->firstOrFail();
-        
+
         $validator = Validator::make($request->all(), [
             'date' => 'required|date',
             'hour' => 'required|integer|between:0,23',
@@ -135,16 +135,16 @@ class StudentsController extends Controller
             'status' => 'required|in:attended,excused,unexcused',
             'notes' => 'nullable|string|max:1000',
         ]);
-        
+
         if ($validator->fails()) {
             return redirect()
                 ->route('students.show', $uuid)
                 ->withErrors($validator)
                 ->withInput();
         }
-        
+
         $time = sprintf('%02d:%02d:00', $request->hour, $request->minute);
-        
+
         StudentAttendance::create([
             'student_id' => $student->id,
             'date' => $request->date,
@@ -152,7 +152,7 @@ class StudentsController extends Controller
             'status' => $request->status,
             'notes' => $request->notes,
         ]);
-        
+
         return redirect()
             ->route('students.show', $uuid)
             ->with('success', 'Attendance record created successfully.');
