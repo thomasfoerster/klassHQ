@@ -244,4 +244,100 @@ class StudentsTest extends TestCase
             'student_id' => $student->id,
         ]);
     }
+    
+    /**
+     * Test that a new student can be created.
+     */
+    public function test_new_student_can_be_created(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->post(route('students.store'), [
+                'name' => 'New Test Student',
+                'email' => 'newstudent@klasshq.com',
+                'phone' => '123-456-7890',
+                'street' => '123 Test St',
+                'zipcode' => '12345',
+                'city' => 'Test City',
+                'countryCode' => 'DE',
+            ]);
+
+        $response->assertRedirect(route('students'));
+        $response->assertSessionHas('success');
+
+        $this->assertDatabaseHas('students', [
+            'name' => 'New Test Student',
+            'email' => 'newstudent@klasshq.com',
+            'company_id' => $company->id,
+        ]);
+    }
+    
+    /**
+     * Test that student creation validation works.
+     */
+    public function test_student_creation_validation(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->post(route('students.store'), [
+                'name' => 'Ab',  // Less than 3 characters
+                'email' => 'valid@klasshq.com',
+            ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasErrors('name');
+        
+        $response = $this
+            ->actingAs($user)
+            ->post(route('students.store'), [
+                'name' => 'Valid Name',
+                'email' => 'invalid-email',  // Not a valid email format
+            ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasErrors('email');
+        
+        $existingStudent = Student::factory()->create([
+            'company_id' => $company->id,
+            'email' => 'existing@klasshq.com',
+        ]);
+        
+        $response = $this
+            ->actingAs($user)
+            ->post(route('students.store'), [
+                'name' => 'Another Student',
+                'email' => 'existing@klasshq.com',  // Already exists
+            ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasErrors('email');
+    }
+    
+    /**
+     * Test that the add student button is visible on the students list page.
+     */
+    public function test_add_student_button_is_visible(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->get(route('students'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Add Student');
+    }
 }
