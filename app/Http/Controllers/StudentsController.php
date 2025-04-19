@@ -98,6 +98,26 @@ class StudentsController extends Controller
     }
     
     /**
+     * Remove the specified student from storage.
+     */
+    public function destroy(string $uuid)
+    {
+        $company = Auth::user()->company;
+        
+        $student = Student::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->firstOrFail();
+        
+        $student->guardians()->delete();
+        $student->attendances()->delete();
+        
+        $student->delete();
+        
+        return redirect()->route('students')
+            ->with('success', 'Student and all related data deleted successfully.');
+    }
+    
+    /**
      * Store a new attendance record for a student.
      */
     public function storeAttendance(Request $request, string $uuid)

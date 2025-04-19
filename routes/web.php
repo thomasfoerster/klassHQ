@@ -32,7 +32,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/students', [StudentsController::class, 'index'])->name('students');
     Route::post('/students', [StudentsController::class, 'store'])->name('students.store');
     Route::get('/students/{uuid}', [StudentsController::class, 'show'])->name('students.show');
+    Route::delete('/students/{uuid}', [StudentsController::class, 'destroy'])->name('students.destroy');
     Route::post('/students/{uuid}/attendance', [StudentsController::class, 'storeAttendance'])->name('students.attendance.store');
+    Route::post('/students/{uuid}/guardians', [GuardiansController::class, 'store'])->name('guardians.store');
+    Route::delete('/students/{studentUuid}/guardians/{guardianUuid}', [GuardiansController::class, 'destroy'])->name('guardians.destroy');
     Route::get('/waiting-list', [WaitingListController::class, 'index'])->name('waiting-list');
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
 });
