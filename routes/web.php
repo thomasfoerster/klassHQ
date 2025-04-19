@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GuardiansController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\StudentsController;
 use App\Http\Controllers\TimetableController;
