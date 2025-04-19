@@ -16,15 +16,15 @@ class GuardianSeeder extends Seeder
     {
         $studentIds = DB::table('students')->pluck('id')->toArray();
         $companyId = DB::table('companies')->first()->id;
-        
+
         foreach ($studentIds as $studentId) {
             $guardianCount = rand(1, 2);
-            
+
             for ($i = 0; $i < $guardianCount; $i++) {
                 $firstName = ['John', 'Maria', 'Peter', 'Anna', 'Michael', 'Sarah', 'Thomas', 'Laura'][rand(0, 7)];
                 $lastName = ['Schmidt', 'Müller', 'Johnson', 'Smith', 'Garcia', 'Brown', 'Martin', 'Rossi'][rand(0, 7)];
                 $name = $firstName . ' ' . $lastName;
-                
+
                 DB::table('guardians')->insert([
                     'uuid' => (string) Str::uuid(),
                     'company_id' => $companyId,
@@ -36,8 +36,7 @@ class GuardianSeeder extends Seeder
                     'zipcode' => rand(10000, 99999),
                     'city' => ['Berlin', 'Munich', 'Hamburg', 'Frankfurt', 'Cologne'][rand(0, 4)],
                     'countryCode' => 'DE',
-                    'created_at' => now(),
-                    'updated_at' => now(),
+                    'created_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
                 ]);
             }
         }
