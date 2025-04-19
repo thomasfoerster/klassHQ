@@ -46,20 +46,35 @@
                             <!-- Attendance Form -->
                             <div class="mb-6 p-4 bg-gray-50 rounded-lg">
                                 <h3 class="text-md font-medium mb-3">Record New Attendance</h3>
-                                <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <form action="{{ route('students.attendance.store', $student->uuid) }}" method="POST" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                    @csrf
                                     <div>
                                         <label for="date" class="block text-sm font-medium text-gray-700">Date</label>
-                                        <input type="date" id="date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                        <input type="date" id="date" name="date" value="{{ date('Y-m-d') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                                     </div>
-                                    <div>
-                                        <label for="time" class="block text-sm font-medium text-gray-700">Time</label>
-                                        <input type="time" id="time" name="time" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label for="hour" class="block text-sm font-medium text-gray-700">Hour</label>
+                                            <select id="hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                                @foreach($hours as $hour)
+                                                    <option value="{{ $loop->index }}" {{ $loop->index == $currentHour ? 'selected' : '' }}>{{ $hour }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="minute" class="block text-sm font-medium text-gray-700">Minute</label>
+                                            <select id="minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                                @foreach($minutes as $minute)
+                                                    <option value="{{ $loop->index * 5 }}" {{ $loop->index * 5 == $currentMinute ? 'selected' : '' }}>{{ $minute }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
                                     <div>
                                         <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
                                         <select id="status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                                             <option value="attended">Attended</option>
-                                            <option value="canceled">Canceled</option>
+                                            <option value="excused">Excused</option>
                                             <option value="unexcused">Unexcused</option>
                                         </select>
                                     </div>
@@ -88,21 +103,41 @@
                                         </tr>
                                     </thead>
                                     <tbody class="bg-white divide-y divide-gray-200">
-                                        @foreach($attendanceRecords as $record)
-                                            <tr class="{{ $record['status'] === 'attended' ? 'bg-green-50' : ($record['status'] === 'unexcused' ? 'bg-red-50' : 'bg-yellow-50') }}">
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $record['date'] }}</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $record['time'] }}</td>
+                                        @forelse($attendanceRecords as $record)
+                                            <tr class="{{ $record->status === 'attended' ? 'bg-green-50' : ($record->status === 'unexcused' ? 'bg-red-50' : 'bg-yellow-50') }}">
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $record->date->format('Y-m-d') }}</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $record->time->format('H:i') }}</td>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $record['status'] === 'attended' ? 'bg-green-100 text-green-800' : ($record['status'] === 'unexcused' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">
-                                                        {{ ucfirst($record['status']) }}
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $record->status === 'attended' ? 'bg-green-100 text-green-800' : ($record->status === 'unexcused' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">
+                                                        {{ ucfirst($record->status) }}
                                                     </span>
                                                 </td>
-                                                <td class="px-6 py-4 text-sm">{{ $record['notes'] }}</td>
+                                                <td class="px-6 py-4 text-sm">{{ $record->notes }}</td>
                                             </tr>
-                                        @endforeach
+                                        @empty
+                                            <tr>
+                                                <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">No attendance records found.</td>
+                                            </tr>
+                                        @endforelse
                                     </tbody>
                                 </table>
                             </div>
+                            
+                            @if(session('success'))
+                                <div class="mt-4 p-4 bg-green-50 text-green-800 rounded-md">
+                                    {{ session('success') }}
+                                </div>
+                            @endif
+                            
+                            @if($errors->any())
+                                <div class="mt-4 p-4 bg-red-50 text-red-800 rounded-md">
+                                    <ul class="list-disc pl-5">
+                                        @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
