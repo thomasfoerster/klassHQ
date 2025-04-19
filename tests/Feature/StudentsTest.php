@@ -340,4 +340,143 @@ class StudentsTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Add Student');
     }
+
+    /**
+     * Test that a student can be updated.
+     */
+    public function test_student_can_be_updated(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $student = Student::factory()->create([
+            'company_id' => $company->id,
+            'name' => 'Original Name',
+            'email' => 'original@example.com',
+            'phone' => '123-456-7890',
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->put(route('students.update', $student->uuid), [
+                'name' => 'Updated Name',
+                'email' => 'updated@example.com',
+                'phone' => '987-654-3210',
+                'street' => '123 Updated St',
+                'zipcode' => '54321',
+                'city' => 'Updated City',
+                'countryCode' => 'US',
+            ]);
+
+        $response->assertRedirect(route('students.show', $student->uuid));
+        $response->assertSessionHas('success', 'Student updated successfully.');
+
+        $this->assertDatabaseHas('students', [
+            'id' => $student->id,
+            'name' => 'Updated Name',
+            'email' => 'updated@example.com',
+            'phone' => '987-654-3210',
+            'street' => '123 Updated St',
+            'zipcode' => '54321',
+            'city' => 'Updated City',
+            'countryCode' => 'US',
+        ]);
+    }
+
+    /**
+     * Test that student update validation works.
+     */
+    public function test_student_update_validation(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $student = Student::factory()->create([
+            'company_id' => $company->id,
+            'name' => 'Original Name',
+            'email' => 'original@example.com',
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->put(route('students.update', $student->uuid), [
+                'name' => 'Ab', // Less than 3 characters
+                'email' => 'updated@example.com',
+            ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasErrors('name');
+        
+        $response = $this
+            ->actingAs($user)
+            ->put(route('students.update', $student->uuid), [
+                'name' => 'Valid Name',
+                'email' => 'invalid-email', // Not a valid email format
+            ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasErrors('email');
+        
+        $anotherStudent = Student::factory()->create([
+            'company_id' => $company->id,
+            'email' => 'another@example.com',
+        ]);
+        
+        $response = $this
+            ->actingAs($user)
+            ->put(route('students.update', $student->uuid), [
+                'name' => 'Valid Name',
+                'email' => 'another@example.com', // Already exists for another student
+            ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasErrors('email');
+        
+        $this->assertDatabaseHas('students', [
+            'id' => $student->id,
+            'name' => 'Original Name',
+            'email' => 'original@example.com',
+        ]);
+    }
+
+    /**
+     * Test that a user cannot update a student from another company.
+     */
+    public function test_user_cannot_update_student_from_another_company(): void
+    {
+        $user1 = User::factory()->create();
+        $company1 = Company::factory()->create([
+            'user_id' => $user1->id,
+        ]);
+
+        $user2 = User::factory()->create();
+        $company2 = Company::factory()->create([
+            'user_id' => $user2->id,
+        ]);
+
+        $student = Student::factory()->create([
+            'company_id' => $company2->id,
+            'name' => 'Original Name',
+            'email' => 'original@example.com',
+        ]);
+
+        $response = $this
+            ->actingAs($user1)
+            ->put(route('students.update', $student->uuid), [
+                'name' => 'Updated Name',
+                'email' => 'updated@example.com',
+            ]);
+
+        $response->assertStatus(404);
+        
+        $this->assertDatabaseHas('students', [
+            'id' => $student->id,
+            'name' => 'Original Name',
+            'email' => 'original@example.com',
+        ]);
+    }
 }

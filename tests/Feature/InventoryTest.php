@@ -110,4 +110,100 @@ class InventoryTest extends TestCase
             'description' => 'New Description',
         ]);
     }
+
+    public function test_inventory_can_be_updated(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+        $this->actingAs($user);
+
+        $inventory = Inventory::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
+            'name' => 'Original Name',
+            'description' => 'Original Description',
+        ]);
+
+        $response = $this->put(route('inventory.update', $inventory->uuid), [
+            'name' => 'Updated Name',
+            'description' => 'Updated Description',
+        ]);
+
+        $response->assertRedirect(route('inventory.show', $inventory->uuid));
+        $response->assertSessionHas('success', 'Inventory item updated successfully.');
+        
+        $this->assertDatabaseHas('inventories', [
+            'id' => $inventory->id,
+            'name' => 'Updated Name',
+            'description' => 'Updated Description',
+        ]);
+    }
+
+    public function test_inventory_update_requires_name(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+        $this->actingAs($user);
+
+        $inventory = Inventory::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
+            'name' => 'Original Name',
+            'description' => 'Original Description',
+        ]);
+
+        $response = $this->put(route('inventory.update', $inventory->uuid), [
+            'name' => '',
+            'description' => 'Updated Description',
+        ]);
+
+        $response->assertSessionHasErrors('name');
+        $this->assertDatabaseHas('inventories', [
+            'id' => $inventory->id,
+            'name' => 'Original Name',
+            'description' => 'Original Description',
+        ]);
+    }
+
+    public function test_user_cannot_update_inventory_from_another_company(): void
+    {
+        $user1 = User::factory()->create();
+        $company1 = Company::create([
+            'user_id' => $user1->id,
+            'name' => 'Company 1',
+        ]);
+
+        $user2 = User::factory()->create();
+        $company2 = Company::create([
+            'user_id' => $user2->id,
+            'name' => 'Company 2',
+        ]);
+        
+        $inventory = Inventory::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company2->id,
+            'name' => 'Original Name',
+            'description' => 'Original Description',
+        ]);
+
+        $this->actingAs($user1);
+
+        $response = $this->put(route('inventory.update', $inventory->uuid), [
+            'name' => 'Updated Name',
+            'description' => 'Updated Description',
+        ]);
+
+        $response->assertStatus(404);
+        $this->assertDatabaseHas('inventories', [
+            'id' => $inventory->id,
+            'name' => 'Original Name',
+            'description' => 'Original Description',
+        ]);
+    }
 }
