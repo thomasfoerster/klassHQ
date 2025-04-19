@@ -41,32 +41,6 @@ class InventoryController extends Controller
         return view('inventory.show', compact('inventory', 'lendings'));
     }
 
-    /**
-     * Show the form for creating a new lending.
-     */
-    public function createLending(Request $request, string $inventoryUuid = null, string $studentUuid = null)
-    {
-        $company = Auth::user()->company;
-        
-        $inventory = null;
-        if ($inventoryUuid) {
-            $inventory = Inventory::where('uuid', $inventoryUuid)
-                ->where('company_id', $company->id)
-                ->firstOrFail();
-        }
-        
-        $student = null;
-        if ($studentUuid) {
-            $student = Student::where('uuid', $studentUuid)
-                ->where('company_id', $company->id)
-                ->firstOrFail();
-        }
-        
-        $inventories = Inventory::where('company_id', $company->id)->orderBy('name')->get();
-        $students = Student::where('company_id', $company->id)->orderBy('name')->get();
-        
-        return view('lendings.create', compact('inventories', 'students', 'inventory', 'student'));
-    }
 
     /**
      * Store a newly created lending in storage.
