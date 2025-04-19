@@ -43,6 +43,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
     Route::get('/inventory/{uuid}', [InventoryController::class, 'show'])->name('inventory.show');
     Route::put('/inventory/{uuid}', [InventoryController::class, 'update'])->name('inventory.update');
+    Route::delete('/inventory/{uuid}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
     Route::post('/lendings', [InventoryController::class, 'storeLending'])->name('lendings.store');
 });
 

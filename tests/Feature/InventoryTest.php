@@ -206,4 +206,111 @@ class InventoryTest extends TestCase
             'description' => 'Original Description',
         ]);
     }
+
+    public function test_inventory_can_be_deleted(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+        $this->actingAs($user);
+
+        $inventory = Inventory::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
+            'name' => 'Test Inventory',
+            'description' => 'Test Description',
+        ]);
+
+        $response = $this->delete(route('inventory.destroy', $inventory->uuid));
+
+        $response->assertRedirect(route('inventory.index'));
+        $response->assertSessionHas('success', 'Inventory item deleted successfully.');
+        
+        $this->assertDatabaseMissing('inventories', [
+            'id' => $inventory->id,
+        ]);
+    }
+
+    public function test_associated_lendings_are_deleted_when_inventory_is_deleted(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+        $this->actingAs($user);
+
+        $inventory = Inventory::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
+            'name' => 'Test Inventory',
+            'description' => 'Test Description',
+        ]);
+
+        $student = \App\Models\Student::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
+            'name' => 'Test Student',
+            'email' => 'test@example.com',
+        ]);
+
+        $lending = \App\Models\StudentInventoryLending::create([
+            'student_id' => $student->id,
+            'inventory_id' => $inventory->id,
+            'start_date' => now(),
+            'end_date' => now()->addDays(30),
+            'status' => 'active',
+        ]);
+
+        $this->assertDatabaseHas('student_inventory_lendings', [
+            'id' => $lending->id,
+        ]);
+
+        $response = $this->delete(route('inventory.destroy', $inventory->uuid));
+
+        $response->assertRedirect(route('inventory.index'));
+        
+        $this->assertDatabaseMissing('inventories', [
+            'id' => $inventory->id,
+        ]);
+        
+        $this->assertDatabaseMissing('student_inventory_lendings', [
+            'id' => $lending->id,
+        ]);
+    }
+
+    public function test_user_cannot_delete_inventory_from_another_company(): void
+    {
+        $user1 = User::factory()->create();
+        $company1 = Company::create([
+            'user_id' => $user1->id,
+            'name' => 'Company 1',
+        ]);
+
+        $user2 = User::factory()->create();
+        $company2 = Company::create([
+            'user_id' => $user2->id,
+            'name' => 'Company 2',
+        ]);
+        
+        $inventory = Inventory::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company2->id,
+            'name' => 'Test Inventory',
+            'description' => 'Test Description',
+        ]);
+
+        $this->actingAs($user1);
+
+        $response = $this->delete(route('inventory.destroy', $inventory->uuid));
+
+        $response->assertStatus(404);
+        
+        $this->assertDatabaseHas('inventories', [
+            'id' => $inventory->id,
+            'name' => 'Test Inventory',
+        ]);
+    }
 }
