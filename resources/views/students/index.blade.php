@@ -20,7 +20,7 @@
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
                                 @foreach($students as $student)
-                                    <tr>
+                                    <tr class="hover:bg-gray-100 cursor-pointer" onclick="window.location='{{ route('students.show', $student->uuid) }}'">
                                         <td class="px-6 py-4 whitespace-nowrap">{{ $student->name }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap">{{ $student->email }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap">{{ $student->phone }}</td>
