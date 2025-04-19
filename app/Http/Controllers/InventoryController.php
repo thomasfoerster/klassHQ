@@ -23,6 +23,29 @@ class InventoryController extends Controller
     }
 
     /**
+     * Store a newly created inventory item in storage.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $company = Auth::user()->company;
+
+        $inventory = new Inventory();
+        $inventory->uuid = Str::uuid();
+        $inventory->company_id = $company->id;
+        $inventory->name = $validated['name'];
+        $inventory->description = $validated['description'] ?? null;
+        $inventory->save();
+
+        return redirect()->route('inventory.index')
+            ->with('success', 'Inventory item created successfully.');
+    }
+
+    /**
      * Display the specified inventory.
      */
     public function show(string $uuid)
