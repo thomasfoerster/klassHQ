@@ -38,7 +38,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/students/{uuid}/guardians', [GuardiansController::class, 'store'])->name('guardians.store');
     Route::delete('/students/{studentUuid}/guardians/{guardianUuid}', [GuardiansController::class, 'destroy'])->name('guardians.destroy');
     Route::get('/waiting-list', [WaitingListController::class, 'index'])->name('waiting-list');
-    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+    Route::get('/inventory/{uuid}', [InventoryController::class, 'show'])->name('inventory.show');
+    Route::get('/lendings/create/{inventoryUuid?}/{studentUuid?}', [InventoryController::class, 'createLending'])->name('lendings.create');
+    Route::post('/lendings', [InventoryController::class, 'storeLending'])->name('lendings.store');
 });
 
 require __DIR__.'/auth.php';

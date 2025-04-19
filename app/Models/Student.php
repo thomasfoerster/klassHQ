@@ -44,4 +44,12 @@ class Student extends Model
     {
         return $this->hasMany(StudentAttendance::class);
     }
+    
+    /**
+     * Get the lendings for this student.
+     */
+    public function lendings()
+    {
+        return $this->hasMany(StudentInventoryLending::class);
+    }
 }

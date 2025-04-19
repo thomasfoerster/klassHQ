@@ -86,6 +86,11 @@ class StudentsController extends Controller
         $currentHour = (int)now()->format('H');
         $currentMinute = (int)(floor(now()->format('i') / 5) * 5);
 
+        $lendings = $student->lendings()
+            ->with('inventory')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
         return view('students.show', compact(
             'student',
             'guardians',
@@ -93,7 +98,8 @@ class StudentsController extends Controller
             'hours',
             'minutes',
             'currentHour',
-            'currentMinute'
+            'currentMinute',
+            'lendings'
         ));
     }
 
