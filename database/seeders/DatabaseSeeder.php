@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             CompanySeeder::class,
             StudentSeeder::class,
             GuardianSeeder::class,
+            StudentAttendanceSeeder::class,
         ]);
     }
 }

@@ -34,4 +34,12 @@ class Student extends Model
     {
         return $this->hasMany(Guardian::class);
     }
+    
+    /**
+     * Get the attendance records for the student.
+     */
+    public function attendances()
+    {
+        return $this->hasMany(StudentAttendance::class);
+    }
 }
