@@ -26,4 +26,12 @@ class Company extends Model
         return $this->belongsToMany(Student::class);
     }
 
+    /**
+     * Get inventory items of this company
+     */
+    public function inventories()
+    {
+        return $this->hasMany(Inventory::class);
+    }
+
 }
