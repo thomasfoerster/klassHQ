@@ -26,15 +26,15 @@ class StudentSeeder extends Seeder
             'Laura Rossi',
             'Alexander Brown'
         ];
-        
+
         foreach ($europeanAmericanNames as $name) {
             $nameParts = explode(' ', $name);
             $firstName = $nameParts[0];
             $lastName = $nameParts[1];
             $email = strtolower(substr($firstName, 0, 1) . $lastName) . '@klasshq.com';
-            
+
             $phone = '+' . rand(30, 49) . ' ' . rand(100, 999) . ' ' . rand(1000000, 9999999);
-            
+
             DB::table('students')->insert([
                 'uuid' => (string) Str::uuid(),
                 'company_id' => 1,
@@ -45,6 +45,7 @@ class StudentSeeder extends Seeder
                 'zipcode' => rand(10000, 99999),
                 'city' => ['Berlin', 'Munich', 'Hamburg', 'Frankfurt', 'Cologne'][rand(0, 4)],
                 'countryCode' => 'DE',
+                'created_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
             ]);
         }
     }

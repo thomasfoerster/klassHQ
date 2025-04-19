@@ -17,7 +17,7 @@ class CompanySeeder extends Seeder
         DB::table('companies')->insert([
             'user_id' => 1,
             'name' => 'Music Studio 21',
-            'created_at' => now(),
+            'created_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
         ]);
     }
 }
