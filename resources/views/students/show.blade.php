@@ -42,7 +42,7 @@
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div class="p-6 text-gray-900">
                             <h2 class="text-lg font-semibold mb-4">Attendance & Progress Tracking</h2>
-                            
+
                             <!-- Attendance Form -->
                             <div class="mb-6 p-4 bg-gray-50 rounded-lg">
                                 <h3 class="text-md font-medium mb-3">Record New Attendance</h3>
@@ -89,7 +89,7 @@
                                     </div>
                                 </form>
                             </div>
-                            
+
                             <!-- Attendance Records -->
                             <h3 class="text-md font-medium mb-3">Attendance History</h3>
                             <div class="overflow-x-auto">
@@ -122,13 +122,13 @@
                                     </tbody>
                                 </table>
                             </div>
-                            
+
                             @if(session('success'))
                                 <div class="mt-4 p-4 bg-green-50 text-green-800 rounded-md">
                                     {{ session('success') }}
                                 </div>
                             @endif
-                            
+
                             @if($errors->any())
                                 <div class="mt-4 p-4 bg-red-50 text-red-800 rounded-md">
                                     <ul class="list-disc pl-5">
@@ -141,29 +141,29 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Right Column (1/3) - Guardians -->
                 <div>
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div class="p-6 text-gray-900">
                             <div class="flex justify-between items-center mb-4">
                                 <h2 class="text-lg font-semibold">Guardians</h2>
-                                <button 
-                                    type="button" 
+                                <button
+                                    type="button"
                                     class="inline-flex items-center px-3 py-1 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150"
                                     onclick="document.getElementById('add-guardian-modal').classList.remove('hidden')"
                                 >
                                     Add Guardian
                                 </button>
                             </div>
-                            
+
                             @if($guardians->count() > 0)
                                 @foreach($guardians as $guardian)
                                     <div class="mb-4 p-4 border border-gray-200 rounded-lg">
                                         <div class="flex justify-between">
                                             <h3 class="font-medium">{{ $guardian->name }}</h3>
-                                            <button 
-                                                type="button" 
+                                            <button
+                                                type="button"
                                                 class="text-red-600 hover:text-red-800"
                                                 onclick="confirmDeleteGuardian('{{ $guardian->uuid }}')"
                                             >
@@ -172,16 +172,16 @@
                                                 </svg>
                                             </button>
                                         </div>
-                                        
+
                                         <div class="mt-2 space-y-1 text-sm">
                                             @if($guardian->email)
                                                 <p><span class="font-medium">Email:</span> {{ $guardian->email }}</p>
                                             @endif
-                                            
+
                                             @if($guardian->phone)
                                                 <p><span class="font-medium">Phone:</span> {{ $guardian->phone }}</p>
                                             @endif
-                                            
+
                                             @if($guardian->street)
                                                 <p><span class="font-medium">Address:</span><br>
                                                 {{ $guardian->street }}<br>
@@ -201,16 +201,16 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Danger Zone -->
     <div class="py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-red-50 overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-gray-50 overflow-hidden shadow-sm sm:rounded-lg border border-red-100">
                 <div class="p-6 text-gray-900">
                     <h2 class="text-lg font-semibold text-red-800 mb-4">Danger Zone</h2>
                     <p class="mb-4">Deleting this student will permanently remove all their data, including attendance records and guardian information. This action cannot be undone.</p>
-                    <button 
-                        type="button" 
+                    <button
+                        type="button"
                         class="inline-flex items-center px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150"
                         onclick="document.getElementById('delete-student-modal').classList.remove('hidden')"
                     >
@@ -220,7 +220,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Add Guardian Modal -->
     <div id="add-guardian-modal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center hidden z-50">
         <div class="bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:max-w-lg sm:w-full">
@@ -230,10 +230,10 @@
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
                             Add Guardian
                         </h3>
-                        
+
                         <form action="{{ route('guardians.store', $student->uuid) }}" method="POST">
                             @csrf
-                            
+
                             <div class="mb-4">
                                 <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
                                 <input type="text" name="name" id="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
@@ -241,7 +241,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
                                 <input type="email" name="email" id="email" value="{{ old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -249,7 +249,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
                                 <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -257,7 +257,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="street" class="block text-sm font-medium text-gray-700">Street</label>
                                 <input type="text" name="street" id="street" value="{{ old('street') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -265,7 +265,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="mb-4">
                                     <label for="zipcode" class="block text-sm font-medium text-gray-700">Zipcode</label>
@@ -274,7 +274,7 @@
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                     @enderror
                                 </div>
-                                
+
                                 <div class="mb-4">
                                     <label for="city" class="block text-sm font-medium text-gray-700">City</label>
                                     <input type="text" name="city" id="city" value="{{ old('city') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -283,7 +283,7 @@
                                     @enderror
                                 </div>
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
                                 <input type="text" name="countryCode" id="countryCode" value="{{ old('countryCode', 'DE') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -291,7 +291,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                                 <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
                                     Add Guardian
@@ -306,7 +306,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Delete Guardian Confirmation Modal -->
     <div id="delete-guardian-modal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center hidden z-50">
         <div class="bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:max-w-md sm:w-full">
@@ -343,7 +343,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Delete Student Confirmation Modal -->
     <div id="delete-student-modal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center hidden z-50">
         <div class="bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:max-w-md sm:w-full">
@@ -380,7 +380,7 @@
             </div>
         </div>
     </div>
-    
+
     <script>
         function confirmDeleteGuardian(uuid) {
             const form = document.getElementById('delete-guardian-form');
