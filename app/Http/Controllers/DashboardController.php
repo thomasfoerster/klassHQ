@@ -41,18 +41,10 @@ class DashboardController extends Controller
         foreach ($agreements as $agreement) {
             $weekday = $agreement->weekday;
             
-            $dayMap = [
-                'Monday' => 0,
-                'Tuesday' => 1,
-                'Wednesday' => 2,
-                'Thursday' => 3,
-                'Friday' => 4,
-                'Saturday' => 5,
-                'Sunday' => 6,
-            ];
+            $dayIndex = ($weekday + 6) % 7;
             
-            if (isset($dayMap[$weekday]) && isset($days[$dayMap[$weekday]])) {
-                $days[$dayMap[$weekday]]['agreements'][] = $agreement;
+            if (isset($days[$dayIndex])) {
+                $days[$dayIndex]['agreements'][] = $agreement;
             }
         }
         
