@@ -73,6 +73,8 @@ class LendingTest extends TestCase
         ]);
 
         $response = $this->post(route('lendings.store'), [
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'inventory_id' => $inventory->id,
             'start_date' => now()->format('Y-m-d'),
@@ -81,6 +83,7 @@ class LendingTest extends TestCase
 
         $response->assertRedirect();
         $this->assertDatabaseHas('student_inventory_lendings', [
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'inventory_id' => $inventory->id,
             'status' => 'active',
@@ -111,6 +114,8 @@ class LendingTest extends TestCase
         ]);
 
         $lending = StudentInventoryLending::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'inventory_id' => $inventory->id,
             'start_date' => now(),
