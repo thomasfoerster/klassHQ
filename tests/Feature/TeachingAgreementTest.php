@@ -32,6 +32,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $response = $this->post(route('teaching-agreements.store'), [
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Violin Beginner',
             'start_date' => Carbon::now()->subDays(10)->format('Y-m-d'),
@@ -44,6 +46,7 @@ class TeachingAgreementTest extends TestCase
 
         $response->assertRedirect(route('students.show', $student->uuid));
         $this->assertDatabaseHas('student_teaching_agreements', [
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Violin Beginner',
             'interval' => 'weekly',
@@ -71,6 +74,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $agreement = StudentTeachingAgreement::create([
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Violin Beginner',
             'start_date' => Carbon::now()->subDays(10),
@@ -81,7 +86,7 @@ class TeachingAgreementTest extends TestCase
             'duration' => 45,
         ]);
 
-        $response = $this->put(route('teaching-agreements.update', $agreement->id), [
+        $response = $this->put(route('teaching-agreements.update', $agreement->uuid), [
             'title' => 'Violin Advanced',
             'start_date' => Carbon::now()->subDays(5)->format('Y-m-d'),
             'end_date' => Carbon::now()->addDays(60)->format('Y-m-d'),
@@ -94,6 +99,7 @@ class TeachingAgreementTest extends TestCase
         $response->assertRedirect(route('students.show', $student->uuid));
         $this->assertDatabaseHas('student_teaching_agreements', [
             'id' => $agreement->id,
+            'uuid' => $agreement->uuid,
             'title' => 'Violin Advanced',
             'interval' => 'biweekly',
             'weekday' => 2,
@@ -120,6 +126,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $agreement = StudentTeachingAgreement::create([
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Violin Beginner',
             'start_date' => Carbon::now()->subDays(10),
@@ -130,16 +138,24 @@ class TeachingAgreementTest extends TestCase
             'duration' => 45,
         ]);
 
-        $response = $this->delete(route('teaching-agreements.destroy', $agreement->id));
+        $response = $this->delete(route('teaching-agreements.destroy', $agreement->uuid));
 
         $response->assertRedirect(route('students.show', $student->uuid));
         $this->assertDatabaseMissing('student_teaching_agreements', [
-            'id' => $agreement->id,
+            'uuid' => $agreement->uuid,
         ]);
     }
 
     public function test_teaching_agreement_isActive_method(): void
     {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $company = \App\Models\Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+
         $student = Student::create([
             'uuid' => \Illuminate\Support\Str::uuid(),
             'company_id' => 1,
@@ -149,6 +165,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $activeAgreement = StudentTeachingAgreement::create([
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Active Agreement',
             'start_date' => Carbon::now()->subDays(10),
@@ -160,6 +178,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $completedAgreement = StudentTeachingAgreement::create([
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Completed Agreement',
             'start_date' => Carbon::now()->subDays(60),
@@ -171,6 +191,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $futureAgreement = StudentTeachingAgreement::create([
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Future Agreement',
             'start_date' => Carbon::now()->addDays(10),
@@ -188,6 +210,14 @@ class TeachingAgreementTest extends TestCase
 
     public function test_student_has_teaching_agreements_relationship(): void
     {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $company = \App\Models\Company::create([
+            'user_id' => $user->id,
+            'name' => 'Test Company',
+        ]);
+
         $student = Student::create([
             'uuid' => \Illuminate\Support\Str::uuid(),
             'company_id' => 1,
@@ -197,6 +227,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         StudentTeachingAgreement::create([
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Violin Beginner',
             'start_date' => Carbon::now()->subDays(10),
@@ -244,6 +276,8 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $agreement = StudentTeachingAgreement::create([
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'company_id' => $company2->id,
             'student_id' => $student2->id,
             'title' => 'Violin Beginner',
             'start_date' => Carbon::now()->subDays(10),

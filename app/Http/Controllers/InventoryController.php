@@ -18,7 +18,7 @@ class InventoryController extends Controller
     {
         $company = Auth::user()->company;
         $inventories = Inventory::where('company_id', $company->id)->orderBy('name')->get();
-        
+
         return view('inventory.index', compact('inventories'));
     }
 
@@ -51,19 +51,19 @@ class InventoryController extends Controller
     public function show(string $uuid)
     {
         $company = Auth::user()->company;
-        
+
         $inventory = Inventory::where('uuid', $uuid)
             ->where('company_id', $company->id)
             ->firstOrFail();
-            
+
         $lendings = $inventory->lendings()
             ->with('student')
             ->orderBy('created_at', 'desc')
             ->get();
-            
+
         return view('inventory.show', compact('inventory', 'lendings'));
     }
-    
+
     /**
      * Update the specified inventory in storage.
      */
@@ -75,11 +75,11 @@ class InventoryController extends Controller
         ]);
 
         $company = Auth::user()->company;
-        
+
         $inventory = Inventory::where('uuid', $uuid)
             ->where('company_id', $company->id)
             ->firstOrFail();
-            
+
         $inventory->name = $validated['name'];
         $inventory->description = $validated['description'] ?? null;
         $inventory->save();
@@ -101,7 +101,11 @@ class InventoryController extends Controller
             'end_date' => 'required|date|after_or_equal:start_date',
         ]);
 
+        $company = Auth::user()->company;
+
         $lending = new StudentInventoryLending();
+        $lending->uuid = Str::uuid();
+        $lending->company_id = $company->id;
         $lending->student_id = $validated['student_id'];
         $lending->inventory_id = $validated['inventory_id'];
         $lending->start_date = $validated['start_date'];
@@ -127,13 +131,13 @@ class InventoryController extends Controller
     public function destroy(string $uuid)
     {
         $company = Auth::user()->company;
-        
+
         $inventory = Inventory::where('uuid', $uuid)
             ->where('company_id', $company->id)
             ->firstOrFail();
-        
+
         $inventory->lendings()->delete();
-        
+
         $inventory->delete();
 
         return redirect()->route('inventory.index')

@@ -7,6 +7,7 @@ use App\Models\StudentAttendance;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class StudentsController extends Controller
 {
@@ -90,7 +91,7 @@ class StudentsController extends Controller
             ->with('inventory')
             ->orderBy('created_at', 'desc')
             ->get();
-            
+
         $teachingAgreements = $student->teachingAgreements()
             ->orderBy('end_date', 'desc')
             ->get();
@@ -104,13 +105,13 @@ class StudentsController extends Controller
             5 => 'Friday',
             6 => 'Saturday',
         ];
-        
+
         $intervals = [
             'weekly' => 'Weekly',
             'biweekly' => 'Every 2 Weeks',
             'monthly' => 'Every 4 Weeks',
         ];
-        
+
         $durations = [15, 30, 45, 60, 90, 120];
 
         return view('students.show', compact(
@@ -194,6 +195,10 @@ class StudentsController extends Controller
             ->where('company_id', $company->id)
             ->firstOrFail();
 
+        if ($student->company_id !== $company->id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $validator = Validator::make($request->all(), [
             'date' => 'required|date',
             'hour' => 'required|integer|between:0,23',
@@ -211,13 +216,15 @@ class StudentsController extends Controller
 
         $time = sprintf('%02d:%02d:00', $request->hour, $request->minute);
 
-        StudentAttendance::create([
-            'student_id' => $student->id,
-            'date' => $request->date,
-            'time' => $time,
-            'status' => $request->status,
-            'notes' => $request->notes,
-        ]);
+        $studentAttendance = new StudentAttendance();
+        $studentAttendance->uuid = (string) Str::uuid();
+        $studentAttendance->company_id = $company->id;
+        $studentAttendance->student_id = $student->id;
+        $studentAttendance->date = $request->date;
+        $studentAttendance->time = $time;
+        $studentAttendance->status = $request->status;
+        $studentAttendance->notes = $request->notes;
+        $studentAttendance->save();
 
         return redirect()
             ->route('students.show', $uuid)
