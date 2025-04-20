@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('student_inventory_lendings', function (Blueprint $table) {
             $table->id();
+            $table->uuid();
+            $table->foreignId('company_id')->constrained();
             $table->foreignId('student_id')->constrained();
             $table->foreignId('inventory_id')->constrained();
             $table->date('start_date');

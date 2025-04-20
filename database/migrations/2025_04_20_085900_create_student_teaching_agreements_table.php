@@ -13,14 +13,16 @@ return new class extends Migration
     {
         Schema::create('student_teaching_agreements', function (Blueprint $table) {
             $table->id();
+            $table->uuid();
             $table->foreignId('student_id')->constrained()->onDelete('cascade');
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
             $table->string('title');
             $table->date('start_date');
             $table->date('end_date');
             $table->enum('interval', ['weekly', 'biweekly', 'monthly']);
             $table->tinyInteger('weekday'); // 0 = Sunday, 1 = Monday, etc.
             $table->time('time');
-            $table->enum('duration', [15, 30, 45, 60, 90, 120]);
+            $table->integer('duration', [15, 30, 45, 60, 90, 120]);
             $table->timestamps();
         });
     }
