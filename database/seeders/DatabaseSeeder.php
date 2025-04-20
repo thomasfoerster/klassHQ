@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             StudentAttendanceSeeder::class,
             InventorySeeder::class,
             StudentInventoryLendingSeeder::class,
+            StudentTeachingAgreementSeeder::class,
         ]);
     }
 }

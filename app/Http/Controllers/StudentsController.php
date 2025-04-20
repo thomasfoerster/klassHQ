@@ -90,6 +90,28 @@ class StudentsController extends Controller
             ->with('inventory')
             ->orderBy('created_at', 'desc')
             ->get();
+            
+        $teachingAgreements = $student->teachingAgreements()
+            ->orderBy('end_date', 'desc')
+            ->get();
+
+        $weekdays = [
+            0 => 'Sunday',
+            1 => 'Monday',
+            2 => 'Tuesday',
+            3 => 'Wednesday',
+            4 => 'Thursday',
+            5 => 'Friday',
+            6 => 'Saturday',
+        ];
+        
+        $intervals = [
+            'weekly' => 'Weekly',
+            'biweekly' => 'Every 2 Weeks',
+            'monthly' => 'Every 4 Weeks',
+        ];
+        
+        $durations = [15, 30, 45, 60, 90, 120];
 
         return view('students.show', compact(
             'student',
@@ -99,7 +121,11 @@ class StudentsController extends Controller
             'minutes',
             'currentHour',
             'currentMinute',
-            'lendings'
+            'lendings',
+            'teachingAgreements',
+            'weekdays',
+            'intervals',
+            'durations'
         ));
     }
 

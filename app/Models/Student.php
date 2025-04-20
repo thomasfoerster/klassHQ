@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Student extends Model
 {
@@ -32,7 +33,7 @@ class Student extends Model
     /**
      * Get the guardians for the student.
      */
-    public function guardians()
+    public function guardians(): HasMany
     {
         return $this->hasMany(Guardian::class);
     }
@@ -40,7 +41,7 @@ class Student extends Model
     /**
      * Get the attendance records for the student.
      */
-    public function attendances()
+    public function attendances(): HasMany
     {
         return $this->hasMany(StudentAttendance::class);
     }
@@ -48,8 +49,16 @@ class Student extends Model
     /**
      * Get the lendings for this student.
      */
-    public function lendings()
+    public function lendings(): HasMany
     {
         return $this->hasMany(StudentInventoryLending::class);
+    }
+    
+    /**
+     * Get the teaching agreements for this student.
+     */
+    public function teachingAgreements(): HasMany
+    {
+        return $this->hasMany(StudentTeachingAgreement::class);
     }
 }
