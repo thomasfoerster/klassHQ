@@ -26,7 +26,7 @@ class TeachingAgreementsController extends Controller
         ]);
 
         $student = Student::findOrFail($validated['student_id']);
-        
+
         $company = Auth::user()->company;
         if ($student->company_id !== $company->id) {
             abort(403, 'Unauthorized action.');
@@ -50,7 +50,7 @@ class TeachingAgreementsController extends Controller
     /**
      * Update the specified teaching agreement in storage.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $uuid)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -62,11 +62,16 @@ class TeachingAgreementsController extends Controller
             'duration' => 'required|in:15,30,45,60,90,120',
         ]);
 
-        $agreement = StudentTeachingAgreement::findOrFail($id);
-        $student = Student::findOrFail($agreement->student_id);
-        
         $company = Auth::user()->company;
-        if ($student->company_id !== $company->id) {
+
+        $agreement = StudentTeachingAgreement::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->firstOrFail();
+
+        $student = Student::findOrFail($agreement->student_id);
+
+        if ($agreement->company_id !== $company->id
+            || $student->company_id !== $company->id) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -86,13 +91,17 @@ class TeachingAgreementsController extends Controller
     /**
      * Remove the specified teaching agreement from storage.
      */
-    public function destroy($id)
+    public function destroy($uuid)
     {
-        $agreement = StudentTeachingAgreement::findOrFail($id);
-        $student = Student::findOrFail($agreement->student_id);
-        
         $company = Auth::user()->company;
-        if ($student->company_id !== $company->id) {
+
+        $agreement = StudentTeachingAgreement::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->firstOrFail();
+        $student = Student::findOrFail($agreement->student_id);
+
+        if ($agreement->company_id !== $company->id
+            || $student->company_id !== $company->id) {
             abort(403, 'Unauthorized action.');
         }
 
