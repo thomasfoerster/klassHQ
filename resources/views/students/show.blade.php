@@ -152,8 +152,60 @@
                     </div>
                 </div>
 
-                <!-- Right Column (1/3) - Guardians -->
+                <!-- Right Column (1/3) - Teaching Agreements and Guardians -->
                 <div>
+                    <!-- Teaching Agreements -->
+                    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-6">
+                        <div class="p-6 text-gray-900">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="text-lg font-semibold">Teaching Agreements</h2>
+                                <button
+                                    type="button"
+                                    class="inline-flex items-center px-3 py-1 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150"
+                                    onclick="document.getElementById('add-teaching-agreement-modal').classList.remove('hidden')"
+                                >
+                                    Add Agreement
+                                </button>
+                            </div>
+
+                            @if(isset($teachingAgreements) && $teachingAgreements->count() > 0)
+                                @foreach($teachingAgreements as $agreement)
+                                    <div class="mb-4 p-4 border {{ $agreement->isActive() ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-gray-50' }} rounded-lg">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $agreement->isActive() ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
+                                                {{ $agreement->isActive() ? 'Active' : 'Completed' }}
+                                            </span>
+                                            <button
+                                                type="button"
+                                                class="text-blue-600 hover:text-blue-800"
+                                                onclick="openEditAgreementModal('{{ $agreement->uuid }}')"
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                            </button>
+                                        </div>
+
+                                        <div class="font-medium mb-1">Title</div>
+                                        <h3 class="font-medium">{{ $agreement->title }}</h3>
+
+                                        <div class="mt-2 space-y-1 text-sm">
+                                            <p>
+                                                <span class="font-medium">Period:</span>
+                                                {{ $agreement->start_date->format('Y-m-d') }} to {{ $agreement->end_date->format('Y-m-d') }}
+                                            </p>
+                                            <p><span class="font-medium">Schedule:</span> {{ $weekdays[$agreement->weekday] }}s at {{ \Carbon\Carbon::parse($agreement->time)->format('H:i') }}, {{ $agreement->duration }} minutes</p>
+                                            <p><span class="font-medium">Interval:</span> {{ $intervals[$agreement->interval] }}</p>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @else
+                                <p>No teaching agreements registered for this student.</p>
+                            @endif
+                        </div>
+                    </div>
+
+                    <!-- Guardians -->
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div class="p-6 text-gray-900">
                             <div class="flex justify-between items-center mb-4">
@@ -486,15 +538,15 @@
                             </div>
 
                             <div class="flex justify-end mt-4 space-x-3">
-                                <button 
-                                    type="button" 
+                                <button
+                                    type="button"
                                     class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                     onclick="document.getElementById('add-lending-modal').classList.add('hidden')"
                                 >
                                     Cancel
                                 </button>
-                                <button 
-                                    type="submit" 
+                                <button
+                                    type="submit"
                                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                 >
                                     Create Lending
@@ -516,11 +568,11 @@
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
                             Edit Student
                         </h3>
-                        
+
                         <form action="{{ route('students.update', $student->uuid) }}" method="POST">
                             @csrf
                             @method('PUT')
-                            
+
                             <div class="mb-4">
                                 <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
                                 <input type="text" name="name" id="name" value="{{ old('name', $student->name) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
@@ -528,7 +580,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
                                 <input type="email" name="email" id="email" value="{{ old('email', $student->email) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
@@ -536,7 +588,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
                                 <input type="text" name="phone" id="phone" value="{{ old('phone', $student->phone) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -544,7 +596,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="street" class="block text-sm font-medium text-gray-700">Street</label>
                                 <input type="text" name="street" id="street" value="{{ old('street', $student->street) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -552,7 +604,7 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
                                     <label for="zipcode" class="block text-sm font-medium text-gray-700">Zipcode</label>
@@ -561,7 +613,7 @@
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                     @enderror
                                 </div>
-                                
+
                                 <div>
                                     <label for="city" class="block text-sm font-medium text-gray-700">City</label>
                                     <input type="text" name="city" id="city" value="{{ old('city', $student->city) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
@@ -570,7 +622,7 @@
                                     @enderror
                                 </div>
                             </div>
-                            
+
                             <div class="mb-4">
                                 <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
                                 <input type="text" name="countryCode" id="countryCode" value="{{ old('countryCode', $student->countryCode) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" maxlength="2">
@@ -578,20 +630,236 @@
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-                            
+
                             <div class="flex justify-end mt-4 space-x-3">
-                                <button 
-                                    type="button" 
+                                <button
+                                    type="button"
                                     class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                     onclick="document.getElementById('edit-student-modal').classList.add('hidden')"
                                 >
                                     Cancel
                                 </button>
-                                <button 
-                                    type="submit" 
+                                <button
+                                    type="submit"
                                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                 >
                                     Update Student
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Teaching Agreement Modal -->
+    <div id="add-teaching-agreement-modal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:max-w-lg sm:w-full">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
+                            Add Teaching Agreement
+                        </h3>
+
+                        <form action="{{ route('teaching-agreements.store') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="student_id" value="{{ $student->id }}">
+
+                            <div class="mb-4">
+                                <label for="title" class="block text-sm font-medium text-gray-700">Title</label>
+                                <input type="text" name="title" id="title" value="{{ old('title') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                @error('title')
+                                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                                    <input type="date" name="start_date" id="start_date" value="{{ old('start_date', date('Y-m-d')) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @error('start_date')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                                    <input type="date" name="end_date" id="end_date" value="{{ old('end_date', date('Y-m-d', strtotime('+6 months'))) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @error('end_date')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="interval" class="block text-sm font-medium text-gray-700">Interval</label>
+                                <select name="interval" id="interval" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @foreach($intervals as $value => $label)
+                                        <option value="{{ $value }}">{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                                @error('interval')
+                                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div>
+                                    <label for="weekday" class="block text-sm font-medium text-gray-700">Weekday</label>
+                                    <select name="weekday" id="weekday" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        @foreach($weekdays as $value => $label)
+                                            <option value="{{ $value }}">{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('weekday')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="time" class="block text-sm font-medium text-gray-700">Time</label>
+                                    <input type="time" name="time" id="time" value="{{ old('time', '14:00') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @error('time')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="duration" class="block text-sm font-medium text-gray-700">Duration (min)</label>
+                                    <select name="duration" id="duration" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        @foreach($durations as $duration)
+                                            <option value="{{ $duration }}">{{ $duration }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('duration')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end mt-4 space-x-3">
+                                <button
+                                    type="button"
+                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    onclick="document.getElementById('add-teaching-agreement-modal').classList.add('hidden')"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                >
+                                    Create Agreement
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Teaching Agreement Modal -->
+    <div id="edit-teaching-agreement-modal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:max-w-lg sm:w-full">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
+                            Edit Teaching Agreement
+                        </h3>
+
+                        <form id="edit-teaching-agreement-form" action="" method="POST">
+                            @csrf
+                            @method('PUT')
+
+                            <div class="mb-4">
+                                <label for="edit_title" class="block text-sm font-medium text-gray-700">Title</label>
+                                <input type="text" name="title" id="edit_title" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                @error('title')
+                                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="edit_start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                                    <input type="date" name="start_date" id="edit_start_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @error('start_date')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="edit_end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                                    <input type="date" name="end_date" id="edit_end_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @error('end_date')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="edit_interval" class="block text-sm font-medium text-gray-700">Interval</label>
+                                <select name="interval" id="edit_interval" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @foreach($intervals as $value => $label)
+                                        <option value="{{ $value }}">{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                                @error('interval')
+                                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div>
+                                    <label for="edit_weekday" class="block text-sm font-medium text-gray-700">Weekday</label>
+                                    <select name="weekday" id="edit_weekday" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        @foreach($weekdays as $value => $label)
+                                            <option value="{{ $value }}">{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('weekday')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="edit_time" class="block text-sm font-medium text-gray-700">Time</label>
+                                    <input type="time" name="time" id="edit_time" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                    @error('time')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="edit_duration" class="block text-sm font-medium text-gray-700">Duration (min)</label>
+                                    <select name="duration" id="edit_duration" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        @foreach($durations as $duration)
+                                            <option value="{{ $duration }}">{{ $duration }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('duration')
+                                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end mt-4 space-x-3">
+                                <button
+                                    type="button"
+                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    onclick="document.getElementById('edit-teaching-agreement-modal').classList.add('hidden')"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                >
+                                    Update Agreement
                                 </button>
                             </div>
                         </form>
@@ -606,6 +874,25 @@
             const form = document.getElementById('delete-guardian-form');
             form.action = "{{ route('students.show', $student->uuid) }}/guardians/" + uuid;
             document.getElementById('delete-guardian-modal').classList.remove('hidden');
+        }
+
+        function openEditAgreementModal(uuid) {
+            @if(isset($teachingAgreements))
+                @foreach($teachingAgreements as $agreement)
+                    if ("{{ $agreement->uuid }}" === uuid) {
+                        document.getElementById('edit_title').value = "{{ $agreement->title }}";
+                        document.getElementById('edit_start_date').value = "{{ $agreement->start_date->format('Y-m-d') }}";
+                        document.getElementById('edit_end_date').value = "{{ $agreement->end_date->format('Y-m-d') }}";
+                        document.getElementById('edit_interval').value = "{{ $agreement->interval }}";
+                        document.getElementById('edit_weekday').value = "{{ $agreement->weekday }}";
+                        document.getElementById('edit_time').value = "{{ \Carbon\Carbon::parse($agreement->time)->format('H:i') }}";
+                        document.getElementById('edit_duration').value = "{{ $agreement->duration }}";
+                        document.getElementById('edit-teaching-agreement-form').action = "{{ route('teaching-agreements.update', $agreement->uuid) }}";
+                    }
+                @endforeach
+            @endif
+
+            document.getElementById('edit-teaching-agreement-modal').classList.remove('hidden');
         }
     </script>
 </x-app-layout>

@@ -106,6 +106,7 @@ class StudentsTest extends TestCase
         $response->assertViewHas('student');
         $response->assertViewHas('guardians');
         $response->assertViewHas('attendanceRecords');
+        $response->assertViewHas('teachingAgreements');
         $response->assertSee($student->name);
     }
 
@@ -239,12 +240,12 @@ class StudentsTest extends TestCase
             ]);
 
         $response->assertStatus(404);
-        
+
         $this->assertDatabaseMissing('student_attendances', [
             'student_id' => $student->id,
         ]);
     }
-    
+
     /**
      * Test that a new student can be created.
      */
@@ -276,7 +277,7 @@ class StudentsTest extends TestCase
             'company_id' => $company->id,
         ]);
     }
-    
+
     /**
      * Test that student creation validation works.
      */
@@ -296,7 +297,7 @@ class StudentsTest extends TestCase
 
         $response->assertRedirect();
         $response->assertSessionHasErrors('name');
-        
+
         $response = $this
             ->actingAs($user)
             ->post(route('students.store'), [
@@ -306,12 +307,12 @@ class StudentsTest extends TestCase
 
         $response->assertRedirect();
         $response->assertSessionHasErrors('email');
-        
+
         $existingStudent = Student::factory()->create([
             'company_id' => $company->id,
             'email' => 'existing@klasshq.com',
         ]);
-        
+
         $response = $this
             ->actingAs($user)
             ->post(route('students.store'), [
@@ -322,7 +323,7 @@ class StudentsTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHasErrors('email');
     }
-    
+
     /**
      * Test that the add student button is visible on the students list page.
      */
@@ -410,7 +411,7 @@ class StudentsTest extends TestCase
 
         $response->assertRedirect();
         $response->assertSessionHasErrors('name');
-        
+
         $response = $this
             ->actingAs($user)
             ->put(route('students.update', $student->uuid), [
@@ -420,12 +421,12 @@ class StudentsTest extends TestCase
 
         $response->assertRedirect();
         $response->assertSessionHasErrors('email');
-        
+
         $anotherStudent = Student::factory()->create([
             'company_id' => $company->id,
             'email' => 'another@example.com',
         ]);
-        
+
         $response = $this
             ->actingAs($user)
             ->put(route('students.update', $student->uuid), [
@@ -435,7 +436,7 @@ class StudentsTest extends TestCase
 
         $response->assertRedirect();
         $response->assertSessionHasErrors('email');
-        
+
         $this->assertDatabaseHas('students', [
             'id' => $student->id,
             'name' => 'Original Name',
@@ -472,7 +473,7 @@ class StudentsTest extends TestCase
             ]);
 
         $response->assertStatus(404);
-        
+
         $this->assertDatabaseHas('students', [
             'id' => $student->id,
             'name' => 'Original Name',

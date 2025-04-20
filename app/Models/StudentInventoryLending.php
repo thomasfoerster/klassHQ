@@ -11,6 +11,8 @@ class StudentInventoryLending extends Model
     use HasFactory;
 
     protected $fillable = [
+        'uuid',
+        'company_id',
         'student_id',
         'inventory_id',
         'start_date',

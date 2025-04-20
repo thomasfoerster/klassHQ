@@ -3,6 +3,7 @@
 use App\Http\Controllers\GuardiansController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\StudentsController;
+use App\Http\Controllers\TeachingAgreementsController;
 use App\Http\Controllers\TimetableController;
 use App\Http\Controllers\WaitingListController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,7 @@ Route::view('profile', 'profile')
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/timetable', [TimetableController::class, 'index'])->name('timetable');
+
     Route::get('/students', [StudentsController::class, 'index'])->name('students');
     Route::post('/students', [StudentsController::class, 'store'])->name('students.store');
     Route::get('/students/{uuid}', [StudentsController::class, 'show'])->name('students.show');
@@ -38,13 +40,20 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/students/{uuid}/attendance', [StudentsController::class, 'storeAttendance'])->name('students.attendance.store');
     Route::post('/students/{uuid}/guardians', [GuardiansController::class, 'store'])->name('guardians.store');
     Route::delete('/students/{studentUuid}/guardians/{guardianUuid}', [GuardiansController::class, 'destroy'])->name('guardians.destroy');
+
     Route::get('/waiting-list', [WaitingListController::class, 'index'])->name('waiting-list');
+
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
     Route::get('/inventory/{uuid}', [InventoryController::class, 'show'])->name('inventory.show');
     Route::put('/inventory/{uuid}', [InventoryController::class, 'update'])->name('inventory.update');
     Route::delete('/inventory/{uuid}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
+
     Route::post('/lendings', [InventoryController::class, 'storeLending'])->name('lendings.store');
+
+    Route::post('/teaching-agreements', [TeachingAgreementsController::class, 'store'])->name('teaching-agreements.store');
+    Route::put('/teaching-agreements/{uuid}', [TeachingAgreementsController::class, 'update'])->name('teaching-agreements.update');
+    Route::delete('/teaching-agreements/{uuid}', [TeachingAgreementsController::class, 'destroy'])->name('teaching-agreements.destroy');
 });
 
 require __DIR__.'/auth.php';

@@ -14,6 +14,8 @@ class StudentAttendance extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'uuid',
+        'company_id',
         'student_id',
         'date',
         'time',
