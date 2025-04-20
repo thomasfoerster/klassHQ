@@ -30,34 +30,51 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
-                    <div class="grid grid-cols-7 gap-4">
+                    <div class="font-medium text-gray-500 text-sm mb-2">{{ $days[0]['date']->startOfWeek()->format('d.m.Y') }} - {{ $days[6]['date']->format('d.m.Y') }}</div>
+                    <div class="border rounded-lg overflow-hidden">
                         @foreach($days as $day)
-                            <div class="border rounded-lg p-4">
-                                <div class="font-bold text-lg mb-2">
-                                    {{ $day['date']->format('l') }}
+                            <div class="flex border-b last:border-b-0">
+                                <!-- Day column -->
+                                <div class="w-48 bg-gray-50 p-4 border-r flex flex-col">
+                                    <div class="font-bold">
+                                        {{ $day['date']->format('l') }}
+                                    </div>
+                                    <div class="text-sm text-gray-600">
+                                        {{ $day['date']->format('d.m.Y') }}
+                                    </div>
                                 </div>
-                                <div class="text-sm text-gray-600 mb-4">
-                                    {{ $day['date']->format('d.m.Y') }}
-                                </div>
-                                <div class="space-y-4">
-                                    @foreach($day['agreements'] as $agreement)
-                                        <div class="border-l-4 border-blue-500 pl-2 py-2">
-                                            <div class="text-sm font-semibold">
-                                                {{ $agreement->time->format('H:i') }} {{ $agreement->title }} {{ $agreement->duration }}min
-                                            </div>
-                                            <div class="flex justify-between items-center mt-1">
-                                                <a href="{{ route('students.show', $agreement->student->uuid) }}" class="text-blue-600 hover:underline">
-                                                    {{ $agreement->student->name }}
-                                                </a>
-                                                <button 
-                                                    type="button" 
-                                                    onclick="openAttendanceModal('{{ $agreement->student->uuid }}', '{{ $agreement->student->name }}')"
-                                                    class="text-xs bg-green-500 hover:bg-green-600 text-white py-1 px-2 rounded">
-                                                    {{ __('Attendance') }}
-                                                </button>
-                                            </div>
+                                
+                                <!-- Agreements column -->
+                                <div class="flex-1 p-4">
+                                    @if(count($day['agreements']) > 0)
+                                        <div class="space-y-4">
+                                            @foreach($day['agreements'] as $agreement)
+                                                <div class="flex border-l-4 border-blue-500 pl-3 py-2">
+                                                    <div class="w-20 text-gray-600 font-medium">
+                                                        {{ $agreement->time->format('H:i') }}
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <div class="font-medium">
+                                                            {{ $agreement->title }} <span class="text-sm text-gray-500">{{ $agreement->duration }}min</span>
+                                                        </div>
+                                                        <div class="flex justify-between items-center mt-1">
+                                                            <a href="{{ route('students.show', $agreement->student->uuid) }}" class="text-blue-600 hover:underline">
+                                                                {{ $agreement->student->name }}
+                                                            </a>
+                                                            <button 
+                                                                type="button" 
+                                                                onclick="openAttendanceModal('{{ $agreement->student->uuid }}', '{{ $agreement->student->name }}')"
+                                                                class="text-xs bg-green-500 hover:bg-green-600 text-white py-1 px-2 rounded">
+                                                                {{ __('Attendance') }}
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
                                         </div>
-                                    @endforeach
+                                    @else
+                                        <div class="text-gray-400 italic">{{ __('No agreements') }}</div>
+                                    @endif
                                 </div>
                             </div>
                         @endforeach
