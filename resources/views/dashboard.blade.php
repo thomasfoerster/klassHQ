@@ -1,17 +1,154 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
+        <div class="flex justify-between items-center">
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                {{ __('Dashboard') }}
+            </h2>
+            <div class="flex space-x-4">
+                <a href="{{ route('dashboard', ['week_offset' => $weekOffset - 1]) }}" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    {{ __('Previous Week') }}
+                </a>
+                @if(!$currentWeek)
+                <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                    {{ __('Today') }}
+                </a>
+                @endif
+                <a href="{{ route('dashboard', ['week_offset' => $weekOffset + 1]) }}" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">
+                    {{ __('Next Week') }}
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
+                <div class="p-6">
+                    <div class="font-medium text-gray-500 text-sm mb-2">{{ $days[0]['date']->startOfWeek()->format('d.m.Y') }} - {{ $days[6]['date']->format('d.m.Y') }}</div>
+                    <div class="border rounded-lg overflow-hidden">
+                        @foreach($days as $day)
+                            <div class="flex border-b last:border-b-0">
+                                <!-- Day column -->
+                                <div class="w-48 bg-gray-50 p-4 border-r flex flex-col">
+                                    <div class="font-bold">
+                                        {{ $day['date']->format('l') }}
+                                    </div>
+                                    <div class="text-sm text-gray-600">
+                                        {{ $day['date']->format('d.m.Y') }}
+                                    </div>
+                                </div>
+                                
+                                <!-- Agreements column -->
+                                <div class="flex-1 p-4">
+                                    @if(count($day['agreements']) > 0)
+                                        <div class="space-y-4">
+                                            @foreach($day['agreements'] as $agreement)
+                                                <div class="flex border-l-4 border-blue-500 pl-3 py-2">
+                                                    <div class="w-20 text-gray-600 font-medium">
+                                                        {{ $agreement->time->format('H:i') }}
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <div class="font-medium">
+                                                            {{ $agreement->title }} <span class="text-sm text-gray-500">{{ $agreement->duration }}min</span>
+                                                        </div>
+                                                        <div class="flex justify-between items-center mt-1">
+                                                            <a href="{{ route('students.show', $agreement->student->uuid) }}" class="text-blue-600 hover:underline">
+                                                                {{ $agreement->student->name }}
+                                                            </a>
+                                                            <button 
+                                                                type="button" 
+                                                                onclick="openAttendanceModal('{{ $agreement->student->uuid }}', '{{ $agreement->student->name }}')"
+                                                                class="text-xs bg-green-500 hover:bg-green-600 text-white py-1 px-2 rounded">
+                                                                {{ __('Attendance') }}
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        <div class="text-gray-400 italic">{{ __('No agreements') }}</div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendance-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3 text-center">
+                <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-student-name"></h3>
+                <form id="attendance-form" method="POST" action="">
+                    @csrf
+                    <div class="mt-4">
+                        <div class="mb-4">
+                            <label for="attendance-date" class="block text-sm font-medium text-gray-700">Date</label>
+                            <input type="date" id="attendance-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" value="{{ date('Y-m-d') }}" required>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="attendance-hour" class="block text-sm font-medium text-gray-700">Hour</label>
+                                <select id="attendance-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                                    @for($i = 0; $i < 24; $i++)
+                                        <option value="{{ $i }}" {{ $i == date('H') ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div>
+                                <label for="attendance-minute" class="block text-sm font-medium text-gray-700">Minute</label>
+                                <select id="attendance-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                                    @for($i = 0; $i < 60; $i += 5)
+                                        <option value="{{ $i }}" {{ $i == floor(date('i') / 5) * 5 ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="attendance-status" class="block text-sm font-medium text-gray-700">Status</label>
+                            <select id="attendance-status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                                <option value="Attended">Attended</option>
+                                <option value="Excused">Excused</option>
+                                <option value="Unexcused">Unexcused</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="attendance-notes" class="block text-sm font-medium text-gray-700">Notes</label>
+                            <textarea id="attendance-notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-4">
+                        <button type="button" onclick="closeAttendanceModal()" class="px-4 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAttendanceModal(studentUuid, studentName) {
+            document.getElementById('modal-student-name').textContent = studentName;
+            document.getElementById('attendance-form').action = `/students/${studentUuid}/attendance`;
+            document.getElementById('attendance-modal').classList.remove('hidden');
+        }
+
+        function closeAttendanceModal() {
+            document.getElementById('attendance-modal').classList.add('hidden');
+        }
+    </script>
 </x-app-layout>
