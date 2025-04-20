@@ -10,6 +10,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Company extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'user_id',
+        'name',
+    ];
+
     /**
      * Get the user that owns the company.
      */
