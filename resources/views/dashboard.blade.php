@@ -43,7 +43,7 @@
                                         {{ $day['date']->format('d.m.Y') }}
                                     </div>
                                 </div>
-                                
+
                                 <!-- Agreements column -->
                                 <div class="flex-1 p-4">
                                     @if(count($day['agreements']) > 0)
@@ -61,11 +61,11 @@
                                                             <a href="{{ route('students.show', $agreement->student->uuid) }}" class="text-blue-600 hover:underline">
                                                                 {{ $agreement->student->name }}
                                                             </a>
-                                                            <button 
-                                                                type="button" 
+                                                            <button
+                                                                type="button"
                                                                 onclick="openAttendanceModal('{{ $agreement->student->uuid }}', '{{ $agreement->student->name }}')"
-                                                                class="text-xs bg-green-500 hover:bg-green-600 text-white py-1 px-2 rounded">
-                                                                {{ __('Attendance') }}
+                                                                class="text-xs bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded">
+                                                                {{ __('Add Attendance') }}
                                                             </button>
                                                         </div>
                                                     </div>
@@ -93,12 +93,12 @@
                     @csrf
                     <div class="mt-4">
                         <div class="mb-4">
-                            <label for="attendance-date" class="block text-sm font-medium text-gray-700">Date</label>
+                            <label for="attendance-date" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Date</label>
                             <input type="date" id="attendance-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" value="{{ date('Y-m-d') }}" required>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
-                                <label for="attendance-hour" class="block text-sm font-medium text-gray-700">Hour</label>
+                                <label for="attendance-hour" class="mt-2 block text-left text-sm font-medium text-gray-700">Hour</label>
                                 <select id="attendance-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 24; $i++)
                                         <option value="{{ $i }}" {{ $i == date('H') ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
@@ -106,7 +106,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="attendance-minute" class="block text-sm font-medium text-gray-700">Minute</label>
+                                <label for="attendance-minute" class="mt-2 block text-left text-sm font-medium text-gray-700">Minute</label>
                                 <select id="attendance-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 60; $i += 5)
                                         <option value="{{ $i }}" {{ $i == floor(date('i') / 5) * 5 ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
@@ -115,15 +115,15 @@
                             </div>
                         </div>
                         <div class="mb-4">
-                            <label for="attendance-status" class="block text-sm font-medium text-gray-700">Status</label>
+                            <label for="attendance-status" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Status</label>
                             <select id="attendance-status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
-                                <option value="Attended">Attended</option>
-                                <option value="Excused">Excused</option>
-                                <option value="Unexcused">Unexcused</option>
+                                <option value="attended">Attended</option>
+                                <option value="excused">Excused</option>
+                                <option value="unexcused">Unexcused</option>
                             </select>
                         </div>
                         <div class="mb-4">
-                            <label for="attendance-notes" class="block text-sm font-medium text-gray-700">Notes</label>
+                            <label for="attendance-notes" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Notes</label>
                             <textarea id="attendance-notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
                         </div>
                     </div>
