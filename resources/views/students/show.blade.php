@@ -885,12 +885,10 @@
                         document.getElementById('edit_weekday').value = "{{ $agreement->weekday }}";
                         document.getElementById('edit_time').value = "{{ \Carbon\Carbon::parse($agreement->time)->format('H:i') }}";
                         document.getElementById('edit_duration').value = "{{ $agreement->duration }}";
+                        document.getElementById('edit-teaching-agreement-form').action = "{{ route('teaching-agreements.update', $agreement->uuid) }}";
                     }
                 @endforeach
             @endif
-
-            const form = document.getElementById('edit-teaching-agreement-form');
-            form.action = "{{ route('teaching-agreements.update', $agreement->uuid) }}" ;
 
             document.getElementById('edit-teaching-agreement-modal').classList.remove('hidden');
         }
