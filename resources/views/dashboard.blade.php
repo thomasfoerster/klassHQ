@@ -63,7 +63,7 @@
                                                             </a>
                                                             <button
                                                                 type="button"
-                                                                onclick="openAttendanceModal('{{ $agreement->student->uuid }}', '{{ $agreement->student->name }}')"
+                                                                onclick="openAttendanceModal('{{ $agreement->student->uuid }}', '{{ $agreement->student->name }}', '{{ $day['date']->format('Y-m-d') }}', '{{ $agreement->time->format('H') }}', '{{ $agreement->time->format('i') }}')"
                                                                 class="text-xs bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded">
                                                                 {{ __('Add Attendance') }}
                                                             </button>
@@ -141,9 +141,29 @@
     </div>
 
     <script>
-        function openAttendanceModal(studentUuid, studentName) {
+        function openAttendanceModal(studentUuid, studentName, date, hour, minute) {
             document.getElementById('modal-student-name').textContent = studentName;
             document.getElementById('attendance-form').action = `/students/${studentUuid}/attendance`;
+            
+            document.getElementById('attendance-date').value = date;
+            
+            const hourSelect = document.getElementById('attendance-hour');
+            for (let i = 0; i < hourSelect.options.length; i++) {
+                if (hourSelect.options[i].value == hour) {
+                    hourSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            
+            const minuteSelect = document.getElementById('attendance-minute');
+            const roundedMinute = Math.floor(minute / 5) * 5;
+            for (let i = 0; i < minuteSelect.options.length; i++) {
+                if (minuteSelect.options[i].value == roundedMinute) {
+                    minuteSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            
             document.getElementById('attendance-modal').classList.remove('hidden');
         }
 
