@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('student_inventory_lendings', function (Blueprint $table) {
             $table->id();
             $table->uuid();
-            $table->foreignId('company_id')->constrained();
-            $table->foreignId('student_id')->constrained();
-            $table->foreignId('inventory_id')->constrained();
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
+            $table->foreignId('student_id')->constrained()->onDelete('cascade');
+            $table->foreignId('inventory_id')->constrained()->onDelete('cascade');
             $table->date('start_date');
             $table->date('end_date');
             $table->enum('status', ['active', 'completed'])->default('active');

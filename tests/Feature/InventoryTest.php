@@ -84,7 +84,7 @@ class InventoryTest extends TestCase
 
         $response->assertRedirect(route('inventory.index'));
         $response->assertSessionHas('success', 'Inventory item created successfully.');
-        
+
         $this->assertDatabaseHas('inventories', [
             'company_id' => $company->id,
             'name' => 'New Inventory Item',
@@ -134,7 +134,7 @@ class InventoryTest extends TestCase
 
         $response->assertRedirect(route('inventory.show', $inventory->uuid));
         $response->assertSessionHas('success', 'Inventory item updated successfully.');
-        
+
         $this->assertDatabaseHas('inventories', [
             'id' => $inventory->id,
             'name' => 'Updated Name',
@@ -184,7 +184,7 @@ class InventoryTest extends TestCase
             'user_id' => $user2->id,
             'name' => 'Company 2',
         ]);
-        
+
         $inventory = Inventory::create([
             'uuid' => Str::uuid(),
             'company_id' => $company2->id,
@@ -227,7 +227,7 @@ class InventoryTest extends TestCase
 
         $response->assertRedirect(route('inventory.index'));
         $response->assertSessionHas('success', 'Inventory item deleted successfully.');
-        
+
         $this->assertDatabaseMissing('inventories', [
             'id' => $inventory->id,
         ]);
@@ -257,6 +257,8 @@ class InventoryTest extends TestCase
         ]);
 
         $lending = \App\Models\StudentInventoryLending::create([
+            'uuid' => Str::uuid(),
+            'company_id' => $company->id,
             'student_id' => $student->id,
             'inventory_id' => $inventory->id,
             'start_date' => now(),
@@ -271,11 +273,11 @@ class InventoryTest extends TestCase
         $response = $this->delete(route('inventory.destroy', $inventory->uuid));
 
         $response->assertRedirect(route('inventory.index'));
-        
+
         $this->assertDatabaseMissing('inventories', [
             'id' => $inventory->id,
         ]);
-        
+
         $this->assertDatabaseMissing('student_inventory_lendings', [
             'id' => $lending->id,
         ]);
@@ -294,7 +296,7 @@ class InventoryTest extends TestCase
             'user_id' => $user2->id,
             'name' => 'Company 2',
         ]);
-        
+
         $inventory = Inventory::create([
             'uuid' => Str::uuid(),
             'company_id' => $company2->id,
@@ -307,7 +309,7 @@ class InventoryTest extends TestCase
         $response = $this->delete(route('inventory.destroy', $inventory->uuid));
 
         $response->assertStatus(404);
-        
+
         $this->assertDatabaseHas('inventories', [
             'id' => $inventory->id,
             'name' => 'Test Inventory',
