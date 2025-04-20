@@ -3,6 +3,7 @@
 use App\Http\Controllers\GuardiansController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\StudentsController;
+use App\Http\Controllers\TeachingAgreementsController;
 use App\Http\Controllers\TimetableController;
 use App\Http\Controllers\WaitingListController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,10 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/inventory/{uuid}', [InventoryController::class, 'update'])->name('inventory.update');
     Route::delete('/inventory/{uuid}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
     Route::post('/lendings', [InventoryController::class, 'storeLending'])->name('lendings.store');
+    
+    Route::post('/teaching-agreements', [TeachingAgreementsController::class, 'store'])->name('teaching-agreements.store');
+    Route::put('/teaching-agreements/{id}', [TeachingAgreementsController::class, 'update'])->name('teaching-agreements.update');
+    Route::delete('/teaching-agreements/{id}', [TeachingAgreementsController::class, 'destroy'])->name('teaching-agreements.destroy');
 });
 
 require __DIR__.'/auth.php';
