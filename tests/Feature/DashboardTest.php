@@ -30,7 +30,7 @@ class DashboardTest extends TestCase
         ]);
 
         $today = Carbon::today();
-        $weekday = $today->format('l'); // e.g., "Monday"
+        $weekday = $today->dayOfWeek; // 0 (Sunday) through 6 (Saturday)
 
         StudentTeachingAgreement::factory()->create([
             'company_id' => $company->id,
