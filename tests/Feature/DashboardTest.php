@@ -30,17 +30,18 @@ class DashboardTest extends TestCase
         ]);
 
         $today = Carbon::today();
-        $weekday = $today->dayOfWeek; // 0 (Sunday) through 6 (Saturday)
-
+        $weekday = $today->dayOfWeek;
+        
         StudentTeachingAgreement::factory()->create([
             'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Test Agreement',
-            'start_date' => $today->subDays(7),
-            'end_date' => $today->addDays(30),
+            'start_date' => $today->copy()->subDays(7),
+            'end_date' => $today->copy()->addDays(30),
             'weekday' => $weekday,
-            'time' => $today->setHour(14)->setMinute(30),
+            'time' => $today->copy()->setHour(14)->setMinute(30),
             'duration' => 45,
+            'interval' => 'weekly',
         ]);
 
         $response = $this
