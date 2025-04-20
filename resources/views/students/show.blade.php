@@ -1024,7 +1024,7 @@
 
         function confirmDeleteAgreement(uuid) {
             const form = document.getElementById('delete-teaching-agreement-form');
-            form.action = "{{ route('teaching-agreements.destroy', '') }}/" + uuid;
+            form.action = "{{ route('teaching-agreements.destroy', '__placeholder__') }}".replace('__placeholder__', uuid);
             document.getElementById('delete-teaching-agreement-modal').classList.remove('hidden');
         }
 
