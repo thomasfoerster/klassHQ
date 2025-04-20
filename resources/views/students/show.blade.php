@@ -186,6 +186,7 @@
                                             </button>
                                         </div>
                                         
+                                        <div class="font-medium mb-1">Title</div>
                                         <h3 class="font-medium">{{ $agreement->title }}</h3>
 
                                         <div class="mt-2 space-y-1 text-sm">
@@ -878,7 +879,7 @@
         function openEditAgreementModal(uuid) {
             @if(isset($teachingAgreements))
                 @foreach($teachingAgreements as $agreement)
-                    if ({{ $agreement->id }} === parseInt(id)) {
+                    if ("{{ $agreement->uuid }}" === uuid) {
                         document.getElementById('edit_title').value = "{{ $agreement->title }}";
                         document.getElementById('edit_start_date').value = "{{ $agreement->start_date->format('Y-m-d') }}";
                         document.getElementById('edit_end_date').value = "{{ $agreement->end_date->format('Y-m-d') }}";
