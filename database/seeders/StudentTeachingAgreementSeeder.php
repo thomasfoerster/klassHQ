@@ -6,6 +6,7 @@ use App\Models\Student;
 use App\Models\StudentTeachingAgreement;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class StudentTeachingAgreementSeeder extends Seeder
 {
@@ -30,6 +31,8 @@ class StudentTeachingAgreementSeeder extends Seeder
 
         foreach ($students as $student) {
             StudentTeachingAgreement::create([
+                'uuid' => (string) Str::uuid(),
+                'company_id' => 1,
                 'student_id' => $student->id,
                 'title' => $titles[array_rand($titles)],
                 'start_date' => Carbon::now()->subMonths(rand(1, 6)),
@@ -43,6 +46,8 @@ class StudentTeachingAgreementSeeder extends Seeder
             ]);
 
             StudentTeachingAgreement::create([
+                'uuid' => (string) Str::uuid(),
+                'company_id' => 1,
                 'student_id' => $student->id,
                 'title' => $titles[array_rand($titles)],
                 'start_date' => Carbon::now()->subYears(1)->subMonths(rand(1, 6)),
