@@ -22,7 +22,7 @@ return new class extends Migration
             $table->enum('interval', ['weekly', 'biweekly', 'monthly']);
             $table->tinyInteger('weekday'); // 0 = Sunday, 1 = Monday, etc.
             $table->time('time');
-            $table->integer('duration', [15, 30, 45, 60, 90, 120]);
+            $table->integer('duration', false, true); // Duration in minutes
             $table->timestamps();
         });
     }

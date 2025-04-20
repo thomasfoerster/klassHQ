@@ -11,6 +11,8 @@ class StudentTeachingAgreement extends Model
     use HasFactory;
 
     protected $fillable = [
+        'uuid',
+        'company_id',
         'student_id',
         'title',
         'start_date',
