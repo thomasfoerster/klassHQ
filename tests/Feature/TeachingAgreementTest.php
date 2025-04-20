@@ -158,7 +158,7 @@ class TeachingAgreementTest extends TestCase
 
         $student = Student::create([
             'uuid' => \Illuminate\Support\Str::uuid(),
-            'company_id' => 1,
+            'company_id' => $company->id,
             'name' => 'Test Student',
             'email' => 'test@example.com',
             'phone' => '123456789',
@@ -220,7 +220,7 @@ class TeachingAgreementTest extends TestCase
 
         $student = Student::create([
             'uuid' => \Illuminate\Support\Str::uuid(),
-            'company_id' => 1,
+            'company_id' => $company->id,
             'name' => 'Test Student',
             'email' => 'test@example.com',
             'phone' => '123456789',
