@@ -53,6 +53,22 @@
                         <div class="p-6 text-gray-900">
                             <h2 class="text-lg font-semibold mb-4">Attendance & Progress Tracking</h2>
 
+                            @if(session('success'))
+                                <div class="mt-4 p-4 bg-green-50 text-green-800 rounded-md">
+                                    {{ session('success') }}
+                                </div>
+                            @endif
+
+                            @if($errors->any())
+                                <div class="mt-4 p-4 bg-red-50 text-red-800 rounded-md">
+                                    <ul class="list-disc pl-5">
+                                        @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+
                             <!-- Attendance Form -->
                             <div class="mb-6 p-4 bg-gray-50 rounded-lg">
                                 <h3 class="text-md font-medium mb-3">Record New Attendance</h3>
@@ -93,7 +109,7 @@
                                         <textarea id="notes" name="notes" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
                                     </div>
                                     <div>
-                                        <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                        <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                                             Save Record
                                         </button>
                                     </div>
@@ -132,22 +148,6 @@
                                     </tbody>
                                 </table>
                             </div>
-
-                            @if(session('success'))
-                                <div class="mt-4 p-4 bg-green-50 text-green-800 rounded-md">
-                                    {{ session('success') }}
-                                </div>
-                            @endif
-
-                            @if($errors->any())
-                                <div class="mt-4 p-4 bg-red-50 text-red-800 rounded-md">
-                                    <ul class="list-disc pl-5">
-                                        @foreach($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </div>
@@ -478,7 +478,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Delete Teaching Agreement Confirmation Modal -->
     <div id="delete-teaching-agreement-modal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center hidden z-50">
         <div class="bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:max-w-md sm:w-full">

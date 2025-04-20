@@ -9,15 +9,15 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
                     </svg>
-                    {{ __('Previous Week') }}
+                    {{ __('1 Week Back') }}
                 </a>
                 @if(!$currentWeek)
                 <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
-                    {{ __('Today') }}
+                    {{ __('Show Current Week') }}
                 </a>
                 @endif
                 <a href="{{ route('dashboard', ['week_offset' => $weekOffset + 1]) }}" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">
-                    {{ __('Next Week') }}
+                    {{ __('1 Week Forward') }}
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                     </svg>
@@ -30,7 +30,9 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
-                    <div class="font-medium text-gray-500 text-sm mb-2">{{ $days[0]['date']->startOfWeek()->format('d.m.Y') }} - {{ $days[6]['date']->format('d.m.Y') }}</div>
+                    <h2 class="text-lg font-semibold mb-4">
+                        {{ $days[0]['date']->startOfWeek()->format('d.m.Y') }} - {{ $days[6]['date']->format('d.m.Y') }}
+                    </h2>
                     <div class="border rounded-lg overflow-hidden">
                         @foreach($days as $day)
                             <div class="flex border-b last:border-b-0">
@@ -144,9 +146,9 @@
         function openAttendanceModal(studentUuid, studentName, date, hour, minute) {
             document.getElementById('modal-student-name').textContent = studentName;
             document.getElementById('attendance-form').action = `/students/${studentUuid}/attendance`;
-            
+
             document.getElementById('attendance-date').value = date;
-            
+
             const hourSelect = document.getElementById('attendance-hour');
             for (let i = 0; i < hourSelect.options.length; i++) {
                 if (hourSelect.options[i].value == hour) {
@@ -154,7 +156,7 @@
                     break;
                 }
             }
-            
+
             const minuteSelect = document.getElementById('attendance-minute');
             const roundedMinute = Math.floor(minute / 5) * 5;
             for (let i = 0; i < minuteSelect.options.length; i++) {
@@ -163,7 +165,7 @@
                     break;
                 }
             }
-            
+
             document.getElementById('attendance-modal').classList.remove('hidden');
         }
 
