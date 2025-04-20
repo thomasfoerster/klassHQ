@@ -106,7 +106,7 @@ class StudentsTest extends TestCase
         $response->assertViewHas('student');
         $response->assertViewHas('guardians');
         $response->assertViewHas('attendanceRecords');
-        $response->assertViewHas('agreements');
+        $response->assertViewHas('teachingAgreements');
         $response->assertSee($student->name);
     }
 
