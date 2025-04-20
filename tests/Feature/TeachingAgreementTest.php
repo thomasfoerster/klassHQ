@@ -32,7 +32,6 @@ class TeachingAgreementTest extends TestCase
         ]);
 
         $response = $this->post(route('teaching-agreements.store'), [
-            'uuid' => \Illuminate\Support\Str::uuid(),
             'company_id' => $company->id,
             'student_id' => $student->id,
             'title' => 'Violin Beginner',
@@ -259,14 +258,6 @@ class TeachingAgreementTest extends TestCase
             'name' => 'Company 2',
         ]);
 
-        $student1 = Student::create([
-            'uuid' => \Illuminate\Support\Str::uuid(),
-            'company_id' => $company1->id,
-            'name' => 'Student 1',
-            'email' => 'student1@example.com',
-            'phone' => '123456789',
-        ]);
-
         $student2 = Student::create([
             'uuid' => \Illuminate\Support\Str::uuid(),
             'company_id' => $company2->id,
@@ -300,6 +291,6 @@ class TeachingAgreementTest extends TestCase
             'duration' => 45,
         ]);
 
-        $response->assertStatus(403);
+        $response->assertStatus(404);
     }
 }

@@ -6,6 +6,7 @@ use App\Models\Student;
 use App\Models\StudentTeachingAgreement;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class TeachingAgreementsController extends Controller
 {
@@ -33,6 +34,8 @@ class TeachingAgreementsController extends Controller
         }
 
         $agreement = new StudentTeachingAgreement();
+        $agreement->uuid = (string) Str::uuid();
+        $agreement->company_id = $company->id;
         $agreement->student_id = $validated['student_id'];
         $agreement->title = $validated['title'];
         $agreement->start_date = $validated['start_date'];
