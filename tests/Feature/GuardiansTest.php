@@ -245,4 +245,132 @@ class GuardiansTest extends TestCase
             'id' => $student->id,
         ]);
     }
+
+    /**
+     * Test that a guardian can be updated.
+     */
+    public function test_guardian_can_be_updated(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $student = Student::factory()->create([
+            'company_id' => $company->id,
+        ]);
+
+        $guardian = Guardian::factory()->create([
+            'student_id' => $student->id,
+            'company_id' => $company->id,
+            'name' => 'Original Name',
+            'email' => 'original@example.com',
+            'phone' => '123-456-7890',
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->put(route('guardians.update', [
+                'studentUuid' => $student->uuid,
+                'guardianUuid' => $guardian->uuid,
+            ]), [
+                'name' => 'Updated Name',
+                'email' => 'updated@example.com',
+                'phone' => '987-654-3210',
+                'street' => 'Updated Street',
+                'zipcode' => '54321',
+                'city' => 'Updated City',
+                'countryCode' => 'US',
+            ]);
+
+        $response->assertRedirect(route('students.show', $student->uuid));
+        $response->assertSessionHas('success');
+
+        $this->assertDatabaseHas('guardians', [
+            'id' => $guardian->id,
+            'name' => 'Updated Name',
+            'email' => 'updated@example.com',
+            'phone' => '987-654-3210',
+            'street' => 'Updated Street',
+            'zipcode' => '54321',
+            'city' => 'Updated City',
+            'countryCode' => 'US',
+        ]);
+    }
+
+    /**
+     * Test that guardian update validation works.
+     */
+    public function test_guardian_update_validation(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $student = Student::factory()->create([
+            'company_id' => $company->id,
+        ]);
+
+        $guardian = Guardian::factory()->create([
+            'student_id' => $student->id,
+            'company_id' => $company->id,
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->put(route('guardians.update', [
+                'studentUuid' => $student->uuid,
+                'guardianUuid' => $guardian->uuid,
+            ]), [
+                'name' => '', // Empty name
+                'email' => 'invalid-email', // Invalid email
+            ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasErrors(['name', 'email']);
+    }
+
+    /**
+     * Test that a user cannot update a guardian from a student of another company.
+     */
+    public function test_user_cannot_update_guardian_from_student_of_another_company(): void
+    {
+        $user1 = User::factory()->create();
+        $company1 = Company::factory()->create([
+            'user_id' => $user1->id,
+        ]);
+
+        $user2 = User::factory()->create();
+        $company2 = Company::factory()->create([
+            'user_id' => $user2->id,
+        ]);
+
+        $student = Student::factory()->create([
+            'company_id' => $company2->id,
+        ]);
+
+        $guardian = Guardian::factory()->create([
+            'student_id' => $student->id,
+            'company_id' => $company2->id,
+            'name' => 'Original Name',
+        ]);
+
+        $response = $this
+            ->actingAs($user1)
+            ->put(route('guardians.update', [
+                'studentUuid' => $student->uuid,
+                'guardianUuid' => $guardian->uuid,
+            ]), [
+                'name' => 'Unauthorized Update',
+                'email' => 'unauthorized@example.com',
+            ]);
+
+        $response->assertStatus(404);
+        
+        $this->assertDatabaseHas('guardians', [
+            'id' => $guardian->id,
+            'name' => 'Original Name',
+        ]);
+    }
 }
