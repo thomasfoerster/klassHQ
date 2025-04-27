@@ -41,9 +41,9 @@ Route::patch('company/settings/waitinglist', [App\Http\Controllers\CompanySettin
     ->middleware(['auth'])
     ->name('company.settings.update.waitinglist');
 
-Route::get('/waiting-list/{slug}', [App\Http\Controllers\WaitingListController::class, 'publicForm'])
+Route::get('/waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'show'])
     ->name('waiting-list.public');
-Route::post('/waiting-list/{slug}', [App\Http\Controllers\WaitingListController::class, 'store'])
+Route::post('/waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'store'])
     ->name('waiting-list.store');
 
 Route::middleware(['auth'])->group(function () {
