@@ -24,7 +24,7 @@ class WaitingListTest extends TestCase
         $company = Company::factory()->create([
             'user_id' => $user->id,
         ]);
-        
+
         $settings = CompanySettings::create([
             'company_id' => $company->id,
             'waitinglist_active' => true,
@@ -52,7 +52,7 @@ class WaitingListTest extends TestCase
             'street' => 'Test Street',
             'city' => 'Test City',
         ]);
-        
+
         $settings = CompanySettings::create([
             'company_id' => $company->id,
             'waitinglist_active' => true,
@@ -77,7 +77,7 @@ class WaitingListTest extends TestCase
         $company = Company::factory()->create([
             'user_id' => $user->id,
         ]);
-        
+
         $settings = CompanySettings::create([
             'company_id' => $company->id,
             'waitinglist_active' => false,
@@ -98,7 +98,7 @@ class WaitingListTest extends TestCase
         $company = Company::factory()->create([
             'user_id' => $user->id,
         ]);
-        
+
         $settings = CompanySettings::create([
             'company_id' => $company->id,
             'waitinglist_active' => true,
@@ -118,8 +118,8 @@ class WaitingListTest extends TestCase
 
         $response->assertRedirect();
         $response->assertSessionHas('status', 'waiting-list-entry-created');
-        
-        $this->assertDatabaseHas('waiting_list_entries', [
+
+        $this->assertDatabaseHas('waiting_list', [
             'company_id' => $company->id,
             'name' => 'Test Student',
             'email' => 'test@example.com',
@@ -135,13 +135,13 @@ class WaitingListTest extends TestCase
     /**
      * Test that waiting list entries are displayed on the admin page.
      */
-    public function test_waiting_list_entries_are_displayed_on_admin_page(): void
+    public function test_waiting_list_are_displayed_on_admin_page(): void
     {
         $user = User::factory()->create();
         $company = Company::factory()->create([
             'user_id' => $user->id,
         ]);
-        
+
         $settings = CompanySettings::create([
             'company_id' => $company->id,
             'waitinglist_active' => true,
