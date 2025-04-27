@@ -147,6 +147,59 @@
                     </section>
                 </div>
             </div>
+
+            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+                <div class="max-w-xl">
+                    <section>
+                        <header>
+                            <h2 class="text-lg font-medium text-gray-900">
+                                {{ __('Wishlist Settings') }}
+                            </h2>
+
+                            <p class="mt-1 text-sm text-gray-600">
+                                {{ __("Configure your company's wishlist settings.") }}
+                            </p>
+                        </header>
+
+                        <form method="post" action="{{ route('company.settings.update') }}" class="mt-6 space-y-6">
+                            @csrf
+                            @method('patch')
+
+                            <div class="flex items-center">
+                                <input id="wishlist_active" name="wishlist_active" type="checkbox" value="1" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" {{ old('wishlist_active', $settings->wishlist_active) ? 'checked' : '' }}>
+                                <label for="wishlist_active" class="ml-2 block text-sm text-gray-900">{{ __('Enable Wishlist') }}</label>
+                                <x-input-error class="mt-2" :messages="$errors->get('wishlist_active')" />
+                            </div>
+
+                            <div>
+                                <x-input-label for="wishlist_slug" :value="__('Wishlist URL Slug')" />
+                                <div class="flex mt-1">
+                                    <span class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md">
+                                        {{ request()->getSchemeAndHttpHost() }}/wishlist/
+                                    </span>
+                                    <x-text-input id="wishlist_slug" name="wishlist_slug" type="text" class="rounded-none rounded-r-md block w-full" :value="old('wishlist_slug', $settings->wishlist_slug)" required />
+                                </div>
+                                <p class="mt-1 text-sm text-gray-500">{{ __('This will be the URL where your wishlist can be accessed publicly.') }}</p>
+                                <x-input-error class="mt-2" :messages="$errors->get('wishlist_slug')" />
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <x-primary-button>{{ __('Save') }}</x-primary-button>
+
+                                @if (session('status') === 'company-updated')
+                                    <p
+                                        x-data="{ show: true }"
+                                        x-show="show"
+                                        x-transition
+                                        x-init="setTimeout(() => show = false, 2000)"
+                                        class="text-sm text-gray-600"
+                                    >{{ __('Saved.') }}</p>
+                                @endif
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </div>
         </div>
     </div>
 </x-app-layout>
