@@ -53,9 +53,9 @@ class CompanySettingsTest extends TestCase
     }
 
     /**
-     * Test that a company can update its wishlist settings.
+     * Test that a company can update its waitinglist settings.
      */
-    public function test_company_can_update_wishlist_settings(): void
+    public function test_company_can_update_waitinglist_settings(): void
     {
         $user = User::factory()->create();
         $company = Company::factory()->create([
@@ -64,29 +64,29 @@ class CompanySettingsTest extends TestCase
 
         $settings = CompanySettings::create([
             'company_id' => $company->id,
-            'wishlist_active' => false,
-            'wishlist_slug' => 'test-slug-' . uniqid(),
+            'waitinglist_active' => false,
+            'waitinglist_slug' => 'test-slug-' . uniqid(),
         ]);
 
         $response = $this
             ->actingAs($user)
-            ->patch(route('company.settings.update.wishlist'), [
-                'wishlist_active' => true,
-                'wishlist_slug' => 'new-test-slug',
+            ->patch(route('company.settings.update.waitinglist'), [
+                'waitinglist_active' => true,
+                'waitinglist_slug' => 'new-test-slug',
             ]);
 
         $response->assertRedirect(route('company.settings'));
         $this->assertDatabaseHas('company_settings', [
             'company_id' => $company->id,
-            'wishlist_active' => true,
-            'wishlist_slug' => 'new-test-slug',
+            'waitinglist_active' => true,
+            'waitinglist_slug' => 'new-test-slug',
         ]);
     }
 
     /**
-     * Test that wishlist slug must be unique.
+     * Test that waitinglist slug must be unique.
      */
-    public function test_wishlist_slug_must_be_unique(): void
+    public function test_waitinglist_slug_must_be_unique(): void
     {
         $user1 = User::factory()->create();
         $company1 = Company::factory()->create([
@@ -100,30 +100,30 @@ class CompanySettingsTest extends TestCase
 
         $settings1 = CompanySettings::create([
             'company_id' => $company1->id,
-            'wishlist_active' => true,
-            'wishlist_slug' => 'unique-slug',
+            'waitinglist_active' => true,
+            'waitinglist_slug' => 'unique-slug',
         ]);
 
         $response = $this
             ->actingAs($user2)
-            ->patch(route('company.settings.update.wishlist'), [
-                'wishlist_active' => true,
-                'wishlist_slug' => 'unique-slug', // Same as company1
+            ->patch(route('company.settings.update.waitinglist'), [
+                'waitinglist_active' => true,
+                'waitinglist_slug' => 'unique-slug', // Same as company1
             ]);
 
-        $response->assertSessionHasErrors('wishlist_slug');
-        
+        $response->assertSessionHasErrors('waitinglist_slug');
+
         $response = $this
             ->actingAs($user2)
-            ->patch(route('company.settings.update.wishlist'), [
-                'wishlist_active' => true,
-                'wishlist_slug' => 'different-slug',
+            ->patch(route('company.settings.update.waitinglist'), [
+                'waitinglist_active' => true,
+                'waitinglist_slug' => 'different-slug',
             ]);
 
         $response->assertRedirect(route('company.settings'));
         $this->assertDatabaseHas('company_settings', [
             'company_id' => $company2->id,
-            'wishlist_slug' => 'different-slug',
+            'waitinglist_slug' => 'different-slug',
         ]);
     }
 }
