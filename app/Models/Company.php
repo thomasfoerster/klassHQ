@@ -19,6 +19,11 @@ class Company extends Model
     protected $fillable = [
         'user_id',
         'name',
+        'street',
+        'zipcode',
+        'city',
+        'country_code',
+        'vat_id',
     ];
     
     /**

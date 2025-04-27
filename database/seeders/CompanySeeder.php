@@ -17,6 +17,11 @@ class CompanySeeder extends Seeder
         DB::table('companies')->insert([
             'user_id' => 1,
             'name' => 'Music Studio 21',
+            'street' => 'Musikstraße 42',
+            'zipcode' => '12345',
+            'city' => 'Berlin',
+            'country_code' => 'DE',
+            'vat_id' => 'DE123456789',
             'created_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
         ]);
     }
