@@ -57,4 +57,12 @@ class Company extends Model
     {
         return $this->hasOne(CompanySettings::class);
     }
+    
+    /**
+     * Get the waiting list entries for this company.
+     */
+    public function waitingListEntries()
+    {
+        return $this->hasMany(WaitingListEntry::class);
+    }
 }
