@@ -165,9 +165,12 @@
                             @csrf
                             @method('patch')
 
-                            <div class="flex items-center">
-                                <input id="waitinglist_active" name="waitinglist_active" type="checkbox" value="1" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" {{ old('waitinglist_active', $settings->waitinglist_active) ? 'checked' : '' }}>
-                                <label for="waitinglist_active" class="ml-2 block text-sm text-gray-900">{{ __('Enable Waitinglist') }}</label>
+                            <div>
+                                <x-input-label for="waitinglist_active" :value="__('Enable Waitinglist')" />
+                                <select id="waitinglist_active" name="waitinglist_active" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                    <option value="0" {{ old('waitinglist_active', $settings->waitinglist_active) ? '' : 'selected' }}>{{ __('No') }}</option>
+                                    <option value="1" {{ old('waitinglist_active', $settings->waitinglist_active) ? 'selected' : '' }}>{{ __('Yes') }}</option>
+                                </select>
                                 <x-input-error class="mt-2" :messages="$errors->get('waitinglist_active')" />
                             </div>
 
