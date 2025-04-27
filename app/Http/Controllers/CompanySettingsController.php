@@ -31,9 +31,32 @@ class CompanySettingsController extends Controller
     }
 
     /**
-     * Update the company settings.
+     * Update the company information.
      */
-    public function update(Request $request)
+    public function updateCompany(Request $request)
+    {
+        $user = Auth::user();
+        $company = $user->company;
+
+        $companyValidated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'street' => ['nullable', 'string', 'max:255'],
+            'zipcode' => ['nullable', 'string', 'max:20'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'country_code' => ['nullable', 'string', 'size:2'],
+            'vat_id' => ['nullable', 'string', 'max:30'],
+        ]);
+
+        $company->fill($companyValidated);
+        $company->save();
+
+        return Redirect::route('company.settings')->with('status', 'company-info-updated');
+    }
+    
+    /**
+     * Update the wishlist settings.
+     */
+    public function updateWishlist(Request $request)
     {
         $user = Auth::user();
         $company = $user->company;
@@ -45,15 +68,6 @@ class CompanySettingsController extends Controller
                 'wishlist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
             ]);
         }
-
-        $companyValidated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'street' => ['nullable', 'string', 'max:255'],
-            'zipcode' => ['nullable', 'string', 'max:20'],
-            'city' => ['nullable', 'string', 'max:255'],
-            'country_code' => ['nullable', 'string', 'size:2'],
-            'vat_id' => ['nullable', 'string', 'max:30'],
-        ]);
 
         $settingsValidated = $request->validate([
             'wishlist_active' => ['boolean'],
@@ -74,12 +88,9 @@ class CompanySettingsController extends Controller
             ],
         ]);
 
-        $company->fill($companyValidated);
-        $company->save();
-
         $settings->fill($settingsValidated);
         $settings->save();
 
-        return Redirect::route('company.settings')->with('status', 'company-updated');
+        return Redirect::route('company.settings')->with('status', 'wishlist-settings-updated');
     }
 }

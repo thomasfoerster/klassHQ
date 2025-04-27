@@ -20,7 +20,7 @@
                             </p>
                         </header>
 
-                        <form method="post" action="{{ route('company.settings.update') }}" class="mt-6 space-y-6">
+                        <form method="post" action="{{ route('company.settings.update.company') }}" class="mt-6 space-y-6">
                             @csrf
                             @method('patch')
 
@@ -161,7 +161,7 @@
                             </p>
                         </header>
 
-                        <form method="post" action="{{ route('company.settings.update') }}" class="mt-6 space-y-6">
+                        <form method="post" action="{{ route('company.settings.update.wishlist') }}" class="mt-6 space-y-6">
                             @csrf
                             @method('patch')
 
@@ -186,7 +186,7 @@
                             <div class="flex items-center gap-4">
                                 <x-primary-button>{{ __('Save') }}</x-primary-button>
 
-                                @if (session('status') === 'company-updated')
+                                @if (session('status') === 'wishlist-settings-updated')
                                     <p
                                         x-data="{ show: true }"
                                         x-show="show"
