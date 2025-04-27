@@ -14,8 +14,19 @@ class CompanySettingsController extends Controller
      */
     public function edit()
     {
+        $company = Auth::user()->company;
+        $settings = $company->settings;
+        
+        if (!$settings) {
+            $settings = $company->settings()->create([
+                'wishlist_active' => false,
+                'wishlist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
+            ]);
+        }
+        
         return view('company.settings', [
-            'company' => Auth::user()->company,
+            'company' => $company,
+            'settings' => $settings,
         ]);
     }
 
@@ -26,8 +37,16 @@ class CompanySettingsController extends Controller
     {
         $user = Auth::user();
         $company = $user->company;
+        $settings = $company->settings;
+        
+        if (!$settings) {
+            $settings = $company->settings()->create([
+                'wishlist_active' => false,
+                'wishlist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
+            ]);
+        }
 
-        $validated = $request->validate([
+        $companyValidated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'street' => ['nullable', 'string', 'max:255'],
             'zipcode' => ['nullable', 'string', 'max:20'],
@@ -36,8 +55,30 @@ class CompanySettingsController extends Controller
             'vat_id' => ['nullable', 'string', 'max:30'],
         ]);
 
-        $company->fill($validated);
+        $settingsValidated = $request->validate([
+            'wishlist_active' => ['boolean'],
+            'wishlist_slug' => [
+                'required', 
+                'string', 
+                'max:255', 
+                'regex:/^[a-z0-9-]+$/',
+                function ($attribute, $value, $fail) use ($company, $settings) {
+                    $exists = \App\Models\CompanySettings::where('wishlist_slug', $value)
+                        ->where('company_id', '!=', $company->id)
+                        ->exists();
+                    
+                    if ($exists) {
+                        $fail(__('The wishlist slug has already been taken.'));
+                    }
+                },
+            ],
+        ]);
+
+        $company->fill($companyValidated);
         $company->save();
+
+        $settings->fill($settingsValidated);
+        $settings->save();
 
         return Redirect::route('company.settings')->with('status', 'company-updated');
     }
