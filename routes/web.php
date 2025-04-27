@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
 
+Route::get('/language/{locale}', [App\Http\Controllers\LanguageController::class, 'switchLang'])->name('language.switch');
+
 Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
