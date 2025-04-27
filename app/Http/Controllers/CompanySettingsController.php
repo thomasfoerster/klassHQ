@@ -16,14 +16,14 @@ class CompanySettingsController extends Controller
     {
         $company = Auth::user()->company;
         $settings = $company->settings;
-        
+
         if (!$settings) {
             $settings = $company->settings()->create([
                 'wishlist_active' => false,
                 'wishlist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
             ]);
         }
-        
+
         return view('company.settings', [
             'company' => $company,
             'settings' => $settings,
@@ -50,9 +50,9 @@ class CompanySettingsController extends Controller
         $company->fill($companyValidated);
         $company->save();
 
-        return Redirect::route('company.settings')->with('status', 'company-info-updated');
+        return Redirect::route('company.settings')->with('status', 'company-address-updated');
     }
-    
+
     /**
      * Update the wishlist settings.
      */
@@ -61,7 +61,7 @@ class CompanySettingsController extends Controller
         $user = Auth::user();
         $company = $user->company;
         $settings = $company->settings;
-        
+
         if (!$settings) {
             $settings = $company->settings()->create([
                 'wishlist_active' => false,
@@ -72,15 +72,15 @@ class CompanySettingsController extends Controller
         $settingsValidated = $request->validate([
             'wishlist_active' => ['boolean'],
             'wishlist_slug' => [
-                'required', 
-                'string', 
-                'max:255', 
+                'required',
+                'string',
+                'max:255',
                 'regex:/^[a-z0-9-]+$/',
                 function ($attribute, $value, $fail) use ($company, $settings) {
                     $exists = \App\Models\CompanySettings::where('wishlist_slug', $value)
                         ->where('company_id', '!=', $company->id)
                         ->exists();
-                    
+
                     if ($exists) {
                         $fail(__('The wishlist slug has already been taken.'));
                     }
