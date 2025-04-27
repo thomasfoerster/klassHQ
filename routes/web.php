@@ -33,9 +33,13 @@ Route::get('company/settings', [App\Http\Controllers\CompanySettingsController::
     ->middleware(['auth'])
     ->name('company.settings');
     
-Route::patch('company/settings', [App\Http\Controllers\CompanySettingsController::class, 'update'])
+Route::patch('company/settings/company', [App\Http\Controllers\CompanySettingsController::class, 'updateCompany'])
     ->middleware(['auth'])
-    ->name('company.settings.update');
+    ->name('company.settings.update.company');
+    
+Route::patch('company/settings/wishlist', [App\Http\Controllers\CompanySettingsController::class, 'updateWishlist'])
+    ->middleware(['auth'])
+    ->name('company.settings.update.wishlist');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/timetable', [TimetableController::class, 'index'])->name('timetable');
