@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
+
+class LanguageController extends Controller
+{
+    /**
+     * Change the application language.
+     */
+    public function switchLang(Request $request, string $locale)
+    {
+        if (!in_array($locale, ['en', 'de'])) {
+            $locale = 'en';
+        }
+        
+        if (Auth::check()) {
+            $user = Auth::user();
+            $user->locale = $locale;
+            $user->save();
+        }
+        
+        Session::put('locale', $locale);
+        
+        App::setLocale($locale);
+        
+        return redirect()->back();
+    }
+}
