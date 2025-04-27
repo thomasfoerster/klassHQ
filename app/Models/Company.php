@@ -50,4 +50,11 @@ class Company extends Model
         return $this->hasMany(Inventory::class);
     }
 
+    /**
+     * Get the settings associated with the company.
+     */
+    public function settings()
+    {
+        return $this->hasOne(CompanySettings::class);
+    }
 }
