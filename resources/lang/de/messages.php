@@ -34,4 +34,11 @@ return [
     
     'language_menu' => 'Sprache',
     'switch_language' => 'Sprache wechseln',
+    
+    'week_back' => '1 Woche zurück',
+    'show_current_week' => 'Aktuelle Woche anzeigen',
+    'week_forward' => '1 Woche vorwärts',
+    'add_attendance' => 'Anwesenheit hinzufügen',
+    'no_agreements' => 'Keine Vereinbarungen',
+    'cancel' => 'Abbrechen',
 ];
