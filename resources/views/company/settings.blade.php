@@ -166,6 +166,7 @@
                             @method('patch')
 
                             <div class="flex items-center">
+                                <input type="hidden" name="wishlist_active" value="0">
                                 <input id="wishlist_active" name="wishlist_active" type="checkbox" value="1" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" {{ old('wishlist_active', $settings->wishlist_active) ? 'checked' : '' }}>
                                 <label for="wishlist_active" class="ml-2 block text-sm text-gray-900">{{ __('Enable Wishlist') }}</label>
                                 <x-input-error class="mt-2" :messages="$errors->get('wishlist_active')" />
