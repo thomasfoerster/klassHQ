@@ -41,9 +41,9 @@ Route::patch('company/settings/waitinglist', [App\Http\Controllers\CompanySettin
     ->middleware(['auth'])
     ->name('company.settings.update.waitinglist');
 
-Route::get('/waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'show'])
+Route::get('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'show'])
     ->name('waiting-list.public');
-Route::post('/waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'store'])
+Route::post('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'store'])
     ->name('waiting-list.store');
 
 Route::middleware(['auth'])->group(function () {
@@ -60,6 +60,9 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/students/{studentUuid}/guardians/{guardianUuid}', [GuardiansController::class, 'destroy'])->name('guardians.destroy');
 
     Route::get('/waiting-list', [WaitingListController::class, 'index'])->name('waiting-list');
+    Route::get('/waiting-list/{waitingListEntry}', [WaitingListController::class, 'show'])->name('waiting-list.show');
+    Route::delete('/waiting-list/{waitingListEntry}', [WaitingListController::class, 'destroy'])->name('waiting-list.destroy');
+    Route::post('/waiting-list/{waitingListEntry}/create-student', [WaitingListController::class, 'createStudent'])->name('waiting-list.create-student');
 
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
