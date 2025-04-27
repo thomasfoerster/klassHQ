@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,11 +18,16 @@ class SetLocale
     public function handle(Request $request, Closure $next): Response
     {
         if (Auth::check() && Auth::user()->locale) {
-            App::setLocale(Auth::user()->locale);
+            $userLocale = Auth::user()->locale;
+            App::setLocale($userLocale);
+            Session::put('locale', $userLocale); // Ensure session matches user preference
         } 
         elseif (Session::has('locale')) {
-            App::setLocale(Session::get('locale'));
+            $sessionLocale = Session::get('locale');
+            App::setLocale($sessionLocale);
         }
+        
+        app()->setLocale(App::getLocale());
         
         return $next($request);
     }
