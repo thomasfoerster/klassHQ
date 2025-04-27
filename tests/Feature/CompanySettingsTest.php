@@ -14,6 +14,45 @@ class CompanySettingsTest extends TestCase
     use RefreshDatabase;
 
     /**
+     * Test that a company can update its information.
+     */
+    public function test_company_can_update_information(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+            'name' => 'Old Company Name',
+            'street' => 'Old Street',
+            'city' => 'Old City',
+            'zipcode' => '12345',
+            'country_code' => 'DE',
+            'vat_id' => 'DE123456789',
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->patch(route('company.settings.update.company'), [
+                'name' => 'New Company Name',
+                'street' => 'New Street',
+                'city' => 'New City',
+                'zipcode' => '54321',
+                'country_code' => 'US',
+                'vat_id' => 'US987654321',
+            ]);
+
+        $response->assertRedirect(route('company.settings'));
+        $this->assertDatabaseHas('companies', [
+            'id' => $company->id,
+            'name' => 'New Company Name',
+            'street' => 'New Street',
+            'city' => 'New City',
+            'zipcode' => '54321',
+            'country_code' => 'US',
+            'vat_id' => 'US987654321',
+        ]);
+    }
+
+    /**
      * Test that a company can update its wishlist settings.
      */
     public function test_company_can_update_wishlist_settings(): void
@@ -31,8 +70,7 @@ class CompanySettingsTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->patch(route('company.settings.update'), [
-                'name' => $company->name,
+            ->patch(route('company.settings.update.wishlist'), [
                 'wishlist_active' => true,
                 'wishlist_slug' => 'new-test-slug',
             ]);
@@ -68,8 +106,7 @@ class CompanySettingsTest extends TestCase
 
         $response = $this
             ->actingAs($user2)
-            ->patch(route('company.settings.update'), [
-                'name' => $company2->name,
+            ->patch(route('company.settings.update.wishlist'), [
                 'wishlist_active' => true,
                 'wishlist_slug' => 'unique-slug', // Same as company1
             ]);
@@ -78,8 +115,7 @@ class CompanySettingsTest extends TestCase
         
         $response = $this
             ->actingAs($user2)
-            ->patch(route('company.settings.update'), [
-                'name' => $company2->name,
+            ->patch(route('company.settings.update.wishlist'), [
                 'wishlist_active' => true,
                 'wishlist_slug' => 'different-slug',
             ]);
