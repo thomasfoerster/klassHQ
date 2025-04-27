@@ -17,18 +17,40 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && Auth::user()->locale) {
-            $userLocale = Auth::user()->locale;
-            App::setLocale($userLocale);
-            Session::put('locale', $userLocale); // Ensure session matches user preference
-        } 
-        elseif (Session::has('locale')) {
-            $sessionLocale = Session::get('locale');
-            App::setLocale($sessionLocale);
+        // Prüfen auf URL-Parameter (z.B. ?locale=de)
+        if ($request->has('locale')) {
+            $requestLocale = $request->get('locale');
+            App::setLocale($requestLocale);
+            Session::put('locale', $requestLocale)->save();
+
+            // Optional: Auch in User-Profil speichern, wenn eingeloggt
+            if (Auth::check()) {
+                Auth::user()->update(['locale' => $requestLocale]);
+            }
+
+            return $next($request);
         }
-        
-        app()->setLocale(App::getLocale());
-        
+
+        // Prüfen auf Accept-Language Header
+        $httpLocale = $request->getPreferredLanguage(config('app.supported_locales', [config('app.locale')]));
+
+        // Prioritätsreihenfolge: User-Einstellung > Session > HTTP-Header > Default
+        if (Session::has('locale')) {
+            $locale = Session::get('locale');
+        } elseif (Auth::check() && Auth::user()->locale) {
+            $locale = Auth::user()->locale;
+        } elseif ($httpLocale) {
+            $locale = $httpLocale;
+        } else {
+            $locale = config('app.locale');
+        }
+
+        App::setLocale($locale);
+        Session::put('locale', $locale);
+        Session::save();
+
+        Log::debug('Locale set to: ' . App::getLocale());
+
         return $next($request);
     }
 }
