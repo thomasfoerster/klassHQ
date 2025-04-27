@@ -11,6 +11,7 @@ new class extends Component
 {
     public string $name = '';
     public string $email = '';
+    public string $locale = '';
 
     /**
      * Mount the component.
@@ -19,6 +20,7 @@ new class extends Component
     {
         $this->name = Auth::user()->name;
         $this->email = Auth::user()->email;
+        $this->locale = Auth::user()->locale ?? 'en';
     }
 
     /**
@@ -31,6 +33,7 @@ new class extends Component
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+            'locale' => ['required', 'string', 'in:en,de'],
         ]);
 
         $user->fill($validated);
@@ -105,6 +108,15 @@ new class extends Component
                     @endif
                 </div>
             @endif
+        </div>
+        
+        <div>
+            <x-input-label for="locale" :value="__('Language')" />
+            <select wire:model="locale" id="locale" name="locale" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                <option value="en">{{ __('English') }}</option>
+                <option value="de">{{ __('German') }}</option>
+            </select>
+            <x-input-error class="mt-2" :messages="$errors->get('locale')" />
         </div>
 
         <div class="flex items-center gap-4">
