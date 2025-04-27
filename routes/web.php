@@ -29,6 +29,14 @@ Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
 
+Route::get('company/settings', [App\Http\Controllers\CompanySettingsController::class, 'edit'])
+    ->middleware(['auth'])
+    ->name('company.settings');
+    
+Route::patch('company/settings', [App\Http\Controllers\CompanySettingsController::class, 'update'])
+    ->middleware(['auth'])
+    ->name('company.settings.update');
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/timetable', [TimetableController::class, 'index'])->name('timetable');
 
