@@ -2,22 +2,22 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Dashboard') }}
+                {{ __('messages.dashboard') }}
             </h2>
             <div class="flex space-x-4">
                 <a href="{{ route('dashboard', ['week_offset' => $weekOffset - 1]) }}" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
                     </svg>
-                    {{ __('1 Week Back') }}
+                    {{ __('messages.week_back') }}
                 </a>
                 @if(!$currentWeek)
                 <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
-                    {{ __('Show Current Week') }}
+                    {{ __('messages.show_current_week') }}
                 </a>
                 @endif
                 <a href="{{ route('dashboard', ['week_offset' => $weekOffset + 1]) }}" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">
-                    {{ __('1 Week Forward') }}
+                    {{ __('messages.week_forward') }}
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                     </svg>
@@ -67,7 +67,7 @@
                                                                 type="button"
                                                                 onclick="openAttendanceModal('{{ $agreement->student->uuid }}', '{{ $agreement->student->name }}', '{{ $day['date']->format('Y-m-d') }}', '{{ $agreement->time->format('H') }}', '{{ $agreement->time->format('i') }}')"
                                                                 class="text-xs bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded">
-                                                                {{ __('Add Attendance') }}
+                                                                {{ __('messages.add_attendance') }}
                                                             </button>
                                                         </div>
                                                     </div>
@@ -75,7 +75,7 @@
                                             @endforeach
                                         </div>
                                     @else
-                                        <div class="text-gray-400 italic">{{ __('No agreements') }}</div>
+                                        <div class="text-gray-400 italic">{{ __('messages.no_agreements') }}</div>
                                     @endif
                                 </div>
                             </div>
@@ -131,10 +131,10 @@
                     </div>
                     <div class="flex justify-between mt-4">
                         <button type="button" onclick="closeAttendanceModal()" class="px-4 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
-                            Cancel
+                            {{ __('messages.cancel') }}
                         </button>
                         <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
-                            Save
+                            {{ __('messages.save') }}
                         </button>
                     </div>
                 </form>
