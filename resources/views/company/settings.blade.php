@@ -153,40 +153,40 @@
                     <section>
                         <header>
                             <h2 class="text-lg font-medium text-gray-900">
-                                {{ __('Wishlist Settings') }}
+                                {{ __('Waitinglist Settings') }}
                             </h2>
 
                             <p class="mt-1 text-sm text-gray-600">
-                                {{ __("Configure your company's wishlist settings.") }}
+                                {{ __("Configure your company's waitinglist settings.") }}
                             </p>
                         </header>
 
-                        <form method="post" action="{{ route('company.settings.update.wishlist') }}" class="mt-6 space-y-6">
+                        <form method="post" action="{{ route('company.settings.update.waitinglist') }}" class="mt-6 space-y-6">
                             @csrf
                             @method('patch')
 
                             <div class="flex items-center">
-                                <input id="wishlist_active" name="wishlist_active" type="checkbox" value="1" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" {{ old('wishlist_active', $settings->wishlist_active) ? 'checked' : '' }}>
-                                <label for="wishlist_active" class="ml-2 block text-sm text-gray-900">{{ __('Enable Wishlist') }}</label>
-                                <x-input-error class="mt-2" :messages="$errors->get('wishlist_active')" />
+                                <input id="waitinglist_active" name="waitinglist_active" type="checkbox" value="1" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" {{ old('waitinglist_active', $settings->waitinglist_active) ? 'checked' : '' }}>
+                                <label for="waitinglist_active" class="ml-2 block text-sm text-gray-900">{{ __('Enable Waitinglist') }}</label>
+                                <x-input-error class="mt-2" :messages="$errors->get('waitinglist_active')" />
                             </div>
 
                             <div>
-                                <x-input-label for="wishlist_slug" :value="__('Wishlist URL Slug')" />
+                                <x-input-label for="waitinglist_slug" :value="__('Waitinglist URL Slug')" />
                                 <div class="flex mt-1">
                                     <span class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md">
-                                        {{ request()->getSchemeAndHttpHost() }}/wishlist/
+                                        {{ request()->getSchemeAndHttpHost() }}/waitinglist/
                                     </span>
-                                    <x-text-input id="wishlist_slug" name="wishlist_slug" type="text" class="rounded-none rounded-r-md block w-full" :value="old('wishlist_slug', $settings->wishlist_slug)" required />
+                                    <x-text-input id="waitinglist_slug" name="waitinglist_slug" type="text" class="rounded-none rounded-r-md block w-full" :value="old('waitinglist_slug', $settings->waitinglist_slug)" required />
                                 </div>
-                                <p class="mt-1 text-sm text-gray-500">{{ __('This will be the URL where your wishlist can be accessed publicly.') }}</p>
-                                <x-input-error class="mt-2" :messages="$errors->get('wishlist_slug')" />
+                                <p class="mt-1 text-sm text-gray-500">{{ __('This will be the URL where your waitinglist can be accessed publicly.') }}</p>
+                                <x-input-error class="mt-2" :messages="$errors->get('waitinglist_slug')" />
                             </div>
 
                             <div class="flex items-center gap-4">
                                 <x-primary-button>{{ __('Save') }}</x-primary-button>
 
-                                @if (session('status') === 'wishlist-settings-updated')
+                                @if (session('status') === 'waitinglist-settings-updated')
                                     <p
                                         x-data="{ show: true }"
                                         x-show="show"

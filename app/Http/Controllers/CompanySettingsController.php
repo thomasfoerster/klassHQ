@@ -19,8 +19,8 @@ class CompanySettingsController extends Controller
 
         if (!$settings) {
             $settings = $company->settings()->create([
-                'wishlist_active' => false,
-                'wishlist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
+                'waitinglist_active' => false,
+                'waitinglist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
             ]);
         }
 
@@ -54,9 +54,9 @@ class CompanySettingsController extends Controller
     }
 
     /**
-     * Update the wishlist settings.
+     * Update the waitinglist settings.
      */
-    public function updateWishlist(Request $request)
+    public function updateWaitinglist(Request $request)
     {
         $user = Auth::user();
         $company = $user->company;
@@ -64,25 +64,25 @@ class CompanySettingsController extends Controller
 
         if (!$settings) {
             $settings = $company->settings()->create([
-                'wishlist_active' => false,
-                'wishlist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
+                'waitinglist_active' => false,
+                'waitinglist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
             ]);
         }
 
         $settingsValidated = $request->validate([
-            'wishlist_active' => ['boolean'],
-            'wishlist_slug' => [
+            'waitinglist_active' => ['boolean'],
+            'waitinglist_slug' => [
                 'required',
                 'string',
                 'max:255',
                 'regex:/^[a-z0-9-]+$/',
                 function ($attribute, $value, $fail) use ($company, $settings) {
-                    $exists = \App\Models\CompanySettings::where('wishlist_slug', $value)
+                    $exists = \App\Models\CompanySettings::where('waitinglist_slug', $value)
                         ->where('company_id', '!=', $company->id)
                         ->exists();
 
                     if ($exists) {
-                        $fail(__('The wishlist slug has already been taken.'));
+                        $fail(__('The waitinglist slug has already been taken.'));
                     }
                 },
             ],
@@ -91,6 +91,6 @@ class CompanySettingsController extends Controller
         $settings->fill($settingsValidated);
         $settings->save();
 
-        return Redirect::route('company.settings')->with('status', 'wishlist-settings-updated');
+        return Redirect::route('company.settings')->with('status', 'waitinglist-settings-updated');
     }
 }

@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('company_settings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('company_id')->constrained()->onDelete('cascade');
-            $table->boolean('wishlist_active')->default(false);
-            $table->string('wishlist_slug')->unique();
+            $table->boolean('waitinglist_active')->default(false);
+            $table->string('waitinglist_slug')->unique();
             $table->timestamps();
         });
     }

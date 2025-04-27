@@ -13,8 +13,8 @@ class CompanySettings extends Model
      */
     protected $fillable = [
         'company_id',
-        'wishlist_active',
-        'wishlist_slug',
+        'waitinglist_active',
+        'waitinglist_slug',
     ];
 
     /**
@@ -23,7 +23,7 @@ class CompanySettings extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'wishlist_active' => 'boolean',
+        'waitinglist_active' => 'boolean',
     ];
 
     /**
