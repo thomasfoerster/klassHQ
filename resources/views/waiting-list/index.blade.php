@@ -80,6 +80,9 @@
                                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                                     {{ __('Date') }}
                                                 </th>
+                                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    {{ __('Actions') }}
+                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody class="bg-white divide-y divide-gray-200">
@@ -97,6 +100,11 @@
                                                     </td>
                                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                         {{ $entry->created_at->format('d.m.Y H:i') }}
+                                                    </td>
+                                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                        <a href="{{ route('waiting-list.show', $entry) }}" class="text-indigo-600 hover:text-indigo-900">
+                                                            {{ __('View') }}
+                                                        </a>
                                                     </td>
                                                 </tr>
                                             @endforeach

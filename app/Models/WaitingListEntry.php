@@ -45,4 +45,12 @@ class WaitingListEntry extends Model
             $model->uuid = $model->uuid ?? (string) \Illuminate\Support\Str::uuid();
         });
     }
+    
+    /**
+     * Get the route key for the model.
+     */
+    public function getRouteKeyName()
+    {
+        return 'uuid';
+    }
 }
