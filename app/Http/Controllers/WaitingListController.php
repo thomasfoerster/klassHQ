@@ -20,17 +20,17 @@ class WaitingListController extends Controller
     {
         $company = Auth::user()->company;
         $settings = $company->settings;
-        
+
         if (!$settings) {
             $settings = $company->settings()->create([
                 'waitinglist_active' => false,
                 'waitinglist_slug' => strtolower(str_replace(' ', '-', $company->name)) . '-' . uniqid(),
             ]);
         }
-        
+
         $publicUrl = URL::to('/public-waiting-list/' . $settings->waitinglist_slug);
         $entries = $company->waitingListEntries()->orderBy('created_at', 'desc')->get();
-        
+
         return view('waiting-list.index', [
             'company' => $company,
             'settings' => $settings,
@@ -38,7 +38,7 @@ class WaitingListController extends Controller
             'entries' => $entries,
         ]);
     }
-    
+
     /**
      * Display the specified waiting list entry.
      */
@@ -47,12 +47,12 @@ class WaitingListController extends Controller
         if ($waitingListEntry->company_id !== Auth::user()->company->id) {
             abort(403);
         }
-        
+
         return view('waiting-list.show', [
             'entry' => $waitingListEntry,
         ]);
     }
-    
+
     /**
      * Delete the specified waiting list entry.
      */
@@ -61,12 +61,12 @@ class WaitingListController extends Controller
         if ($waitingListEntry->company_id !== Auth::user()->company->id) {
             abort(403);
         }
-        
+
         $waitingListEntry->delete();
-        
+
         return Redirect::route('waiting-list')->with('status', 'waiting-list-entry-deleted');
     }
-    
+
     /**
      * Create a student from the waiting list entry.
      */
@@ -75,8 +75,9 @@ class WaitingListController extends Controller
         if ($waitingListEntry->company_id !== Auth::user()->company->id) {
             abort(403);
         }
-        
+
         $student = Student::create([
+            'uuid' => (string) \Illuminate\Support\Str::uuid(),
             'company_id' => $waitingListEntry->company_id,
             'name' => $waitingListEntry->name,
             'email' => $waitingListEntry->email,
@@ -86,9 +87,9 @@ class WaitingListController extends Controller
             'city' => $waitingListEntry->city,
             'country_code' => $waitingListEntry->country_code,
         ]);
-        
+
         $waitingListEntry->delete();
-        
+
         return Redirect::route('students.show', $student->uuid)->with('status', 'student-created-from-waiting-list');
     }
 }
