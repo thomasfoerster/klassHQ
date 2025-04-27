@@ -17,17 +17,17 @@ class LanguageController extends Controller
         if (!in_array($locale, ['en', 'de'])) {
             $locale = 'en';
         }
-        
+
         if (Auth::check()) {
             $user = Auth::user();
             $user->locale = $locale;
             $user->save();
         }
-        
+
         Session::put('locale', $locale);
-        
+
         App::setLocale($locale);
-        
+
         return redirect()->back();
     }
 }

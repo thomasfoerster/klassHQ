@@ -21,27 +21,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
 
-Route::get('/language/{locale}', [App\Http\Controllers\LanguageController::class, 'switchLang'])->name('language.switch');
-
-Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
-
-Route::view('profile', 'profile')
-    ->middleware(['auth'])
-    ->name('profile');
-
-Route::get('company/settings', [App\Http\Controllers\CompanySettingsController::class, 'edit'])
-    ->middleware(['auth'])
-    ->name('company.settings');
-
-Route::patch('company/settings/company', [App\Http\Controllers\CompanySettingsController::class, 'updateCompany'])
-    ->middleware(['auth'])
-    ->name('company.settings.update.company');
-
-Route::patch('company/settings/waitinglist', [App\Http\Controllers\CompanySettingsController::class, 'updateWaitinglist'])
-    ->middleware(['auth'])
-    ->name('company.settings.update.waitinglist');
+Route::get('/language/{locale}', [App\Http\Controllers\LanguageController::class, 'switchLang'])
+    ->name('language.switch');
 
 Route::get('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'show'])
     ->name('waiting-list.public');
@@ -49,7 +30,13 @@ Route::post('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingLi
     ->name('waiting-list.store');
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/timetable', [TimetableController::class, 'index'])->name('timetable');
+    Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+
+    Route::view('profile', 'profile')->name('profile');
+
+    Route::get('company/settings', [App\Http\Controllers\CompanySettingsController::class, 'edit'])->name('company.settings');
+    Route::patch('company/settings/company', [App\Http\Controllers\CompanySettingsController::class, 'updateCompany'])->name('company.settings.update.company');
+    Route::patch('company/settings/waitinglist', [App\Http\Controllers\CompanySettingsController::class, 'updateWaitinglist'])->name('company.settings.update.waitinglist');
 
     Route::get('/students', [StudentsController::class, 'index'])->name('students');
     Route::post('/students', [StudentsController::class, 'store'])->name('students.store');
