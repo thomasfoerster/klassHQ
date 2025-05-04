@@ -35,6 +35,12 @@ class StudentTeachingAgreement extends Model
     {
         parent::boot();
 
+        static::creating(function ($model) {
+            if (!$model->uuid) {
+                $model->uuid = (string) Str::uuid();
+            }
+        });
+
         static::created(function ($model) {
             $model->generateAppointments();
         });
