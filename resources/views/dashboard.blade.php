@@ -72,7 +72,7 @@
                                                                     type="button"
                                                                     onclick="openEditAppointmentModal('{{ $appointment->uuid }}', '{{ $appointment->student->name }}', '{{ $appointment->date->format('Y-m-d') }}', '{{ $appointment->time->format('H') }}', '{{ $appointment->time->format('i') }}', {{ $appointment->duration }})"
                                                                     class="text-xs bg-gray-500 hover:bg-gray-600 text-white py-1 px-2 rounded">
-                                                                    {{ __('dashboard.edit_appointment') ?? 'Edit Appointment' }}
+                                                                    {{ __('dashboard.edit_appointment') }}
                                                                 </button>
                                                                 <button
                                                                     type="button"
@@ -102,7 +102,7 @@
     <div id="attendance-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
         <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <div class="mt-3 text-center">
-                <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-student-name"></h3>
+                <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-student-name">{{ __('dashboard.add_attendance') }} <span id="modal-student-name"></span></h3>
                 <form id="attendance-form" method="POST" action="">
                     @csrf
                     <div class="mt-4">
