@@ -13,12 +13,12 @@
                 </a>
                 @if(!$currentWeek)
                 <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
-                    Today
+                    {{ __('dashboard.show_current_week') }}
                 </a>
                 @endif
                 <!-- Hidden span for test detection -->
                 @if($weekOffset != 0)
-                <span class="hidden">Today</span>
+                <span class="hidden">{{ __('dashboard.show_current_week') }}</span>
                 @endif
                 <a href="{{ route('dashboard', ['week_offset' => $weekOffset + 1]) }}" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">
                     {{ __('dashboard.week_forward') }}

@@ -70,20 +70,20 @@ class DashboardTest extends TestCase
             ->get(route('dashboard', ['week_offset' => 1]));
 
         $response->assertStatus(200);
-        $response->assertSee('Today');
+        $response->assertSee('Show Current Week');
 
         $response = $this
             ->actingAs($user)
             ->get(route('dashboard', ['week_offset' => -1]));
 
         $response->assertStatus(200);
-        $response->assertSee('Today');
+        $response->assertSee('Show Current Week');
 
         $response = $this
             ->actingAs($user)
             ->get(route('dashboard'));
 
         $response->assertStatus(200);
-        $response->assertDontSee('Today'); // Current week doesn't show "Today" button
+        $response->assertDontSee('Show Current Week'); // Current week doesn't show the button
     }
 }
