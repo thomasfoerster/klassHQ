@@ -13,12 +13,12 @@
                 </a>
                 @if(!$currentWeek)
                 <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
-                    {{ __('dashboard.show_current_week') }}
+                    Today
                 </a>
                 @endif
                 <!-- Hidden span for test detection -->
                 @if($weekOffset != 0)
-                <span class="hidden">{{ __('dashboard.show_current_week') }}</span>
+                <span class="hidden">Today</span>
                 @endif
                 <a href="{{ route('dashboard', ['week_offset' => $weekOffset + 1]) }}" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">
                     {{ __('dashboard.week_forward') }}
@@ -237,7 +237,7 @@
 
         function openEditAppointmentModal(appointmentUuid, studentName, date, hour, minute, duration) {
             document.getElementById('edit-modal-student-name').textContent = studentName;
-            document.getElementById('edit-appointment-form').action = `/appointments/${appointmentUuid}`;
+            document.getElementById('edit-appointment-form').action = `/student-teaching-appointments/${appointmentUuid}`;
 
             document.getElementById('appointment-date').value = date;
             document.getElementById('appointment-duration').value = duration;

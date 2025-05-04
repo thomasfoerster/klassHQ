@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Appointment;
 use App\Models\Student;
 use App\Models\StudentTeachingAgreement;
+use App\Models\StudentTeachingAppointment;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -37,7 +37,7 @@ class DashboardController extends Controller
         $appointments = collect();
         
         if ($company) {
-            $appointments = Appointment::where('company_id', $company->id)
+            $appointments = StudentTeachingAppointment::where('company_id', $company->id)
                 ->whereBetween('date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
                 ->with(['student', 'teachingAgreement'])
                 ->get();
@@ -77,7 +77,7 @@ class DashboardController extends Controller
             'duration' => 'required|integer|min:15',
         ]);
         
-        $appointment = Appointment::where('uuid', $uuid)->firstOrFail();
+        $appointment = StudentTeachingAppointment::where('uuid', $uuid)->firstOrFail();
         
         $user = Auth::user();
         $company = $user->company ?? null;
