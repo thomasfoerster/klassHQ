@@ -119,7 +119,7 @@ class WaitingListTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHas('status', 'waiting-list-entry-created');
 
-        $this->assertDatabaseHas('waiting_list', [
+        $this->assertDatabaseHas('waiting_list_entries', [
             'company_id' => $company->id,
             'name' => 'Test Student',
             'email' => 'test@example.com',
