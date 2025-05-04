@@ -32,7 +32,7 @@ Route::post('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingLi
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('timetable', [App\Http\Controllers\DashboardController::class, 'index'])->name('timetable');
-    Route::put('appointments/{uuid}', [App\Http\Controllers\DashboardController::class, 'updateAppointment'])->name('appointments.update');
+    Route::put('student-teaching-appointments/{uuid}', [App\Http\Controllers\DashboardController::class, 'updateAppointment'])->name('student-teaching-appointments.update');
 
     Route::view('profile', 'profile')->name('profile');
 

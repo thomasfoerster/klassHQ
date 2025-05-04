@@ -237,7 +237,7 @@
 
         function openEditAppointmentModal(appointmentUuid, studentName, date, hour, minute, duration) {
             document.getElementById('edit-modal-student-name').textContent = studentName;
-            document.getElementById('edit-appointment-form').action = `/appointments/${appointmentUuid}`;
+            document.getElementById('edit-appointment-form').action = `/student-teaching-appointments/${appointmentUuid}`;
 
             document.getElementById('appointment-date').value = date;
             document.getElementById('appointment-duration').value = duration;
