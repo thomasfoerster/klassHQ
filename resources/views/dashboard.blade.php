@@ -87,7 +87,7 @@
                                             @endforeach
                                         </div>
                                     @else
-                                        <div class="text-gray-400 italic">{{ __('dashboard.no_appointments') ?? 'No appointments' }}</div>
+                                        <div class="text-gray-400 italic">{{ __('dashboard.no_appointments') }}</div>
                                     @endif
                                 </div>
                             </div>
@@ -107,12 +107,12 @@
                     @csrf
                     <div class="mt-4">
                         <div class="mb-4">
-                            <label for="attendance-date" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Date</label>
+                            <label for="attendance-date" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.date') }}</label>
                             <input type="date" id="attendance-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" value="{{ date('Y-m-d') }}" required>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
-                                <label for="attendance-hour" class="mt-2 block text-left text-sm font-medium text-gray-700">Hour</label>
+                                <label for="attendance-hour" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.hour') }}</label>
                                 <select id="attendance-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 24; $i++)
                                         <option value="{{ $i }}" {{ $i == date('H') ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
@@ -120,7 +120,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="attendance-minute" class="mt-2 block text-left text-sm font-medium text-gray-700">Minute</label>
+                                <label for="attendance-minute" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.minute') }}</label>
                                 <select id="attendance-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 60; $i += 5)
                                         <option value="{{ $i }}" {{ $i == floor(date('i') / 5) * 5 ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
@@ -129,15 +129,15 @@
                             </div>
                         </div>
                         <div class="mb-4">
-                            <label for="attendance-status" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Status</label>
+                            <label for="attendance-status" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.status') }}</label>
                             <select id="attendance-status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
-                                <option value="attended">Attended</option>
-                                <option value="excused">Excused</option>
-                                <option value="unexcused">Unexcused</option>
+                                <option value="attended">{{ __('dashboard.status_attended') }}</option>
+                                <option value="excused">{{ __('dashboard.status_excused') }}</option>
+                                <option value="unexcused">{{ __('dashboard.status_unexcused') }}</option>
                             </select>
                         </div>
                         <div class="mb-4">
-                            <label for="attendance-notes" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Notes</label>
+                            <label for="attendance-notes" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.notes') }}</label>
                             <textarea id="attendance-notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
                         </div>
                     </div>
@@ -158,19 +158,19 @@
     <div id="edit-appointment-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
         <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <div class="mt-3 text-center">
-                <h3 class="text-lg leading-6 font-medium text-gray-900">{{ __('dashboard.edit_appointment') }} <span id="appointment-modal-student-name"></span></h3>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">{{ __('dashboard.edit_appointment') }} - <span id="appointment-modal-student-name"></span></h3>
                 <form id="edit-appointment-form" method="POST" action="">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="week_offset" value="{{ $weekOffset }}">
                     <div class="mt-4">
                         <div class="mb-4">
-                            <label for="appointment-date" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Date</label>
+                            <label for="appointment-date" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.date') }}</label>
                             <input type="date" id="appointment-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
-                                <label for="appointment-hour" class="mt-2 block text-left text-sm font-medium text-gray-700">Hour</label>
+                                <label for="appointment-hour" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.hour') }}</label>
                                 <select id="appointment-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 24; $i++)
                                         <option value="{{ $i }}">{{ sprintf('%02d', $i) }}</option>
@@ -178,7 +178,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="appointment-minute" class="mt-2 block text-left text-sm font-medium text-gray-700">Minute</label>
+                                <label for="appointment-minute" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.minute') }}</label>
                                 <select id="appointment-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 60; $i += 5)
                                         <option value="{{ $i }}">{{ sprintf('%02d', $i) }}</option>
@@ -187,7 +187,7 @@
                             </div>
                         </div>
                         <div class="mb-4">
-                            <label for="appointment-duration" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">Duration (minutes)</label>
+                            <label for="appointment-duration" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.duration') }}</label>
                             <input type="number" id="appointment-duration" name="duration" min="15" step="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
                         </div>
                     </div>
@@ -206,7 +206,7 @@
 
     <script>
         function openAttendanceModal(studentUuid, studentName, date, hour, minute) {
-            document.getElementById('modal-student-name').textContent = studentName;
+            document.getElementById('attendance-modal-student-name').textContent = studentName;
             document.getElementById('attendance-form').action = `/students/${studentUuid}/attendance`;
 
             document.getElementById('attendance-date').value = date;
@@ -236,7 +236,7 @@
         }
 
         function openEditAppointmentModal(appointmentUuid, studentName, date, hour, minute, duration) {
-            document.getElementById('edit-modal-student-name').textContent = studentName;
+            document.getElementById('appointment-modal-student-name').textContent = studentName;
             document.getElementById('edit-appointment-form').action = `/student-teaching-appointments/${appointmentUuid}`;
 
             document.getElementById('appointment-date').value = date;
