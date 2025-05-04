@@ -102,7 +102,7 @@
     <div id="attendance-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
         <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <div class="mt-3 text-center">
-                <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-student-name">{{ __('dashboard.add_attendance') }} <span id="modal-student-name"></span></h3>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">{{ __('dashboard.add_attendance') }} - <span id="attendance-modal-student-name"></span></h3>
                 <form id="attendance-form" method="POST" action="">
                     @csrf
                     <div class="mt-4">
@@ -158,7 +158,7 @@
     <div id="edit-appointment-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
         <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <div class="mt-3 text-center">
-                <h3 class="text-lg leading-6 font-medium text-gray-900" id="edit-modal-student-name"></h3>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">{{ __('dashboard.edit_appointment') }} <span id="appointment-modal-student-name"></span></h3>
                 <form id="edit-appointment-form" method="POST" action="">
                     @csrf
                     @method('PUT')
