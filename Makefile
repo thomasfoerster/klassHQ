@@ -2,7 +2,7 @@ fresh-seed:
 	php artisan migrate:fresh --seed
 	php artisan migrate:fresh --seed --env=testing
 
-cache-clear:
+clear-cache:
 	php artisan cache:clear
 	php artisan config:clear
 	php artisan route:clear
