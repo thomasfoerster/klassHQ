@@ -66,7 +66,7 @@ class StudentTeachingAgreement extends Model
      */
     public function appointments(): HasMany
     {
-        return $this->hasMany(Appointment::class);
+        return $this->hasMany(StudentTeachingAppointment::class);
     }
 
     /**
