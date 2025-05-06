@@ -19,4 +19,5 @@ return [
     'status_unexcused' => 'unentschuldigt',
     'save' => 'Speichern',
     'cancel' => 'Abbrechen',
+    'appointment_updated' => 'Termin erfolgreich aktualisiert.',
 ];

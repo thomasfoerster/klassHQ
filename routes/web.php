@@ -29,7 +29,7 @@ Route::get('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingLis
 Route::post('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'store'])
     ->name('waiting-list.store');
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['web','auth'])->group(function () {
     Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('timetable', [App\Http\Controllers\DashboardController::class, 'index'])->name('timetable');
     Route::put('student-teaching-appointments/{uuid}', [App\Http\Controllers\DashboardController::class, 'updateAppointment'])->name('student-teaching-appointments.update');
