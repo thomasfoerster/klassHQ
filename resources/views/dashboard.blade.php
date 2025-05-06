@@ -42,9 +42,9 @@
                         (Debug: {{ var_export(session()->all(), true) }})
                     </h2>
 
-                    @if(session('success'))
+                    @if(session('success') || Session::has('success'))
                         <div class="mt-4 mb-4 p-4 bg-green-50 text-green-800 rounded-md">
-                            {{ session('success') }}
+                            {{ session('success') ?? Session::get('success') }}
                         </div>
                     @endif
 
