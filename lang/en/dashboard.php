@@ -19,4 +19,5 @@ return [
     'status_unexcused' => 'Unexcused',
     'save' => 'Save',
     'cancel' => 'Cancel',
+    'appointment_updated' => 'Appointment updated successfully.',
 ];
