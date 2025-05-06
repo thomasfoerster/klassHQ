@@ -43,10 +43,10 @@
                                 <!-- Day column -->
                                 <div class="w-48 bg-gray-50 p-4 border-r flex flex-col">
                                     <div class="font-bold">
-                                        {{ $day['date']->format('l') }}
+                                        {{ $day['date']->locale(app()->getLocale())->translatedFormat('l') }}
                                     </div>
                                     <div class="text-sm text-gray-600">
-                                        {{ $day['date']->format('d.m.Y') }}
+                                        {{ $day['date']->locale(app()->getLocale())->isoFormat('L') }}
                                     </div>
                                 </div>
 
