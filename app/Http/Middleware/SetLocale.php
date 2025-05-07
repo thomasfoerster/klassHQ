@@ -46,10 +46,6 @@ class SetLocale
         }
 
         App::setLocale($locale);
-        Session::put('locale', $locale);
-        Session::save();
-
-        Log::debug('Locale set to: ' . App::getLocale());
 
         return $next($request);
     }
