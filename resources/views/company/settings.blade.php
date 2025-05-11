@@ -149,7 +149,7 @@
             </div>
 
             <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
+                <div class="max-w-4xl">
                     <section>
                         <header>
                             <h2 class="text-lg font-medium text-gray-900">
@@ -177,12 +177,15 @@
                             <div>
                                 <x-input-label for="waitinglist_slug" :value="__('Waitinglist URL Slug')" />
                                 <div class="flex mt-1">
-                                    <span class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md">
-                                        {{ request()->getSchemeAndHttpHost() }}/waitinglist/
+                                    <span class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md w-full">
+                                        {{ request()->getSchemeAndHttpHost() }}/public-waiting-list/
                                     </span>
                                     <x-text-input id="waitinglist_slug" name="waitinglist_slug" type="text" class="rounded-none rounded-r-md block w-full" :value="old('waitinglist_slug', $settings->waitinglist_slug)" required />
                                 </div>
-                                <p class="mt-1 text-sm text-gray-500">{{ __('This will be the URL where your waitinglist can be accessed publicly.') }}</p>
+                                <p class="mt-1 text-sm text-gray-500">
+                                    {{ __('This will be the URL where your waitinglist can be accessed publicly.') }}
+                                    <a href="{{ request()->getSchemeAndHttpHost() }}/public-waiting-list/{{ $settings->waitinglist_slug }}" class="text-blue-500 hover:text-blue-600" target="_blank">{{ __('Preview here') }}</a>
+                                </p>
                                 <x-input-error class="mt-2" :messages="$errors->get('waitinglist_slug')" />
                             </div>
 
