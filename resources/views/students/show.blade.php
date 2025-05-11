@@ -12,8 +12,11 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+
+            @include('layouts.flash')
+
             <!-- Student Information Card -->
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-6">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-4">
                 <div class="p-6 text-gray-900">
                     <div class="flex justify-between items-start mb-4">
                         <h2 class="text-lg font-medium text-gray-900">Student Information</h2>
@@ -52,22 +55,6 @@
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div class="p-6 text-gray-900">
                             <h2 class="text-lg font-semibold mb-4">Attendance & Progress Tracking</h2>
-
-                            @if(session('success'))
-                                <div class="mt-4 p-4 bg-green-50 text-green-800 rounded-md">
-                                    {{ session('success') }}
-                                </div>
-                            @endif
-
-                            @if($errors->any())
-                                <div class="mt-4 p-4 bg-red-50 text-red-800 rounded-md">
-                                    <ul class="list-disc pl-5">
-                                        @foreach($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
 
                             <!-- Attendance Form -->
                             <div class="mb-6 p-4 bg-gray-50 rounded-lg">
