@@ -24,11 +24,30 @@
                         <div class="mt-6 space-y-6">
                             @if($settings->waitinglist_active)
                                 <div class="flex items-center gap-4">
-                                    <input type="text" value="{{ $publicUrl }}" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" readonly />
-                                    <a href="{{ route('company.settings') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
+                                    <input id="waiting-list-public-url" type="text" value="{{ $publicUrl }}" class="mt-1 block w-8/12 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" readonly />
+                                    <button onclick="copyIt()" class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 text-xs">
+                                        {{ __('Copy URL') }}
+                                    </button>
+                                    <a href="{{ route('company.settings') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
                                         {{ __('Settings') }}
                                     </a>
                                 </div>
+                                <script>
+                                    function copyIt(){
+                                        // Get the input field
+                                        var copyText = document.getElementById("waiting-list-public-url");
+                                        // Select the text field
+                                        copyText.select();
+                                        copyText.setSelectionRange(0, 99999); // For mobile devices
+                                        // Copy the text inside the text field
+                                        navigator.clipboard.writeText(copyText.value);
+                                        // Leave the input field after 2 seconds
+                                        setTimeout(function() {
+                                            copyText.blur();
+                                        }, 1200);
+                                        // unfocus the input field
+                                    }
+                                </script>
                             @else
                                 <div class="flex items-center gap-4">
                                     <p class="text-sm text-red-600">
