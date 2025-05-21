@@ -38,7 +38,7 @@
                             <h3 class="text-sm font-medium text-gray-500">Address</h3>
                             <p class="mt-1">{{ $student->street }}</p>
                             <p class="mt-1">{{ $student->zipcode }} {{ $student->city }}</p>
-                            <p class="mt-1">{{ $student->countryCode }}</p>
+                            <p class="mt-1">{{ __('countries.' . $student->countryCode) }}</p>
                         </div>
                         <div>
                             <h3 class="text-sm font-medium text-gray-500">Student ID</h3>
@@ -257,7 +257,7 @@
                                                 <p><span class="font-medium">Address:</span><br>
                                                 {{ $guardian->street }}<br>
                                                 {{ $guardian->zipcode }} {{ $guardian->city }}<br>
-                                                {{ $guardian->countryCode }}
+                                                {{ __('countries.' . $guardian->countryCode) }}
                                                 </p>
                                             @endif
                                         </div>
@@ -408,7 +408,7 @@
 
                             <div class="mb-4">
                                 <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
-                                <input type="text" name="countryCode" id="countryCode" value="{{ old('countryCode', 'DE') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                <x-country-select id="countryCode" name="countryCode" :value="old('countryCode', $company->country_code)" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -671,7 +671,7 @@
 
                             <div class="mb-4">
                                 <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
-                                <input type="text" name="countryCode" id="countryCode" value="{{ old('countryCode', $student->countryCode) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" maxlength="2">
+                                <x-country-select id="countryCode" name="countryCode" :value="old('countryCode', $student->country_code)" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -981,7 +981,7 @@
 
                             <div class="mb-4">
                                 <label for="edit_guardian_countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
-                                <input type="text" name="countryCode" id="edit_guardian_countryCode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                <x-country-select id="edit_guardian_countryCode" name="countryCode" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
