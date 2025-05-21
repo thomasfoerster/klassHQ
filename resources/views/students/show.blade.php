@@ -671,7 +671,7 @@
 
                             <div class="mb-4">
                                 <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
-                                <x-country-select id="countryCode" name="countryCode" :value="old('countryCode', $student->country_code)" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
+                                <x-country-select id="countryCode" name="countryCode" :value="old('countryCode', $student->countryCode)" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
