@@ -115,6 +115,7 @@ class StudentsController extends Controller
         $durations = [15, 30, 45, 60, 90, 120];
 
         return view('students.show', compact(
+            'company',
             'student',
             'guardians',
             'attendanceRecords',

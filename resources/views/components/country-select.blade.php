@@ -4,7 +4,6 @@
     {{ $attributes->merge(['class' => 'mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm']) }}
     @if(isset($required) && $required) required @endif
 >
-    <option value="AF" {{ (old($name ?? 'country_code', $value ?? null) === 'AF') ? 'selected' : '' }}>{{ __('Afghanistan') }}</option>
     <option value="AL" {{ (old($name ?? 'country_code', $value ?? null) === 'AL') ? 'selected' : '' }}>{{ __('Albania') }}</option>
     <option value="DZ" {{ (old($name ?? 'country_code', $value ?? null) === 'DZ') ? 'selected' : '' }}>{{ __('Algeria') }}</option>
     <option value="AD" {{ (old($name ?? 'country_code', $value ?? null) === 'AD') ? 'selected' : '' }}>{{ __('Andorra') }}</option>
@@ -51,12 +50,10 @@
     <option value="PL" {{ (old($name ?? 'country_code', $value ?? null) === 'PL') ? 'selected' : '' }}>{{ __('Poland') }}</option>
     <option value="PT" {{ (old($name ?? 'country_code', $value ?? null) === 'PT') ? 'selected' : '' }}>{{ __('Portugal') }}</option>
     <option value="RO" {{ (old($name ?? 'country_code', $value ?? null) === 'RO') ? 'selected' : '' }}>{{ __('Romania') }}</option>
-    <option value="RU" {{ (old($name ?? 'country_code', $value ?? null) === 'RU') ? 'selected' : '' }}>{{ __('Russia') }}</option>
     <option value="SA" {{ (old($name ?? 'country_code', $value ?? null) === 'SA') ? 'selected' : '' }}>{{ __('Saudi Arabia') }}</option>
     <option value="SG" {{ (old($name ?? 'country_code', $value ?? null) === 'SG') ? 'selected' : '' }}>{{ __('Singapore') }}</option>
     <option value="SK" {{ (old($name ?? 'country_code', $value ?? null) === 'SK') ? 'selected' : '' }}>{{ __('Slovakia') }}</option>
     <option value="SI" {{ (old($name ?? 'country_code', $value ?? null) === 'SI') ? 'selected' : '' }}>{{ __('Slovenia') }}</option>
-    <option value="ZA" {{ (old($name ?? 'country_code', $value ?? null) === 'ZA') ? 'selected' : '' }}>{{ __('South Africa') }}</option>
     <option value="KR" {{ (old($name ?? 'country_code', $value ?? null) === 'KR') ? 'selected' : '' }}>{{ __('South Korea') }}</option>
     <option value="ES" {{ (old($name ?? 'country_code', $value ?? null) === 'ES') ? 'selected' : '' }}>{{ __('Spain') }}</option>
     <option value="SE" {{ (old($name ?? 'country_code', $value ?? null) === 'SE') ? 'selected' : '' }}>{{ __('Sweden') }}</option>
@@ -69,4 +66,4 @@
     <option value="GB" {{ (old($name ?? 'country_code', $value ?? null) === 'GB') ? 'selected' : '' }}>{{ __('United Kingdom') }}</option>
     <option value="US" {{ (old($name ?? 'country_code', $value ?? null) === 'US') ? 'selected' : '' }}>{{ __('United States') }}</option>
     <option value="VN" {{ (old($name ?? 'country_code', $value ?? null) === 'VN') ? 'selected' : '' }}>{{ __('Vietnam') }}</option>
-</select> 
+</select>
