@@ -3,10 +3,10 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <h1 class="text-2xl font-bold mb-6">{{ $company->name }} - {{ __('Waiting List') }}</h1>
+                    <h1 class="text-2xl font-bold mb-6">{{ $company->name }} - {{ __('waitinglist.headline') }}</h1>
                     
                     <div class="mb-8">
-                        <h2 class="text-xl font-semibold mb-2">{{ __('Company Information') }}</h2>
+                        <h2 class="text-xl font-semibold mb-2">{{ __('waitinglist.company_info') }}</h2>
                         <p>{{ $company->name }}</p>
                         @if($company->street)
                             <p>{{ $company->street }}</p>
@@ -17,8 +17,8 @@
                     </div>
 
                     <div class="mb-8">
-                        <h2 class="text-xl font-semibold mb-4">{{ __('Join Our Waiting List') }}</h2>
-                        <p class="mb-4">{{ __('Please fill out the form below to join our waiting list. We will contact you as soon as a spot becomes available.') }}</p>
+                        <h2 class="text-xl font-semibold mb-4">{{ __('waitinglist.join_headline') }}</h2>
+                        <p class="mb-4">{{ __('waitinglist.join_info') }}</p>
                         
                         <!-- Session Status -->
                         <x-auth-session-status class="mb-4" :status="session('status')" />
@@ -28,48 +28,48 @@
 
                             <!-- Name -->
                             <div class="mt-4">
-                                <x-input-label for="name" :value="__('Name')" />
+                                <x-input-label for="name" :value="__('waitinglist.name')" />
                                 <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus />
                                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
                             </div>
 
                             <!-- Email Address -->
                             <div class="mt-4">
-                                <x-input-label for="email" :value="__('Email')" />
+                                <x-input-label for="email" :value="__('waitinglist.email')" />
                                 <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" />
                                 <x-input-error :messages="$errors->get('email')" class="mt-2" />
                             </div>
 
                             <!-- Phone -->
                             <div class="mt-4">
-                                <x-input-label for="phone" :value="__('Phone')" />
+                                <x-input-label for="phone" :value="__('waitinglist.phone')" />
                                 <x-text-input id="phone" class="block mt-1 w-full" type="text" name="phone" :value="old('phone')" />
                                 <x-input-error :messages="$errors->get('phone')" class="mt-2" />
                             </div>
 
                             <!-- Address -->
                             <div class="mt-4">
-                                <x-input-label for="street" :value="__('Street')" />
+                                <x-input-label for="street" :value="__('waitinglist.street')" />
                                 <x-text-input id="street" class="block mt-1 w-full" type="text" name="street" :value="old('street')" />
                                 <x-input-error :messages="$errors->get('street')" class="mt-2" />
                             </div>
 
                             <div class="mt-4 flex space-x-4">
                                 <div class="w-1/3">
-                                    <x-input-label for="zipcode" :value="__('Zip Code')" />
+                                    <x-input-label for="zipcode" :value="__('waitinglist.zipcode')" />
                                     <x-text-input id="zipcode" class="block mt-1 w-full" type="text" name="zipcode" :value="old('zipcode')" />
                                     <x-input-error :messages="$errors->get('zipcode')" class="mt-2" />
                                 </div>
 
                                 <div class="w-2/3">
-                                    <x-input-label for="city" :value="__('City')" />
+                                    <x-input-label for="city" :value="__('waitinglist.city')" />
                                     <x-text-input id="city" class="block mt-1 w-full" type="text" name="city" :value="old('city')" />
                                     <x-input-error :messages="$errors->get('city')" class="mt-2" />
                                 </div>
                             </div>
 
                             <div class="mt-4">
-                                <x-input-label for="country_code" :value="__('Country')" />
+                                <x-input-label for="country_code" :value="__('waitinglist.country')" />
                                 <select id="country_code" name="country_code" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                     <option value="AF">{{ __('Afghanistan') }}</option>
                                     <option value="AL">{{ __('Albania') }}</option>
@@ -316,14 +316,14 @@
 
                             <!-- Teaching Lesson -->
                             <div class="mt-4">
-                                <x-input-label for="teaching_lesson" :value="__('Teaching Lesson')" />
-                                <x-text-input id="teaching_lesson" class="block mt-1 w-full" type="text" name="teaching_lesson" :value="old('teaching_lesson')" required placeholder="{{ __('e.g. Violin Beginner, Piano Advanced') }}" />
+                                <x-input-label for="teaching_lesson" :value="__('waitinglist.teaching_lesson')" />
+                                <x-text-input id="teaching_lesson" class="block mt-1 w-full" type="text" name="teaching_lesson" :value="old('teaching_lesson')" required placeholder="{{ __('waitinglist.eg_lesson') }}" />
                                 <x-input-error :messages="$errors->get('teaching_lesson')" class="mt-2" />
                             </div>
 
                             <div class="flex items-center justify-end mt-6">
                                 <x-primary-button class="ml-3">
-                                    {{ __('Submit') }}
+                                    {{ __('waitinglist.submit') }}
                                 </x-primary-button>
                             </div>
                         </form>
