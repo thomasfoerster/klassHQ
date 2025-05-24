@@ -2,14 +2,14 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h1 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Students') }}
+                {{ __('students.headline') }}
             </h1>
             <button
                 type="button"
                 class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150"
                 onclick="document.getElementById('add-student-modal').classList.remove('hidden')"
             >
-                Add Student
+                {{ __('students.add_student') }}
             </button>
         </div>
     </x-slot>
@@ -25,10 +25,10 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.name') }}</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.email') }}</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.phone') }}</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
@@ -38,14 +38,14 @@
                                         <td class="px-6 py-4 whitespace-nowrap">{{ $student->email }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap">{{ $student->phone }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <a href="{{ route('students.show', $student->uuid) }}" class="text-indigo-600 hover:text-indigo-900" onclick="event.stopPropagation()">View</a>
+                                            <a href="{{ route('students.show', $student->uuid) }}" class="text-indigo-600 hover:text-indigo-900" onclick="event.stopPropagation()">{{ __('students.view') }}</a>
                                         </td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
                     @else
-                        <p>No students found for your company.</p>
+                        <p>{{ __('students.no_students') }}</p>
                     @endif
                 </div>
             </div>
@@ -59,14 +59,14 @@
                 <div class="sm:flex sm:items-start">
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
-                            Add New Student
+                            {{ __('students.add_student_modal') }}
                         </h3>
 
                         <form action="{{ route('students.store') }}" method="POST">
                             @csrf
 
                             <div class="mb-4">
-                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <label for="name" class="block text-sm font-medium text-gray-700">{{ __('students.name') }}</label>
                                 <input type="text" name="name" id="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required minlength="3">
                                 @error('name')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -74,7 +74,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <label for="email" class="block text-sm font-medium text-gray-700">{{ __('students.email') }}</label>
                                 <input type="email" name="email" id="email" value="{{ old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('email')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -82,7 +82,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
+                                <label for="phone" class="block text-sm font-medium text-gray-700">{{ __('students.phone') }}</label>
                                 <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('phone')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -90,7 +90,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="street" class="block text-sm font-medium text-gray-700">Street</label>
+                                <label for="street" class="block text-sm font-medium text-gray-700">{{ __('students.street') }}</label>
                                 <input type="text" name="street" id="street" value="{{ old('street') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('street')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -99,7 +99,7 @@
 
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="mb-4">
-                                    <label for="zipcode" class="block text-sm font-medium text-gray-700">Zipcode</label>
+                                    <label for="zipcode" class="block text-sm font-medium text-gray-700">{{ __('students.zipcode') }}</label>
                                     <input type="text" name="zipcode" id="zipcode" value="{{ old('zipcode') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('zipcode')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -107,7 +107,7 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                                    <label for="city" class="block text-sm font-medium text-gray-700">{{ __('students.city') }}</label>
                                     <input type="text" name="city" id="city" value="{{ old('city') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('city')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -116,7 +116,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
+                                <label for="countryCode" class="block text-sm font-medium text-gray-700">{{ __('students.country_code') }}</label>
                                 <input type="text" name="countryCode" id="countryCode" value="{{ old('countryCode', 'DE') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -125,10 +125,10 @@
 
                             <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                                 <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
-                                    Add Student
+                                    {{ __('students.add_student') }}
                                 </button>
                                 <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm" onclick="document.getElementById('add-student-modal').classList.add('hidden')">
-                                    Cancel
+                                    {{ __('students.cancel') }}
                                 </button>
                             </div>
                         </form>

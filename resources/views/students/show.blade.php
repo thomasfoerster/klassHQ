@@ -5,7 +5,7 @@
                 {{ $student->name }}
             </h1>
             <a href="{{ route('students') }}" class="px-4 py-2 bg-gray-200 rounded-md text-gray-700 hover:bg-gray-300">
-                &larr; Back to Students
+                &larr; {{ __('students.headline') }}
             </a>
         </div>
     </x-slot>
@@ -19,30 +19,30 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-4">
                 <div class="p-6 text-gray-900">
                     <div class="flex justify-between items-start mb-4">
-                        <h2 class="text-lg font-medium text-gray-900">Student Information</h2>
+                        <h2 class="text-lg font-medium text-gray-900">{{ __('students.student_info') }}</h2>
                         <button
                             type="button"
                             class="inline-flex items-center px-3 py-1 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150"
                             onclick="document.getElementById('edit-student-modal').classList.remove('hidden')"
                         >
-                            Edit
+                            {{ __('students.edit') }}
                         </button>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <h3 class="text-sm font-medium text-gray-500">Contact Information</h3>
+                            <h3 class="text-sm font-medium text-gray-500">{{ __('students.contact_info') }}</h3>
                             <p class="mt-1">Email: {{ $student->email }}</p>
                             <p class="mt-1">Phone: {{ $student->phone }}</p>
                         </div>
                         <div>
-                            <h3 class="text-sm font-medium text-gray-500">Address</h3>
+                            <h3 class="text-sm font-medium text-gray-500">{{ __('students.address') }}</h3>
                             <p class="mt-1">{{ $student->street }}</p>
                             <p class="mt-1">{{ $student->zipcode }} {{ $student->city }}</p>
                             <p class="mt-1">{{ __('countries.' . $student->countryCode) }}</p>
                         </div>
                         <div>
-                            <h3 class="text-sm font-medium text-gray-500">Student ID</h3>
-                            <p class="mt-1">UUID: {{ $student->uuid }}</p>
+                            <h3 class="text-sm font-medium text-gray-500">{{ __('students.student_id') }}</h3>
+                            <p class="mt-1">{{ __('students.uuid') }}: {{ $student->uuid }}</p>
                         </div>
                     </div>
                 </div>
@@ -54,20 +54,20 @@
                 <div class="lg:col-span-2">
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div class="p-6 text-gray-900">
-                            <h2 class="text-lg font-semibold mb-4">Attendance & Progress Tracking</h2>
+                            <h2 class="text-lg font-semibold mb-4">{{ __('students.attendance_tracking') }}</h2>
 
                             <!-- Attendance Form -->
                             <div class="mb-6 p-4 bg-gray-50 rounded-lg">
-                                <h3 class="text-md font-medium mb-3">Record New Attendance</h3>
+                                <h3 class="text-md font-medium mb-3">{{ __('students.record_attendance') }}</h3>
                                 <form action="{{ route('students.attendance.store', $student->uuid) }}" method="POST" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                                     @csrf
                                     <div>
-                                        <label for="date" class="block text-sm font-medium text-gray-700">Date</label>
+                                        <label for="date" class="block text-sm font-medium text-gray-700">{{ __('students.date') }}</label>
                                         <input type="date" id="date" name="date" value="{{ date('Y-m-d') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                                     </div>
                                     <div class="grid grid-cols-2 gap-2">
                                         <div>
-                                            <label for="hour" class="block text-sm font-medium text-gray-700">Hour</label>
+                                            <label for="hour" class="block text-sm font-medium text-gray-700">{{ __('students.hour') }}</label>
                                             <select id="hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                                                 @foreach($hours as $hour)
                                                     <option value="{{ $loop->index }}" {{ $loop->index == $currentHour ? 'selected' : '' }}>{{ $hour }}</option>
@@ -75,7 +75,7 @@
                                             </select>
                                         </div>
                                         <div>
-                                            <label for="minute" class="block text-sm font-medium text-gray-700">Minute</label>
+                                            <label for="minute" class="block text-sm font-medium text-gray-700">{{ __('students.minute') }}</label>
                                             <select id="minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                                                 @foreach($minutes as $minute)
                                                     <option value="{{ $loop->index * 5 }}" {{ $loop->index * 5 == $currentMinute ? 'selected' : '' }}>{{ $minute }}</option>
@@ -84,35 +84,35 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
+                                        <label for="status" class="block text-sm font-medium text-gray-700">{{ __('students.status') }}</label>
                                         <select id="status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                                            <option value="attended">Attended</option>
-                                            <option value="excused">Excused</option>
-                                            <option value="unexcused">Unexcused</option>
+                                            <option value="attended">{{ __('students.attended') }}</option>
+                                            <option value="excused">{{ __('students.excused') }}</option>
+                                            <option value="unexcused">{{ __('students.unexcused') }}</option>
                                         </select>
                                     </div>
                                     <div class="md:col-span-2 lg:col-span-4">
-                                        <label for="notes" class="block text-sm font-medium text-gray-700">Notes</label>
+                                        <label for="notes" class="block text-sm font-medium text-gray-700">{{ __('students.notes') }}</label>
                                         <textarea id="notes" name="notes" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
                                     </div>
                                     <div>
                                         <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                                            Save Record
+                                            {{ __('students.save_record') }}
                                         </button>
                                     </div>
                                 </form>
                             </div>
 
                             <!-- Attendance Records -->
-                            <h3 class="text-md font-medium mb-3">Attendance History</h3>
+                            <h3 class="text-md font-medium mb-3">{{ __('students.attendance_history') }}</h3>
                             <div class="overflow-x-auto">
                                 <table class="min-w-full divide-y divide-gray-200">
                                     <thead class="bg-gray-50">
                                         <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Time</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Notes</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.date') }}</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.time') }}</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.status') }}</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.notes') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody class="bg-white divide-y divide-gray-200">
@@ -129,7 +129,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">No attendance records found.</td>
+                                                <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">{{ __('students.no_attendance') }}</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -145,13 +145,13 @@
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-6">
                         <div class="p-6 text-gray-900">
                             <div class="flex justify-between items-center mb-4">
-                                <h2 class="text-lg font-semibold">Teaching Agreements</h2>
+                                <h2 class="text-lg font-semibold">{{ __('students.teaching_agreements') }}</h2>
                                 <button
                                     type="button"
                                     class="inline-flex items-center px-3 py-1 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150"
                                     onclick="document.getElementById('add-teaching-agreement-modal').classList.remove('hidden')"
                                 >
-                                    Add Agreement
+                                    {{ __('students.add_agreement') }}
                                 </button>
                             </div>
 
@@ -160,7 +160,7 @@
                                     <div class="mb-4 p-4 border {{ $agreement->isActive() ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-gray-50' }} rounded-lg">
                                         <div class="flex justify-between items-center mb-1">
                                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $agreement->isActive() ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
-                                                {{ $agreement->isActive() ? 'Active' : 'Completed' }}
+                                                {{ $agreement->isActive() ? __('students.active') : __('students.completed') }}
                                             </span>
                                             <div class="flex space-x-2">
                                                 <button
@@ -184,16 +184,16 @@
                                             </div>
                                         </div>
 
-                                        <div class="font-medium mb-1">Title</div>
+                                        <div class="font-medium mb-1">{{ __('students.title') }}</div>
                                         <h3 class="font-medium">{{ $agreement->title }}</h3>
 
                                         <div class="mt-2 space-y-1 text-sm">
                                             <p>
-                                                <span class="font-medium">Period:</span>
-                                                {{ $agreement->start_date->format('Y-m-d') }} to {{ $agreement->end_date->format('Y-m-d') }}
+                                                <span class="font-medium">{{ __('students.period') }}:</span>
+                                                {{ $agreement->start_date->format('Y-m-d') }} {{ __('students.to') }} {{ $agreement->end_date->format('Y-m-d') }}
                                             </p>
-                                            <p><span class="font-medium">Schedule:</span> {{ $weekdays[$agreement->weekday] }}s at {{ \Carbon\Carbon::parse($agreement->time)->format('H:i') }}, {{ $agreement->duration }} minutes</p>
-                                            <p><span class="font-medium">Interval:</span> {{ $intervals[$agreement->interval] }}</p>
+                                            <p><span class="font-medium">{{ __('students.schedule') }}:</span> {{ $weekdays[$agreement->weekday] }}s at {{ \Carbon\Carbon::parse($agreement->time)->format('H:i') }}, {{ $agreement->duration }} {{ __('students.duration') }}</p>
+                                            <p><span class="font-medium">{{ __('students.interval') }}:</span> {{ $intervals[$agreement->interval] }}</p>
                                         </div>
                                     </div>
                                 @endforeach
@@ -207,13 +207,13 @@
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div class="p-6 text-gray-900">
                             <div class="flex justify-between items-center mb-4">
-                                <h2 class="text-lg font-semibold">Guardians</h2>
+                                <h2 class="text-lg font-semibold">{{ __('students.guardians') }}</h2>
                                 <button
                                     type="button"
                                     class="inline-flex items-center px-3 py-1 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150"
                                     onclick="document.getElementById('add-guardian-modal').classList.remove('hidden')"
                                 >
-                                    Add Guardian
+                                    {{ __('students.add_guardian') }}
                                 </button>
                             </div>
 
@@ -264,7 +264,7 @@
                                     </div>
                                 @endforeach
                             @else
-                                <p>No guardians registered for this student.</p>
+                                <p>{{ __('students.no_guardians') }}</p>
                             @endif
                         </div>
                     </div>
@@ -276,13 +276,13 @@
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
                         <div class="flex justify-between items-center mb-4">
-                            <h2 class="text-lg font-semibold">Lendings</h2>
+                            <h2 class="text-lg font-semibold">{{ __('students.lendings') }}</h2>
                             <button
                                 type="button"
                                 class="inline-flex items-center px-3 py-1 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150"
                                 onclick="document.getElementById('add-lending-modal').classList.remove('hidden')"
                             >
-                                Add Lending
+                                {{ __('students.add_lending') }}
                             </button>
                         </div>
 
@@ -290,10 +290,10 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Inventory</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Start Date</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">End Date</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.inventory_item') }}</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.start_date') }}</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.end_date') }}</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.status') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-200">
@@ -316,7 +316,7 @@
                                 </tbody>
                             </table>
                         @else
-                            <p class="text-sm text-gray-600">No lendings found for this student.</p>
+                            <p class="text-sm text-gray-600">{{ __('students.no_lendings') }}</p>
                         @endif
                     </div>
                 </div>
@@ -329,14 +329,14 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-gray-50 overflow-hidden shadow-sm sm:rounded-lg border border-red-100">
                 <div class="p-6 text-gray-900">
-                    <h2 class="text-lg font-semibold text-red-800 mb-4">Danger Zone</h2>
-                    <p class="mb-4">Deleting this student will permanently remove all their data, including attendance records and guardian information. This action cannot be undone.</p>
+                    <h2 class="text-lg font-semibold text-red-800 mb-4">{{ __('students.danger_zone') }}</h2>
+                    <p class="mb-4">{{ __('students.danger_zone_info') }}</p>
                     <button
                         type="button"
                         class="inline-flex items-center px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150"
                         onclick="document.getElementById('delete-student-modal').classList.remove('hidden')"
                     >
-                        Delete Student
+                        {{ __('students.delete_student') }}
                     </button>
                 </div>
             </div>
@@ -350,14 +350,14 @@
                 <div class="sm:flex sm:items-start">
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
-                            Add Guardian
+                            {{ __('students.add_guardian') }}
                         </h3>
 
                         <form action="{{ route('guardians.store', $student->uuid) }}" method="POST">
                             @csrf
 
                             <div class="mb-4">
-                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <label for="name" class="block text-sm font-medium text-gray-700">{{ __('students.name') }}</label>
                                 <input type="text" name="name" id="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('name')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -365,7 +365,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <label for="email" class="block text-sm font-medium text-gray-700">{{ __('students.email') }}</label>
                                 <input type="email" name="email" id="email" value="{{ old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('email')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -373,7 +373,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
+                                <label for="phone" class="block text-sm font-medium text-gray-700">{{ __('students.phone') }}</label>
                                 <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('phone')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -381,7 +381,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="street" class="block text-sm font-medium text-gray-700">Street</label>
+                                <label for="street" class="block text-sm font-medium text-gray-700">{{ __('students.street') }}</label>
                                 <input type="text" name="street" id="street" value="{{ old('street') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('street')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -390,7 +390,7 @@
 
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="mb-4">
-                                    <label for="zipcode" class="block text-sm font-medium text-gray-700">Zipcode</label>
+                                    <label for="zipcode" class="block text-sm font-medium text-gray-700">{{ __('students.zipcode') }}</label>
                                     <input type="text" name="zipcode" id="zipcode" value="{{ old('zipcode') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('zipcode')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -398,7 +398,7 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                                    <label for="city" class="block text-sm font-medium text-gray-700">{{ __('students.city') }}</label>
                                     <input type="text" name="city" id="city" value="{{ old('city') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('city')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -407,7 +407,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
+                                <label for="countryCode" class="block text-sm font-medium text-gray-700">{{ __('students.country_code') }}</label>
                                 <x-country-select id="countryCode" name="countryCode" :value="old('countryCode', $company->country_code)" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -416,10 +416,10 @@
 
                             <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                                 <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
-                                    Add Guardian
+                                    {{ __('students.add_guardian') }}
                                 </button>
-                                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm" onclick="document.getElementById('add-guardian-modal').classList.add('hidden')">
-                                    Cancel
+                                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('add-guardian-modal').classList.add('hidden')">
+                                    {{ __('students.cancel') }}
                                 </button>
                             </div>
                         </form>
@@ -441,11 +441,11 @@
                     </div>
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                         <h3 class="text-lg leading-6 font-medium text-gray-900">
-                            Delete Guardian
+                            {{ __('students.delete_guardian') }}
                         </h3>
                         <div class="mt-2">
                             <p class="text-sm text-gray-500">
-                                Are you sure you want to delete this guardian? This action cannot be undone.
+                                {{ __('students.delete_guardian_confirm') }}
                             </p>
                         </div>
                     </div>
@@ -456,11 +456,11 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
-                        Delete
+                        {{ __('students.delete_guardian') }}
                     </button>
                 </form>
                 <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('delete-guardian-modal').classList.add('hidden')">
-                    Cancel
+                    {{ __('students.cancel') }}
                 </button>
             </div>
         </div>
@@ -478,11 +478,11 @@
                     </div>
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                         <h3 class="text-lg leading-6 font-medium text-gray-900">
-                            Delete Teaching Agreement
+                            {{ __('students.delete_agreement') }}
                         </h3>
                         <div class="mt-2">
                             <p class="text-sm text-gray-500">
-                                Are you sure you want to delete this teaching agreement? This action cannot be undone.
+                                {{ __('students.delete_agreement_confirm') }}
                             </p>
                         </div>
                     </div>
@@ -493,11 +493,11 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
-                        Delete
+                        {{ __('students.delete_agreement') }}
                     </button>
                 </form>
                 <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('delete-teaching-agreement-modal').classList.add('hidden')">
-                    Cancel
+                    {{ __('students.cancel') }}
                 </button>
             </div>
         </div>
@@ -515,11 +515,11 @@
                     </div>
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                         <h3 class="text-lg leading-6 font-medium text-gray-900">
-                            Delete Student
+                            {{ __('students.delete_student') }}
                         </h3>
                         <div class="mt-2">
                             <p class="text-sm text-gray-500">
-                                Are you sure you want to delete this student? All related data including attendance records and guardians will be permanently removed. This action cannot be undone.
+                                {{ __('students.delete_student_confirm') }}
                             </p>
                         </div>
                     </div>
@@ -530,11 +530,11 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
-                        Delete
+                        {{ __('students.delete_student') }}
                     </button>
                 </form>
                 <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('delete-student-modal').classList.add('hidden')">
-                    Cancel
+                    {{ __('students.cancel') }}
                 </button>
             </div>
         </div>
@@ -547,7 +547,7 @@
                 <div class="sm:flex sm:items-start">
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
-                            Add Lending
+                            {{ __('students.add_lending') }}
                         </h3>
 
                         <form action="{{ route('lendings.store') }}" method="POST">
@@ -555,9 +555,9 @@
                             <input type="hidden" name="student_id" value="{{ $student->id }}">
 
                             <div class="mb-4">
-                                <label for="inventory_id" class="block text-sm font-medium text-gray-700">Inventory Item</label>
+                                <label for="inventory_id" class="block text-sm font-medium text-gray-700">{{ __('students.inventory_item') }}</label>
                                 <select id="inventory_id" name="inventory_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
-                                    <option value="">Select an inventory item</option>
+                                    <option value="">{{ __('students.select_inventory') }}</option>
                                     @foreach(App\Models\Inventory::orderBy('name')->get() as $inventory)
                                         <option value="{{ $inventory->id }}">{{ $inventory->name }}</option>
                                     @endforeach
@@ -568,7 +568,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                                <label for="start_date" class="block text-sm font-medium text-gray-700">{{ __('students.start_date') }}</label>
                                 <input type="date" name="start_date" id="start_date" value="{{ date('Y-m-d') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('start_date')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -576,7 +576,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                                <label for="end_date" class="block text-sm font-medium text-gray-700">{{ __('students.end_date') }}</label>
                                 <input type="date" name="end_date" id="end_date" value="{{ date('Y-m-d', strtotime('+1 month')) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('end_date')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -589,13 +589,13 @@
                                     class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                     onclick="document.getElementById('add-lending-modal').classList.add('hidden')"
                                 >
-                                    Cancel
+                                    {{ __('students.cancel') }}
                                 </button>
                                 <button
                                     type="submit"
                                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                 >
-                                    Create Lending
+                                    {{ __('students.create_lending') }}
                                 </button>
                             </div>
                         </form>
@@ -612,7 +612,7 @@
                 <div class="sm:flex sm:items-start">
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
-                            Edit Student
+                            {{ __('students.edit_student') }}
                         </h3>
 
                         <form action="{{ route('students.update', $student->uuid) }}" method="POST">
@@ -620,7 +620,7 @@
                             @method('PUT')
 
                             <div class="mb-4">
-                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <label for="name" class="block text-sm font-medium text-gray-700">{{ __('students.name') }}</label>
                                 <input type="text" name="name" id="name" value="{{ old('name', $student->name) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('name')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -628,7 +628,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <label for="email" class="block text-sm font-medium text-gray-700">{{ __('students.email') }}</label>
                                 <input type="email" name="email" id="email" value="{{ old('email', $student->email) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('email')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -636,7 +636,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
+                                <label for="phone" class="block text-sm font-medium text-gray-700">{{ __('students.phone') }}</label>
                                 <input type="text" name="phone" id="phone" value="{{ old('phone', $student->phone) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('phone')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -644,7 +644,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="street" class="block text-sm font-medium text-gray-700">Street</label>
+                                <label for="street" class="block text-sm font-medium text-gray-700">{{ __('students.street') }}</label>
                                 <input type="text" name="street" id="street" value="{{ old('street', $student->street) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('street')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -653,7 +653,7 @@
 
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label for="zipcode" class="block text-sm font-medium text-gray-700">Zipcode</label>
+                                    <label for="zipcode" class="block text-sm font-medium text-gray-700">{{ __('students.zipcode') }}</label>
                                     <input type="text" name="zipcode" id="zipcode" value="{{ old('zipcode', $student->zipcode) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('zipcode')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -661,7 +661,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                                    <label for="city" class="block text-sm font-medium text-gray-700">{{ __('students.city') }}</label>
                                     <input type="text" name="city" id="city" value="{{ old('city', $student->city) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('city')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -670,7 +670,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
+                                <label for="countryCode" class="block text-sm font-medium text-gray-700">{{ __('students.country_code') }}</label>
                                 <x-country-select id="countryCode" name="countryCode" :value="old('countryCode', $student->countryCode)" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -683,13 +683,13 @@
                                     class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                     onclick="document.getElementById('edit-student-modal').classList.add('hidden')"
                                 >
-                                    Cancel
+                                    {{ __('students.cancel') }}
                                 </button>
                                 <button
                                     type="submit"
                                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                 >
-                                    Update Student
+                                    {{ __('students.update_student') }}
                                 </button>
                             </div>
                         </form>
@@ -706,7 +706,7 @@
                 <div class="sm:flex sm:items-start">
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
-                            Add Teaching Agreement
+                            {{ __('students.add_agreement') }}
                         </h3>
 
                         <form action="{{ route('teaching-agreements.store') }}" method="POST">
@@ -714,7 +714,7 @@
                             <input type="hidden" name="student_id" value="{{ $student->id }}">
 
                             <div class="mb-4">
-                                <label for="title" class="block text-sm font-medium text-gray-700">Title</label>
+                                <label for="title" class="block text-sm font-medium text-gray-700">{{ __('students.title') }}</label>
                                 <input type="text" name="title" id="title" value="{{ old('title') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('title')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -723,7 +723,7 @@
 
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label for="start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                                    <label for="start_date" class="block text-sm font-medium text-gray-700">{{ __('students.start_date') }}</label>
                                     <input type="date" name="start_date" id="start_date" value="{{ old('start_date', date('Y-m-d')) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @error('start_date')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -731,7 +731,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                                    <label for="end_date" class="block text-sm font-medium text-gray-700">{{ __('students.end_date') }}</label>
                                     <input type="date" name="end_date" id="end_date" value="{{ old('end_date', date('Y-m-d', strtotime('+6 months'))) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @error('end_date')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -740,7 +740,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="interval" class="block text-sm font-medium text-gray-700">Interval</label>
+                                <label for="interval" class="block text-sm font-medium text-gray-700">{{ __('students.interval') }}</label>
                                 <select name="interval" id="interval" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @foreach($intervals as $value => $label)
                                         <option value="{{ $value }}">{{ $label }}</option>
@@ -753,7 +753,7 @@
 
                             <div class="grid grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label for="weekday" class="block text-sm font-medium text-gray-700">Weekday</label>
+                                    <label for="weekday" class="block text-sm font-medium text-gray-700">{{ __('students.weekday') }}</label>
                                     <select name="weekday" id="weekday" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                         @foreach($weekdays as $value => $label)
                                             <option value="{{ $value }}">{{ $label }}</option>
@@ -765,7 +765,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="time" class="block text-sm font-medium text-gray-700">Time</label>
+                                    <label for="time" class="block text-sm font-medium text-gray-700">{{ __('students.time_label') }}</label>
                                     <input type="time" name="time" id="time" value="{{ old('time', '14:00') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @error('time')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -773,7 +773,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="duration" class="block text-sm font-medium text-gray-700">Duration (min)</label>
+                                    <label for="duration" class="block text-sm font-medium text-gray-700">{{ __('students.duration') }}</label>
                                     <select name="duration" id="duration" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                         @foreach($durations as $duration)
                                             <option value="{{ $duration }}">{{ $duration }}</option>
@@ -791,13 +791,13 @@
                                     class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                     onclick="document.getElementById('add-teaching-agreement-modal').classList.add('hidden')"
                                 >
-                                    Cancel
+                                    {{ __('students.cancel') }}
                                 </button>
                                 <button
                                     type="submit"
                                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                 >
-                                    Create Agreement
+                                    {{ __('students.create_agreement') }}
                                 </button>
                             </div>
                         </form>
@@ -814,7 +814,7 @@
                 <div class="sm:flex sm:items-start">
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
-                            Edit Teaching Agreement
+                            {{ __('students.edit_agreement') }}
                         </h3>
 
                         <form id="edit-teaching-agreement-form" action="" method="POST">
@@ -822,7 +822,7 @@
                             @method('PUT')
 
                             <div class="mb-4">
-                                <label for="edit_title" class="block text-sm font-medium text-gray-700">Title</label>
+                                <label for="edit_title" class="block text-sm font-medium text-gray-700">{{ __('students.title') }}</label>
                                 <input type="text" name="title" id="edit_title" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('title')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -831,7 +831,7 @@
 
                             <div class="grid grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label for="edit_start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                                    <label for="edit_start_date" class="block text-sm font-medium text-gray-700">{{ __('students.start_date') }}</label>
                                     <input type="date" name="start_date" id="edit_start_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @error('start_date')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -839,7 +839,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="edit_end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                                    <label for="edit_end_date" class="block text-sm font-medium text-gray-700">{{ __('students.end_date') }}</label>
                                     <input type="date" name="end_date" id="edit_end_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @error('end_date')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -848,7 +848,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="edit_interval" class="block text-sm font-medium text-gray-700">Interval</label>
+                                <label for="edit_interval" class="block text-sm font-medium text-gray-700">{{ __('students.interval') }}</label>
                                 <select name="interval" id="edit_interval" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @foreach($intervals as $value => $label)
                                         <option value="{{ $value }}">{{ $label }}</option>
@@ -861,7 +861,7 @@
 
                             <div class="grid grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label for="edit_weekday" class="block text-sm font-medium text-gray-700">Weekday</label>
+                                    <label for="edit_weekday" class="block text-sm font-medium text-gray-700">{{ __('students.weekday') }}</label>
                                     <select name="weekday" id="edit_weekday" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                         @foreach($weekdays as $value => $label)
                                             <option value="{{ $value }}">{{ $label }}</option>
@@ -873,7 +873,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="edit_time" class="block text-sm font-medium text-gray-700">Time</label>
+                                    <label for="edit_time" class="block text-sm font-medium text-gray-700">{{ __('students.time_label') }}</label>
                                     <input type="time" name="time" id="edit_time" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                     @error('time')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -881,7 +881,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="edit_duration" class="block text-sm font-medium text-gray-700">Duration (min)</label>
+                                    <label for="edit_duration" class="block text-sm font-medium text-gray-700">{{ __('students.duration') }}</label>
                                     <select name="duration" id="edit_duration" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                         @foreach($durations as $duration)
                                             <option value="{{ $duration }}">{{ $duration }}</option>
@@ -899,13 +899,13 @@
                                     class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                     onclick="document.getElementById('edit-teaching-agreement-modal').classList.add('hidden')"
                                 >
-                                    Cancel
+                                    {{ __('students.cancel') }}
                                 </button>
                                 <button
                                     type="submit"
                                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                                 >
-                                    Update Agreement
+                                    {{ __('students.update_agreement') }}
                                 </button>
                             </div>
                         </form>
@@ -922,7 +922,7 @@
                 <div class="sm:flex sm:items-start">
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
                         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
-                            Edit Guardian
+                            {{ __('students.edit_guardian') }}
                         </h3>
 
                         <form id="edit-guardian-form" method="POST">
@@ -930,7 +930,7 @@
                             @method('PUT')
 
                             <div class="mb-4">
-                                <label for="edit_guardian_name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <label for="edit_guardian_name" class="block text-sm font-medium text-gray-700">{{ __('students.name') }}</label>
                                 <input type="text" name="name" id="edit_guardian_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
                                 @error('name')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -938,7 +938,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="edit_guardian_email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <label for="edit_guardian_email" class="block text-sm font-medium text-gray-700">{{ __('students.email') }}</label>
                                 <input type="email" name="email" id="edit_guardian_email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('email')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -946,7 +946,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="edit_guardian_phone" class="block text-sm font-medium text-gray-700">Phone</label>
+                                <label for="edit_guardian_phone" class="block text-sm font-medium text-gray-700">{{ __('students.phone') }}</label>
                                 <input type="text" name="phone" id="edit_guardian_phone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('phone')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -954,7 +954,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="edit_guardian_street" class="block text-sm font-medium text-gray-700">Street</label>
+                                <label for="edit_guardian_street" class="block text-sm font-medium text-gray-700">{{ __('students.street') }}</label>
                                 <input type="text" name="street" id="edit_guardian_street" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                 @error('street')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -963,7 +963,7 @@
 
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="mb-4">
-                                    <label for="edit_guardian_zipcode" class="block text-sm font-medium text-gray-700">Zipcode</label>
+                                    <label for="edit_guardian_zipcode" class="block text-sm font-medium text-gray-700">{{ __('students.zipcode') }}</label>
                                     <input type="text" name="zipcode" id="edit_guardian_zipcode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('zipcode')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -971,7 +971,7 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    <label for="edit_guardian_city" class="block text-sm font-medium text-gray-700">City</label>
+                                    <label for="edit_guardian_city" class="block text-sm font-medium text-gray-700">{{ __('students.city') }}</label>
                                     <input type="text" name="city" id="edit_guardian_city" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
                                     @error('city')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -980,7 +980,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="edit_guardian_countryCode" class="block text-sm font-medium text-gray-700">Country Code</label>
+                                <label for="edit_guardian_countryCode" class="block text-sm font-medium text-gray-700">{{ __('students.country_code') }}</label>
                                 <x-country-select id="edit_guardian_countryCode" name="countryCode" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required />
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -989,10 +989,10 @@
 
                             <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                                 <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
-                                    Update Guardian
+                                    {{ __('students.update_guardian') }}
                                 </button>
-                                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm" onclick="document.getElementById('edit-guardian-modal').classList.add('hidden')">
-                                    Cancel
+                                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('edit-guardian-modal').classList.add('hidden')">
+                                    {{ __('students.cancel') }}
                                 </button>
                             </div>
                         </form>
