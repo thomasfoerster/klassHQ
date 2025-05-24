@@ -184,9 +184,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="font-medium mb-1">{{ __('students.title') }}</div>
                                         <h3 class="font-medium">{{ $agreement->title }}</h3>
-
                                         <div class="mt-2 space-y-1 text-sm">
                                             <p>
                                                 <span class="font-medium">{{ __('students.period') }}:</span>
