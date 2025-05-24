@@ -5,7 +5,7 @@
                 {{ $entry->name }}
             </h1>
             <a href="{{ route('waiting-list') }}" class="px-4 py-2 bg-gray-200 rounded-md text-gray-700 hover:bg-gray-300">
-                &larr; Back to Waiting List
+                &larr; {{ __('waitinglist.headline') }}
             </a>
         </div>
     </x-slot>
@@ -15,24 +15,24 @@
             <!-- Waiting List Entry Information Card -->
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-6">
                 <div class="p-6 text-gray-900">
-                    <h2 class="text-lg font-medium text-gray-900 mb-4">Waiting List Entry Information</h2>
+                    <h2 class="text-lg font-medium text-gray-900 mb-4">{{ __('waitinglist.entry_info_headline') }}</h2>
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <h3 class="text-sm font-medium text-gray-500">Contact Information</h3>
+                            <h3 class="text-sm font-medium text-gray-500">{{ __('waitinglist.contact_info') }}</h3>
                             <p class="mt-1">Email: {{ $entry->email }}</p>
                             <p class="mt-1">Phone: {{ $entry->phone }}</p>
                         </div>
                         <div>
-                            <h3 class="text-sm font-medium text-gray-500">Address</h3>
+                            <h3 class="text-sm font-medium text-gray-500">{{ __('waitinglist.address') }}</h3>
                             <p class="mt-1">{{ $entry->street }}</p>
                             <p class="mt-1">{{ $entry->zipcode }} {{ $entry->city }}</p>
                             <p class="mt-1">{{ $entry->country_code }}</p>
                         </div>
                         <div>
-                            <h3 class="text-sm font-medium text-gray-500">Teaching Lesson</h3>
+                            <h3 class="text-sm font-medium text-gray-500">{{ __('waitinglist.teaching_lesson') }}</h3>
                             <p class="mt-1">{{ $entry->teaching_lesson }}</p>
-                            <p class="mt-1">Date Added: {{ $entry->created_at->format('d.m.Y H:i') }}</p>
+                            <p class="mt-1">{{ __('waitinglist.date_added') }}: {{ $entry->created_at->format('d.m.Y H:i') }}</p>
                         </div>
                     </div>
                 </div>
@@ -41,13 +41,13 @@
             <!-- Action Buttons -->
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <h2 class="text-lg font-medium text-gray-900 mb-4">Actions</h2>
+                    <h2 class="text-lg font-medium text-gray-900 mb-4">{{ __('waitinglist.actions_headline') }}</h2>
                     
                     <div class="flex space-x-4">
                         <form action="{{ route('waiting-list.create-student', $entry) }}" method="POST">
                             @csrf
                             <button type="submit" class="inline-flex items-center px-4 py-2 bg-green-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                Create Student
+                                {{ __('waitinglist.create_student') }}
                             </button>
                         </form>
                         
@@ -56,7 +56,7 @@
                             class="inline-flex items-center px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150"
                             onclick="document.getElementById('delete-entry-modal').classList.remove('hidden')"
                         >
-                            Delete Entry
+                            {{ __('waitinglist.delete_entry') }}
                         </button>
                     </div>
                 </div>
@@ -76,11 +76,11 @@
                     </div>
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                         <h3 class="text-lg leading-6 font-medium text-gray-900">
-                            Delete Waiting List Entry
+                            {{ __('waitinglist.delete_entry_confirm_headline') }}
                         </h3>
                         <div class="mt-2">
                             <p class="text-sm text-gray-500">
-                                Are you sure you want to delete this waiting list entry? This action cannot be undone.
+                                {{ __('waitinglist.delete_entry_confirm') }}
                             </p>
                         </div>
                     </div>
@@ -91,11 +91,11 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
-                        Delete
+                        {{ __('waitinglist.delete') }}
                     </button>
                 </form>
                 <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('delete-entry-modal').classList.add('hidden')">
-                    Cancel
+                    {{ __('waitinglist.cancel') }}
                 </button>
             </div>
         </div>
