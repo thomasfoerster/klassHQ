@@ -3,8 +3,11 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <h1 class="text-2xl font-bold mb-6">{{ $company->name }} - {{ __('waitinglist.headline') }}</h1>
-                    
+                    <div class="text-center">
+                        <h1 class="text-2xl font-bold mb-2">{{ $company->name }}</h1>
+                        <h2 class="text-xl font-bold mb-6">{{ __('waitinglist.headline') }}</h2>
+                    </div>
+
                     <div class="mb-8">
                         <h2 class="text-xl font-semibold mb-2">{{ __('waitinglist.company_info') }}</h2>
                         <p>{{ $company->name }}</p>
@@ -19,7 +22,7 @@
                     <div class="mb-8">
                         <h2 class="text-xl font-semibold mb-4">{{ __('waitinglist.join_headline') }}</h2>
                         <p class="mb-4">{{ __('waitinglist.join_info') }}</p>
-                        
+
                         <!-- Session Status -->
                         <x-auth-session-status class="mb-4" :status="session('status')" />
 
