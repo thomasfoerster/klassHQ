@@ -9,7 +9,7 @@ return [
     'profile' => 'Profil',
     'company_settings' => 'Firmeneinstellungen',
     'log_out' => 'Abmelden',
-    
+
     'welcome_title' => 'Optimieren Sie Ihr Bildungsmanagement',
     'welcome_subtitle' => 'Die All-in-One-Plattform für Musikschulen, Nachhilfezentren und unabhängige Lehrer',
     'get_started' => 'Jetzt Starten',
@@ -21,7 +21,7 @@ return [
     'feature_inventory_desc' => 'Verwalten Sie Ihre Instrumente, Bücher und Ausrüstung. Verfolgen Sie, was ausgeliehen ist und an wen.',
     'feature_waiting_title' => 'Warteliste',
     'feature_waiting_desc' => 'Führen Sie eine digitale Warteliste für potenzielle Schüler. Konvertieren Sie Einträge mit einem Klick zu Schülern.',
-    
+
     'profile_information' => 'Profilinformationen',
     'profile_update_info' => 'Aktualisieren Sie die Profilinformationen und E-Mail-Adresse Ihres Kontos.',
     'name' => 'Name',
@@ -31,14 +31,7 @@ return [
     'german' => 'Deutsch',
     'save' => 'Speichern',
     'saved' => 'Gespeichert.',
-    
+
     'language_menu' => 'Sprache',
     'switch_language' => 'Sprache wechseln',
-    
-    'week_back' => '1 Woche zurück',
-    'show_current_week' => 'Aktuelle Woche anzeigen',
-    'week_forward' => '1 Woche vorwärts',
-    'add_attendance' => 'Anwesenheit hinzufügen',
-    'no_agreements' => 'Keine Vereinbarungen',
-    'cancel' => 'Abbrechen',
 ];
