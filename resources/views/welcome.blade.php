@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>KlassHQ - The Teacher's Dashboard</title>
+        <title>{{ __('homepage.title') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -26,10 +26,10 @@
 
                 <div class="mt-8 text-center">
                     <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
-                        {{ __('The Teacher\'s Dashboard') }}
+                        {{ __('homepage.main_headline') }}
                     </h1>
-                    <p class="mt-4 text-xl text-gray-600 dark:text-gray-400">
-                        {{ __('KlassHQ helps independent teachers manage students, track progress, and grow their business.') }}
+                    <p class="mt-4 text-xl text-gray-600 dark:text-gray-400 mx-auto w-3/4">
+                        {{ __('homepage.main_sub') }}
                     </p>
                 </div>
 
@@ -43,10 +43,10 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('Attendance Tracking') }}</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('homepage.attendance_headline') }}</h2>
 
                                 <p class="mt-4 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
-                                    {{ __('Easily track student attendance for every lesson. Record attended, excused, or unexcused absences, and maintain a complete history of participation for each student.') }}
+                                    {{ __('homepage.attendance_text') }}
                                 </p>
                             </div>
                         </div>
@@ -59,10 +59,10 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('Learning Progress') }}</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('homepage.progress_headline') }}</h2>
 
                                 <p class="mt-4 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
-                                    {{ __('Monitor and document student progress over time. Create personalized teaching agreements, track milestones, and visualize improvement with our intuitive dashboard.') }}
+                                    {{ __('homepage.progress_text') }}
                                 </p>
                             </div>
                         </div>
@@ -75,10 +75,10 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('Inventory Management') }}</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('homepage.inventory_headline') }}</h2>
 
                                 <p class="mt-4 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
-                                    {{ __('Manage your instrument and equipment lending with ease. Keep track of what\'s loaned out, to whom, and when it\'s due back, all in one centralized system.') }}
+                                    {{ __('homepage.inventory_text') }}
                                 </p>
                             </div>
                         </div>
@@ -91,10 +91,10 @@
                                     </svg>
                                 </div>
 
-                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('Waiting List') }}</h2>
+                                <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">{{ __('homepage.waitinglist_headline') }}</h2>
 
                                 <p class="mt-4 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
-                                    {{ __('Create a public waiting list for prospective students. Collect information, manage inquiries, and seamlessly convert waiting list entries into new students when spots become available.') }}
+                                    {{ __('homepage.waitinglist_text') }}
                                 </p>
                             </div>
                         </div>
@@ -103,19 +103,19 @@
 
                 <div class="mt-12 flex justify-center">
                     <a href="{{ route('register') }}" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
-                        {{ __('Get Started Today') }}
+                        {{ __('homepage.get_started') }}
                     </a>
                 </div>
 
                 <div class="flex justify-center mt-16 px-0 sm:items-center sm:justify-between">
                     <div class="text-center text-sm text-gray-500 dark:text-gray-400 sm:text-start">
                         <div class="flex items-center gap-4">
-                            <span>{{ __('© 2025 KlassHQ. All rights reserved.') }}</span>
+                            <span>{{ __('homepage.copyright') }}</span>
                         </div>
                     </div>
 
                     <div class="ms-4 text-center text-sm text-gray-500 dark:text-gray-400 sm:text-end sm:ms-0">
-                        {{ __('Built with') }} <span class="text-blue-500">♥</span> {{ __('for educators') }}
+                        {{ __('homepage.built_with') }} <span class="text-blue-500">♥</span> {{ __('homepage.for_educators') }}
                     </div>
                 </div>
             </div>
