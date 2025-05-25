@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>KlassHQ - Streamline Your Educational Management</title>
+        <title>KlassHQ - The Teacher's Dashboard</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -23,13 +23,13 @@
                 <div class="flex justify-center">
                     <x-application-logo class="h-24 w-auto fill-current text-blue-800 dark:text-white" />
                 </div>
-                
+
                 <div class="mt-8 text-center">
                     <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
-                        {{ __('Streamline Your Educational Management') }}
+                        {{ __('The Teacher\'s Dashboard') }}
                     </h1>
                     <p class="mt-4 text-xl text-gray-600 dark:text-gray-400">
-                        {{ __('KlassHQ helps music schools, tutoring centers, and independent teachers manage students, track progress, and grow their business.') }}
+                        {{ __('KlassHQ helps independent teachers manage students, track progress, and grow their business.') }}
                     </p>
                 </div>
 
@@ -100,7 +100,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="mt-12 flex justify-center">
                     <a href="{{ route('register') }}" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
                         {{ __('Get Started Today') }}
