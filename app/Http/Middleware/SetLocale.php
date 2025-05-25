@@ -21,7 +21,7 @@ class SetLocale
         if ($request->has('locale')) {
             $requestLocale = $request->get('locale');
             App::setLocale($requestLocale);
-            Session::put('locale', $requestLocale)->save();
+            Session::put('locale', $requestLocale);
 
             // Optional: Auch in User-Profil speichern, wenn eingeloggt
             if (Auth::check()) {
