@@ -34,4 +34,6 @@ return [
 
     'language_menu' => 'Language',
     'switch_language' => 'Switch language',
+
+    'register' => 'Register',
 ];
