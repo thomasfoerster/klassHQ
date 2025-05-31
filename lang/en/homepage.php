@@ -19,4 +19,5 @@ return [
     'footer_imprint' => 'Imprint',
     'footer_privacy' => 'Privacy',
     'footer_terms' => 'Terms & Conditions',
-];   
+    'banner_free_2025' => 'Free to use in 2025 for the first 100 users',
+];      
