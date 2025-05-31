@@ -15,7 +15,7 @@
     </head>
     <body class="antialiased">
         <!-- Promotional Banner -->
-        <div class="w-full bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 text-white py-3 px-4 text-center text-sm font-medium shadow-sm">
+        <div class="w-full bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 text-white py-3 px-4 text-center text-sm font-medium shadow-sm z-0 relative">
             <div class="max-w-7xl mx-auto">
                 {{ __('homepage.banner_free_2025') }}
             </div>
