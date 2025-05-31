@@ -1,4 +1,4 @@
-<div class="sm:fixed sm:top-0 sm:right-0 p-6 text-end z-10">
+<div class="sm:fixed sm:top-12 sm:right-0 p-6 text-end z-20">
     <div class="flex items-center">
         <div class="mr-4">
             <x-language-switcher />
