@@ -29,6 +29,10 @@ Route::get('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingLis
 Route::post('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'store'])
     ->name('waiting-list.store');
 
+Route::get('/imprint', [App\Http\Controllers\PageController::class, 'imprint'])->name('pages.imprint');
+Route::get('/privacy', [App\Http\Controllers\PageController::class, 'privacy'])->name('pages.privacy');
+Route::get('/terms', [App\Http\Controllers\PageController::class, 'terms'])->name('pages.terms');
+
 Route::middleware(['web','auth'])->group(function () {
     Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('timetable', [App\Http\Controllers\DashboardController::class, 'index'])->name('timetable');

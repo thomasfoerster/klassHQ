@@ -115,7 +115,17 @@
                     </div>
 
                     <div class="ms-4 text-center text-sm text-gray-500 dark:text-gray-400 sm:text-end sm:ms-0">
-                        {{ __('homepage.built_with') }} <span class="text-blue-500">♥</span> {{ __('homepage.for_educators') }}
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                            <a href="{{ route('pages.imprint') }}" class="hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                                {{ __('homepage.footer_imprint') }}
+                            </a>
+                            <a href="{{ route('pages.privacy') }}" class="hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                                {{ __('homepage.footer_privacy') }}
+                            </a>
+                            <a href="{{ route('pages.terms') }}" class="hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                                {{ __('homepage.footer_terms') }}
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -16,4 +16,7 @@ return [
     'copyright' => '© 2025 KlassHQ. Alle Rechte vorbehalten.',
     'built_with' => 'Entwickelt mit',
     'for_educators' => 'für Lehrkräfte',
+    'footer_imprint' => 'Impressum',
+    'footer_privacy' => 'Datenschutz',
+    'footer_terms' => 'AGB',
 ];
