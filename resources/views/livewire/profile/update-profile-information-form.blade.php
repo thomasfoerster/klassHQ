@@ -33,7 +33,7 @@ new class extends Component
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
-            'locale' => ['required', 'string', 'in:en,de'],
+            'locale' => ['required', 'string', 'in:en,de,pl,cz'],
         ]);
 
         $user->fill($validated);
@@ -109,12 +109,14 @@ new class extends Component
                 </div>
             @endif
         </div>
-        
+
         <div>
             <x-input-label for="locale" :value="__('profile.language')" />
             <select wire:model="locale" id="locale" name="locale" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                 <option value="en">{{ __('profile.english') }}</option>
                 <option value="de">{{ __('profile.german') }}</option>
+                <option value="pl">{{ __('profile.polish') }}</option>
+                <option value="cz">{{ __('profile.czech') }}</option>
             </select>
             <x-input-error class="mt-2" :messages="$errors->get('locale')" />
         </div>

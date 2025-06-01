@@ -10,6 +10,8 @@ return [
     'language' => 'Sprache',
     'english' => 'Englisch',
     'german' => 'Deutsch',
+    'polish' => 'Polnisch',
+    'czech' => 'Tschechisch',
     'save' => 'Speichern',
     'saved' => 'Gespeichert.',
     'delete_account' => 'Konto löschen',

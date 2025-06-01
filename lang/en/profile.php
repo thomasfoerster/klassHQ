@@ -10,6 +10,8 @@ return [
     'language' => 'Language',
     'english' => 'English',
     'german' => 'German',
+    'polish' => 'Polish',
+    'czech' => 'Czech',
     'save' => 'Save',
     'saved' => 'Saved.',
     'delete_account' => 'Delete Account',
