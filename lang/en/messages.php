@@ -26,9 +26,13 @@ return [
     'profile_update_info' => 'Update your account\'s profile information and email address.',
     'name' => 'Name',
     'email' => 'Email',
+
     'language' => 'Language',
     'english' => 'English',
     'german' => 'German',
+    'polish' => 'Polish',
+    'czech' => 'Czech',
+
     'save' => 'Save',
     'saved' => 'Saved.',
 

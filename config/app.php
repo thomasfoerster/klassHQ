@@ -87,6 +87,8 @@ return [
     'supported_locales' => [
         'en',
         'de',
+        'pl',
+        'cz',
     ],
 
     /*

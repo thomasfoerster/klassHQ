@@ -19,6 +19,12 @@
             <x-dropdown-link :href="route('language.switch', ['locale' => 'de'])">
                 {{ __('messages.german') }}
             </x-dropdown-link>
+            <x-dropdown-link :href="route('language.switch', ['locale' => 'pl'])">
+                {{ __('messages.polish') }}
+            </x-dropdown-link>
+            <x-dropdown-link :href="route('language.switch', ['locale' => 'cz'])">
+                {{ __('messages.czech') }}
+            </x-dropdown-link>
         </x-slot>
     </x-dropdown>
 </div>
