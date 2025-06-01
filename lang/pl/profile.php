@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'headline' => 'Profil',
+    'profile_information' => 'Informacje o profilu',
+    'update_profile_information' => 'Zaktualizuj dane profilu i adres e-mail.',
+    'email_unverified' => 'Twój adres e-mail nie został zweryfikowany.',
+    'resend_verification' => 'Kliknij tutaj, aby ponownie wysłać e-mail weryfikacyjny.',
+    'verification_link_sent' => 'Nowy link weryfikacyjny został wysłany na Twój adres e-mail.',
+    'language' => 'Język',
+    'english' => 'Angielski',
+    'german' => 'Niemiecki',
+    'save' => 'Zapisz',
+    'saved' => 'Zapisano.',
+    'delete_account' => 'Usuń konto',
+    'delete_account_warning' => 'Po usunięciu konta wszystkie Twoje dane i zasoby zostaną trwale usunięte. Przed usunięciem pobierz wszystkie informacje, które chcesz zachować.',
+    'delete_account_confirm' => 'Czy na pewno chcesz usunąć swoje konto?',
+    'delete_account_password' => 'Po usunięciu konta wszystkie Twoje dane i zasoby zostaną trwale usunięte. Wpisz swoje hasło, aby potwierdzić trwałe usunięcie konta.',
+    'cancel' => 'Anuluj',
+    'update_password' => 'Zmień hasło',
+    'update_password_info' => 'Upewnij się, że Twoje hasło jest długie i trudne do odgadnięcia, aby zachować bezpieczeństwo.',
+    'current_password' => 'Obecne hasło',
+    'new_password' => 'Nowe hasło',
+    'confirm_password' => 'Potwierdź hasło',
+];

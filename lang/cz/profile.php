@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'headline' => 'Profil',
+    'profile_information' => 'Informace o profilu',
+    'update_profile_information' => 'Aktualizujte informace o svém profilu a e-mailové adrese.',
+    'email_unverified' => 'Vaše e-mailová adresa není ověřena.',
+    'resend_verification' => 'Klikněte zde pro opětovné odeslání ověřovacího e-mailu.',
+    'verification_link_sent' => 'Nový ověřovací odkaz byl odeslán na váš e-mail.',
+    'language' => 'Jazyk',
+    'english' => 'Angličtina',
+    'german' => 'Němčina',
+    'save' => 'Uložit',
+    'saved' => 'Uloženo.',
+    'delete_account' => 'Smazat účet',
+    'delete_account_warning' => 'Po smazání účtu budou všechny vaše data a zdroje trvale odstraněny. Před smazáním si stáhněte vše, co chcete zachovat.',
+    'delete_account_confirm' => 'Opravdu chcete smazat svůj účet?',
+    'delete_account_password' => 'Po smazání účtu budou všechny vaše data a zdroje trvale odstraněny. Pro potvrzení zadejte své heslo.',
+    'cancel' => 'Zrušit',
+    'update_password' => 'Změnit heslo',
+    'update_password_info' => 'Ujistěte se, že vaše heslo je dlouhé a bezpečné, abyste ochránili svůj účet.',
+    'current_password' => 'Současné heslo',
+    'new_password' => 'Nové heslo',
+    'confirm_password' => 'Potvrďte heslo',
+];
