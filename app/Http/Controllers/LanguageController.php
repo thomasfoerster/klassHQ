@@ -14,7 +14,8 @@ class LanguageController extends Controller
      */
     public function switchLang(Request $request, string $locale)
     {
-        if (!in_array($locale, ['en', 'de'])) {
+        $supportedLocales = config('app.supported_locales');
+        if (!in_array($locale, $supportedLocales)) {
             $locale = 'en';
         }
 
