@@ -13,11 +13,11 @@ return [
     'waitinglist_headline' => 'Opublikuj listę oczekujących',
     'waitinglist_text' => "Stwórz publiczną listę oczekujących dla potencjalnych uczniów. Zbieraj informacje, zarządzaj zapytaniami i płynnie przekształcaj zgłoszenia w nowych uczniów, gdy pojawią się wolne miejsca.",
     'get_started' => 'Zacznij już dziś',
-    'copyright' => '© 2025 KlassHQ. Wszelkie prawa zastrzeżone.',
+    'copyright' => '© 2026 KlassHQ. Wszelkie prawa zastrzeżone.',
     'built_with' => 'Stworzone z',
     'for_educators' => 'dla edukatorów',
     'footer_imprint' => 'Nota prawna',
     'footer_privacy' => 'Prywatność',
     'footer_terms' => 'Regulamin',
-    'banner_free_2025' => 'Darmowe w 2025 roku dla pierwszych 100 użytkowników!',
+    'banner_free_2026' => 'Darmowe w 2026 roku dla pierwszych 100 użytkowników!',
 ];

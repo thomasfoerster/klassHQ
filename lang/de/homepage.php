@@ -13,11 +13,11 @@ return [
     'waitinglist_headline' => 'Warteliste verlinken',
     'waitinglist_text' => 'Erstelle eine öffentliche Warteliste für Interessenten. Verwalte Anfragen und wandle Einträge nahtlos in neue Schüler/innen um, sobald Plätze frei werden.',
     'get_started' => 'Jetzt starten',
-    'copyright' => '© 2025 KlassHQ. Alle Rechte vorbehalten.',
+    'copyright' => '© 2026 KlassHQ. Alle Rechte vorbehalten.',
     'built_with' => 'Entwickelt mit',
     'for_educators' => 'für Lehrkräfte',
     'footer_imprint' => 'Impressum',
     'footer_privacy' => 'Datenschutz',
     'footer_terms' => 'AGB',
-    'banner_free_2025' => 'Kostenlos im Jahr 2025 für die ersten 100 Nutzer!',
+    'banner_free_2026' => 'Kostenlos im Jahr 2026 für die ersten 100 Nutzer!',
 ];

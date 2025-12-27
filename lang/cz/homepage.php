@@ -13,11 +13,11 @@ return [
     'waitinglist_headline' => 'Zveřejněte čekací listinu',
     'waitinglist_text' => "Vytvořte veřejnou čekací listinu pro zájemce o studium. Sbírejte informace, spravujte dotazy a snadno převádějte zájemce na studenty, když se uvolní místo.",
     'get_started' => 'Začněte ještě dnes',
-    'copyright' => '© 2025 KlassHQ. Všechna práva vyhrazena.',
+    'copyright' => '© 2026 KlassHQ. Všechna práva vyhrazena.',
     'built_with' => 'Vytvořeno s',
     'for_educators' => 'pro pedagogy',
     'footer_imprint' => 'Tiráž',
     'footer_privacy' => 'Ochrana osobních údajů',
     'footer_terms' => 'Obchodní podmínky',
-    'banner_free_2025' => 'Pro prvních 100 uživatelů zdarma v roce 2025!',
+    'banner_free_2026' => 'Pro prvních 100 uživatelů zdarma v roce 2026!',
 ];

@@ -13,11 +13,11 @@ return [
     'waitinglist_headline' => 'Publish a Waiting List',
     'waitinglist_text' => "Create a public waiting list for prospective students. Collect information, manage inquiries, and seamlessly convert waiting list entries into new students when spots become available.",
     'get_started' => 'Get Started Today',
-    'copyright' => '© 2025 KlassHQ. All rights reserved.',
+    'copyright' => '© 2026 KlassHQ. All rights reserved.',
     'built_with' => 'Built with',
     'for_educators' => 'for educators',
     'footer_imprint' => 'Imprint',
     'footer_privacy' => 'Privacy',
     'footer_terms' => 'Terms & Conditions',
-    'banner_free_2025' => 'Free to use in 2025 for the first 100 users!',
+    'banner_free_2026' => 'Free to use in 2026 for the first 100 users!',
 ];

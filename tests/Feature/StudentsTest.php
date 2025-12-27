@@ -153,7 +153,7 @@ class StudentsTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->post(route('students.attendance.store', $student->uuid), [
-                'date' => '2025-04-19',
+                'date' => '2026-04-19',
                 'hour' => 14,
                 'minute' => 30,
                 'status' => 'attended',
@@ -165,7 +165,7 @@ class StudentsTest extends TestCase
 
         $this->assertDatabaseHas('student_attendances', [
             'student_id' => $student->id,
-            'date' => '2025-04-19',
+            'date' => '2026-04-19',
             'status' => 'attended',
             'notes' => 'Test attendance record',
         ]);
@@ -200,7 +200,7 @@ class StudentsTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->post(route('students.attendance.store', $student->uuid), [
-                'date' => '2025-04-19',
+                'date' => '2026-04-19',
                 'hour' => 14,
                 'minute' => 30,
                 'status' => 'invalid-status',
@@ -232,7 +232,7 @@ class StudentsTest extends TestCase
         $response = $this
             ->actingAs($user1)
             ->post(route('students.attendance.store', $student->uuid), [
-                'date' => '2025-04-19',
+                'date' => '2026-04-19',
                 'hour' => 14,
                 'minute' => 30,
                 'status' => 'attended',
