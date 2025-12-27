@@ -19,6 +19,6 @@ composer require laravel/breeze --dev
 
 # Database
 
-https://laravel.com/docs/10.x/migrations
+https://laravel.com/docs/12.x/migrations
 
-https://laravel.com/docs/10.x/eloquent-relationships
+https://laravel.com/docs/12.x/eloquent-relationships
