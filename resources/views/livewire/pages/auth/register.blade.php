@@ -67,7 +67,7 @@ new class extends Component
 
             <!-- Password -->
             <div class="mt-4">
-                <x-input-label for="password" :value="__('auth.password')" />
+                <x-input-label for="password" :value="__('auth.password_label')" />
 
                 <x-text-input wire:model="password" id="password" class="block mt-1 w-full"
                                 type="password"

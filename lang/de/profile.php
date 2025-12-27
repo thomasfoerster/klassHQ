@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'name' => 'Name',
     'headline' => 'Profil',
     'profile_information' => 'Profilinformationen',
     'update_profile_information' => 'Aktualisiere die Profilinformationen und E-Mail-Adresse deines Kontos.',

@@ -15,6 +15,7 @@ return [
 
     'failed' => 'Podane dane nie pasują do naszych zapisów.',
     'password' => 'Podane hasło jest nieprawidłowe.',
+    'password_label' => 'Hasło',
     'throttle' => 'Zbyt wiele prób logowania. Spróbuj ponownie za :seconds sekund.',
     'email' => 'E-mail',
     'remember_me' => 'Zapamiętaj mnie',

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'name' => 'Jméno',
     'headline' => 'Profil',
     'profile_information' => 'Informace o profilu',
     'update_profile_information' => 'Aktualizujte informace o svém profilu a e-mailové adrese.',

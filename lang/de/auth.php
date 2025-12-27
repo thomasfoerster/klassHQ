@@ -15,6 +15,7 @@ return [
 
     'failed' => 'Die Zugangsdaten passen nicht zu unseren Nutzerdaten.',
     'password' => 'Das Passwort ist nicht korrekt.',
+    'password_label' => 'Passwort',
     'throttle' => 'Zu viele Login-Versuche. Bitte versuche es in :seconds Sekunden wieder.',
     'email' => 'E-Mail',
     'remember_me' => 'Angemeldet bleiben',

@@ -15,6 +15,7 @@ return [
 
     'failed' => 'Zadané údaje neodpovídají našim záznamům.',
     'password' => 'Zadané heslo je nesprávné.',
+    'password_label' => 'Heslo',
     'throttle' => 'Příliš mnoho pokusů o přihlášení. Zkuste to znovu za :seconds sekund.',
     'email' => 'E-mail',
     'remember_me' => 'Zapamatovat si mě',

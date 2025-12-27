@@ -29,7 +29,7 @@ new class extends Component
             'password' => $this->password,
         ])) {
             throw ValidationException::withMessages([
-                'password' => __('auth.password'),
+                'password' => __('auth.password_label'),
             ]);
         }
 
@@ -50,7 +50,7 @@ new class extends Component
     <form wire:submit="confirmPassword">
         <!-- Password -->
         <div>
-            <x-input-label for="password" :value="__('auth.password')" />
+            <x-input-label for="password" :value="__('auth.password_label')" />
 
             <x-text-input wire:model="password"
                           id="password"
