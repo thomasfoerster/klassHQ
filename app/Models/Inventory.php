@@ -16,6 +16,7 @@ class Inventory extends Model
         'company_id',
         'name',
         'description',
+        'image',
     ];
 
     /**

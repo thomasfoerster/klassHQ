@@ -62,6 +62,7 @@ Route::middleware(['web','auth'])->group(function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
     Route::get('/inventory/{uuid}', [InventoryController::class, 'show'])->name('inventory.show');
+    Route::get('/inventory/{uuid}/image', [InventoryController::class, 'image'])->name('inventory.image');
     Route::put('/inventory/{uuid}', [InventoryController::class, 'update'])->name('inventory.update');
     Route::delete('/inventory/{uuid}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
 

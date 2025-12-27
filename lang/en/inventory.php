@@ -30,4 +30,7 @@ return [
     'delete_inventory_item' => 'Delete Inventory Item',
     'delete_inventory_confirm' => 'Are you sure you want to delete this inventory item? All associated lending records will be permanently removed. This action cannot be undone.',
     'delete' => 'Delete',
+    'image' => 'Image',
+    'image_help' => 'Optional. Max 3 MB, JPG or PNG only.',
+    'remove_image' => 'Remove image',
 ]; 

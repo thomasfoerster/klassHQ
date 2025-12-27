@@ -30,4 +30,7 @@ return [
     'delete_inventory_item' => 'Inventar-Element löschen',
     'delete_inventory_confirm' => 'Bist du sicher, dass du dieses Inventar-Element löschen möchtest? Alle zugehörigen Ausleihen werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.',
     'delete' => 'Löschen',
+    'image' => 'Bild',
+    'image_help' => 'Optional. Max. 3 MB, nur JPG oder PNG.',
+    'remove_image' => 'Bild entfernen',
 ];

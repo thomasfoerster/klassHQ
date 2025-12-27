@@ -30,4 +30,7 @@ return [
     'delete_inventory_item' => 'Usuń przedmiot',
     'delete_inventory_confirm' => 'Czy na pewno chcesz usunąć ten przedmiot? Wszystkie powiązane wypożyczenia zostaną trwale usunięte. Tej operacji nie można cofnąć.',
     'delete' => 'Usuń',
+    'image' => 'Zdjęcie',
+    'image_help' => 'Opcjonalne. Maks. 3 MB, tylko JPG lub PNG.',
+    'remove_image' => 'Usuń zdjęcie',
 ]; 

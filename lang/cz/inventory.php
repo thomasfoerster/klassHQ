@@ -30,4 +30,7 @@ return [
     'delete_inventory_item' => 'Smazat položku',
     'delete_inventory_confirm' => 'Opravdu chcete smazat tuto položku? Všechny související zápůjčky budou trvale odstraněny. Tuto akci nelze vrátit zpět.',
     'delete' => 'Smazat',
+    'image' => 'Obrázek',
+    'image_help' => 'Volitelné. Max. 3 MB, pouze JPG nebo PNG.',
+    'remove_image' => 'Odstranit obrázek',
 ]; 

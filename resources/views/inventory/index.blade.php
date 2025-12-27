@@ -60,7 +60,7 @@
                             {{ __('inventory.add_inventory_item') }}
                         </h3>
 
-                        <form action="{{ route('inventory.store') }}" method="POST">
+                        <form action="{{ route('inventory.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
                             <div class="mb-4">
@@ -75,6 +75,15 @@
                                 <label for="description" class="block text-sm font-medium text-gray-700">{{ __('inventory.description') }}</label>
                                 <textarea name="description" id="description" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">{{ old('description') }}</textarea>
                                 @error('description')
+                                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="image" class="block text-sm font-medium text-gray-700">{{ __('inventory.image') }}</label>
+                                <input type="file" name="image" id="image" accept=".jpg,.jpeg,.png" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                                <p class="mt-1 text-xs text-gray-500">{{ __('inventory.image_help') }}</p>
+                                @error('image')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>

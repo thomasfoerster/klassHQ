@@ -7,6 +7,7 @@ use App\Models\Student;
 use App\Models\StudentInventoryLending;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class InventoryController extends Controller
@@ -30,6 +31,7 @@ class InventoryController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:3072',
         ]);
 
         $company = Auth::user()->company;
@@ -39,6 +41,12 @@ class InventoryController extends Controller
         $inventory->company_id = $company->id;
         $inventory->name = $validated['name'];
         $inventory->description = $validated['description'] ?? null;
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('inventory/' . $company->id, 'local');
+            $inventory->image = $path;
+        }
+
         $inventory->save();
 
         return redirect()->route('inventory.index')
@@ -72,6 +80,8 @@ class InventoryController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:3072',
+            'remove_image' => 'nullable|boolean',
         ]);
 
         $company = Auth::user()->company;
@@ -82,12 +92,48 @@ class InventoryController extends Controller
 
         $inventory->name = $validated['name'];
         $inventory->description = $validated['description'] ?? null;
+
+        // Remove image if requested
+        if ($request->has('remove_image') && $request->remove_image) {
+            if ($inventory->image) {
+                Storage::disk('local')->delete($inventory->image);
+                $inventory->image = null;
+            }
+        }
+
+        // Upload new image
+        if ($request->hasFile('image')) {
+            // Delete old image
+            if ($inventory->image) {
+                Storage::disk('local')->delete($inventory->image);
+            }
+            $path = $request->file('image')->store('inventory/' . $company->id, 'local');
+            $inventory->image = $path;
+        }
+
         $inventory->save();
 
         return redirect()->route('inventory.show', $inventory->uuid)
             ->with('success', 'Inventory item updated successfully.');
     }
 
+    /**
+     * Serve the inventory image (protected).
+     */
+    public function image(string $uuid)
+    {
+        $company = Auth::user()->company;
+
+        $inventory = Inventory::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->firstOrFail();
+
+        if (!$inventory->image || !Storage::disk('local')->exists($inventory->image)) {
+            abort(404);
+        }
+
+        return response()->file(Storage::disk('local')->path($inventory->image));
+    }
 
     /**
      * Store a newly created lending in storage.
@@ -135,6 +181,11 @@ class InventoryController extends Controller
         $inventory = Inventory::where('uuid', $uuid)
             ->where('company_id', $company->id)
             ->firstOrFail();
+
+        // Delete image if exists
+        if ($inventory->image) {
+            Storage::disk('local')->delete($inventory->image);
+        }
 
         $inventory->lendings()->delete();
 
