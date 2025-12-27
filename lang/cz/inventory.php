@@ -33,4 +33,11 @@ return [
     'image' => 'Obrázek',
     'image_help' => 'Volitelné. Max. 3 MB, pouze JPG nebo PNG.',
     'remove_image' => 'Odstranit obrázek',
+    'return_date' => 'Datum vrácení',
+    'return' => 'Vrátit',
+    'return_item' => 'Zaznamenat vrácení',
+    'return_comment' => 'Komentář (volitelný)',
+    'return_comment_placeholder' => 'např. Stav při vrácení...',
+    'confirm_return' => 'Potvrdit vrácení',
+    'return_success' => 'Vrácení bylo úspěšně zaznamenáno.',
 ]; 

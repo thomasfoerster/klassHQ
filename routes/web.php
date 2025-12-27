@@ -67,6 +67,7 @@ Route::middleware(['web','auth'])->group(function () {
     Route::delete('/inventory/{uuid}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
 
     Route::post('/lendings', [InventoryController::class, 'storeLending'])->name('lendings.store');
+    Route::post('/lendings/{uuid}/return', [InventoryController::class, 'returnLending'])->name('lendings.return');
 
     Route::post('/teaching-agreements', [TeachingAgreementsController::class, 'store'])->name('teaching-agreements.store');
     Route::put('/teaching-agreements/{uuid}', [TeachingAgreementsController::class, 'update'])->name('teaching-agreements.update');

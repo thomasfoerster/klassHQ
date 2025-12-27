@@ -186,6 +186,37 @@ class InventoryController extends Controller
     }
 
     /**
+     * Mark a lending as returned.
+     */
+    public function returnLending(Request $request, string $uuid)
+    {
+        $validated = $request->validate([
+            'return_comment' => 'nullable|string|max:1000',
+        ]);
+
+        $company = Auth::user()->company;
+
+        $lending = StudentInventoryLending::where('uuid', $uuid)
+            ->where('company_id', $company->id)
+            ->where('status', 'active')
+            ->firstOrFail();
+
+        $lending->return_date = now()->toDateString();
+        $lending->return_comment = $validated['return_comment'] ?? null;
+        $lending->status = 'completed';
+        $lending->save();
+
+        // Determine where to redirect based on referrer
+        $referer = $request->headers->get('referer');
+        if ($referer && str_contains($referer, '/students/')) {
+            return redirect()->back()->with('success', __('inventory.return_success'));
+        }
+
+        return redirect()->route('inventory.show', $lending->inventory->uuid)
+            ->with('success', __('inventory.return_success'));
+    }
+
+    /**
      * Remove the specified inventory item from storage.
      */
     public function destroy(string $uuid)

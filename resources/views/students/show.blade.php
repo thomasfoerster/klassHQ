@@ -291,7 +291,9 @@
                                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.inventory_item') }}</th>
                                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.start_date') }}</th>
                                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.end_date') }}</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.return_date') }}</th>
                                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('students.status') }}</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"></th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-200">
@@ -302,12 +304,33 @@
                                                     {{ $lending->inventory->name }}
                                                 </a>
                                             </td>
-                                            <td class="px-6 py-4 whitespace-nowrap">{{ $lending->start_date }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap">{{ $lending->end_date }}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">{{ $lending->start_date->format('Y-m-d') }}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">{{ $lending->end_date->format('Y-m-d') }}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                @if($lending->return_date)
+                                                    {{ $lending->return_date->format('Y-m-d') }}
+                                                    @if($lending->return_comment)
+                                                        <span class="text-gray-400 text-xs block">{{ Str::limit($lending->return_comment, 30) }}</span>
+                                                    @endif
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $lending->status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
                                                     {{ ucfirst($lending->status) }}
                                                 </span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+                                                @if($lending->status === 'active')
+                                                    <button
+                                                        type="button"
+                                                        class="text-indigo-600 hover:text-indigo-900"
+                                                        onclick="openReturnLendingModal('{{ $lending->uuid }}')"
+                                                    >
+                                                        {{ __('students.return') }}
+                                                    </button>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach
@@ -1000,7 +1023,53 @@
         </div>
     </div>
 
+    <!-- Return Lending Modal -->
+    <div id="return-lending-modal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:max-w-lg sm:w-full">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
+                            {{ __('students.return_item') }}
+                        </h3>
+
+                        <form id="return-lending-form" method="POST">
+                            @csrf
+
+                            <div class="mb-4">
+                                <label for="return_comment" class="block text-sm font-medium text-gray-700">{{ __('students.return_comment') }}</label>
+                                <textarea name="return_comment" id="return_comment" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="{{ __('students.return_comment_placeholder') }}"></textarea>
+                            </div>
+
+                            <div class="flex justify-end mt-4 space-x-3">
+                                <button
+                                    type="button"
+                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    onclick="document.getElementById('return-lending-modal').classList.add('hidden')"
+                                >
+                                    {{ __('students.cancel') }}
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                >
+                                    {{ __('students.confirm_return') }}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        function openReturnLendingModal(uuid) {
+            document.getElementById('return-lending-form').action = '/lendings/' + uuid + '/return';
+            document.getElementById('return_comment').value = '';
+            document.getElementById('return-lending-modal').classList.remove('hidden');
+        }
+
         function confirmDeleteGuardian(uuid) {
             const form = document.getElementById('delete-guardian-form');
             form.action = "{{ route('students.show', $student->uuid) }}/guardians/" + uuid;

@@ -33,4 +33,11 @@ return [
     'image' => 'Bild',
     'image_help' => 'Optional. Max. 3 MB, nur JPG oder PNG.',
     'remove_image' => 'Bild entfernen',
+    'return_date' => 'Rückgabedatum',
+    'return' => 'Rückgabe',
+    'return_item' => 'Rückgabe erfassen',
+    'return_comment' => 'Kommentar (optional)',
+    'return_comment_placeholder' => 'z.B. Zustand bei Rückgabe...',
+    'confirm_return' => 'Rückgabe bestätigen',
+    'return_success' => 'Rückgabe erfolgreich erfasst.',
 ];

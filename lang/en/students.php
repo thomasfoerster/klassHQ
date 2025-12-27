@@ -74,4 +74,10 @@ return [
     'delete_student_confirm' => 'Are you sure you want to delete this student? All related data including attendance records and guardians will be permanently removed. This action cannot be undone.',
     'edit_student' => 'Edit Student',
     'update_student' => 'Update Student',
+    'return_date' => 'Return Date',
+    'return' => 'Return',
+    'return_item' => 'Record Return',
+    'return_comment' => 'Comment (optional)',
+    'return_comment_placeholder' => 'e.g. Condition upon return...',
+    'confirm_return' => 'Confirm Return',
 ]; 

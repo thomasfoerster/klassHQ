@@ -74,4 +74,10 @@ return [
     'delete_student_confirm' => 'Bist du sicher, dass du diese/n Schüler/in löschen möchtest? Alle zugehörigen Daten, einschließlich Anwesenheiten und Sorgeberechtigte, werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.',
     'edit_student' => 'Schüler/in bearbeiten',
     'update_student' => 'Schüler/in aktualisieren',
+    'return_date' => 'Rückgabedatum',
+    'return' => 'Rückgabe',
+    'return_item' => 'Rückgabe erfassen',
+    'return_comment' => 'Kommentar (optional)',
+    'return_comment_placeholder' => 'z.B. Zustand bei Rückgabe...',
+    'confirm_return' => 'Rückgabe bestätigen',
 ];

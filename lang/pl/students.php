@@ -74,4 +74,10 @@ return [
     'delete_student_confirm' => 'Czy na pewno chcesz usunąć tego ucznia? Wszystkie powiązane dane, w tym obecności i opiekunowie, zostaną trwale usunięte. Tej operacji nie można cofnąć.',
     'edit_student' => 'Edytuj ucznia',
     'update_student' => 'Aktualizuj ucznia',
+    'return_date' => 'Data zwrotu',
+    'return' => 'Zwróć',
+    'return_item' => 'Zapisz zwrot',
+    'return_comment' => 'Komentarz (opcjonalnie)',
+    'return_comment_placeholder' => 'np. Stan przy zwrocie...',
+    'confirm_return' => 'Potwierdź zwrot',
 ]; 

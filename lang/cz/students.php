@@ -74,4 +74,10 @@ return [
     'delete_student_confirm' => 'Opravdu chcete smazat tohoto studenta? Všechna související data včetně docházky a zástupců budou trvale odstraněna. Tuto akci nelze vrátit zpět.',
     'edit_student' => 'Upravit studenta',
     'update_student' => 'Aktualizovat studenta',
+    'return_date' => 'Datum vrácení',
+    'return' => 'Vrátit',
+    'return_item' => 'Zaznamenat vrácení',
+    'return_comment' => 'Komentář (volitelný)',
+    'return_comment_placeholder' => 'např. Stav při vrácení...',
+    'confirm_return' => 'Potvrdit vrácení',
 ]; 

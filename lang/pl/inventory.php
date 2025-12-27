@@ -33,4 +33,11 @@ return [
     'image' => 'Zdjęcie',
     'image_help' => 'Opcjonalne. Maks. 3 MB, tylko JPG lub PNG.',
     'remove_image' => 'Usuń zdjęcie',
+    'return_date' => 'Data zwrotu',
+    'return' => 'Zwróć',
+    'return_item' => 'Zapisz zwrot',
+    'return_comment' => 'Komentarz (opcjonalnie)',
+    'return_comment_placeholder' => 'np. Stan przy zwrocie...',
+    'confirm_return' => 'Potwierdź zwrot',
+    'return_success' => 'Zwrot został pomyślnie zapisany.',
 ]; 

@@ -33,4 +33,11 @@ return [
     'image' => 'Image',
     'image_help' => 'Optional. Max 3 MB, JPG or PNG only.',
     'remove_image' => 'Remove image',
+    'return_date' => 'Return Date',
+    'return' => 'Return',
+    'return_item' => 'Record Return',
+    'return_comment' => 'Comment (optional)',
+    'return_comment_placeholder' => 'e.g. Condition upon return...',
+    'confirm_return' => 'Confirm Return',
+    'return_success' => 'Return recorded successfully.',
 ]; 

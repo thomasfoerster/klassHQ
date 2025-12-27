@@ -17,7 +17,20 @@ class StudentInventoryLending extends Model
         'inventory_id',
         'start_date',
         'end_date',
+        'return_date',
+        'return_comment',
         'status'
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'start_date' => 'date',
+        'end_date' => 'date',
+        'return_date' => 'date',
     ];
 
     /**
