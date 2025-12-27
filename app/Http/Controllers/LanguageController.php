@@ -20,6 +20,7 @@ class LanguageController extends Controller
         }
 
         if (Auth::check()) {
+            /** @var \App\Models\User $user */
             $user = Auth::user();
             $user->locale = $locale;
             $user->save();
