@@ -41,9 +41,11 @@ class StudentInventoryLendingSeeder extends Seeder
                 'inventory_id' => $inventories[2]->id,
                 'start_date' => now()->subDays(60),
                 'end_date' => now()->subDays(30),
+                'return_date' => now()->subDays(28),
+                'return_comment' => 'Guter Zustand',
                 'status' => 'completed',
                 'created_at' => now()->subDays(60),
-                'updated_at' => now()->subDays(30),
+                'updated_at' => now()->subDays(28),
             ]);
         }
     }
