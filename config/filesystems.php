@@ -56,6 +56,31 @@ return [
             'throw' => false,
         ],
 
+        /*
+        |--------------------------------------------------------------------------
+        | Inventory Disk (for private file uploads)
+        |--------------------------------------------------------------------------
+        |
+        | Configure via INVENTORY_DISK in .env:
+        | - Development: INVENTORY_DISK=local (default)
+        | - Production:  INVENTORY_DISK=s3 (or other cloud storage)
+        |
+        */
+        'inventory' => [
+            'driver' => env('INVENTORY_DISK_DRIVER', 'local'),
+            'root' => storage_path('app/inventory'),
+            // S3 settings (used when driver is 's3')
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION'),
+            'bucket' => env('AWS_BUCKET'),
+            'url' => env('AWS_URL'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'visibility' => 'private',
+            'throw' => false,
+        ],
+
     ],
 
     /*

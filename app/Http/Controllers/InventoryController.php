@@ -43,7 +43,7 @@ class InventoryController extends Controller
         $inventory->description = $validated['description'] ?? null;
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('inventory/' . $company->id, 'local');
+            $path = $request->file('image')->store($company->id, 'inventory');
             $inventory->image = $path;
         }
 
@@ -96,7 +96,7 @@ class InventoryController extends Controller
         // Remove image if requested
         if ($request->has('remove_image') && $request->remove_image) {
             if ($inventory->image) {
-                Storage::disk('local')->delete($inventory->image);
+                Storage::disk('inventory')->delete($inventory->image);
                 $inventory->image = null;
             }
         }
@@ -105,9 +105,9 @@ class InventoryController extends Controller
         if ($request->hasFile('image')) {
             // Delete old image
             if ($inventory->image) {
-                Storage::disk('local')->delete($inventory->image);
+                Storage::disk('inventory')->delete($inventory->image);
             }
-            $path = $request->file('image')->store('inventory/' . $company->id, 'local');
+            $path = $request->file('image')->store($company->id, 'inventory');
             $inventory->image = $path;
         }
 
@@ -128,11 +128,25 @@ class InventoryController extends Controller
             ->where('company_id', $company->id)
             ->firstOrFail();
 
-        if (!$inventory->image || !Storage::disk('local')->exists($inventory->image)) {
+        if (!$inventory->image || !Storage::disk('inventory')->exists($inventory->image)) {
             abort(404);
         }
 
-        return response()->file(Storage::disk('local')->path($inventory->image));
+        // For local disk, serve file directly
+        // For cloud storage, generate temporary URL or stream
+        $disk = Storage::disk('inventory');
+        
+        if (config('filesystems.disks.inventory.driver') === 'local') {
+            return response()->file($disk->path($inventory->image));
+        }
+        
+        // For S3/cloud: stream the file
+        return response()->stream(function () use ($disk, $inventory) {
+            echo $disk->get($inventory->image);
+        }, 200, [
+            'Content-Type' => $disk->mimeType($inventory->image),
+            'Content-Disposition' => 'inline; filename="' . basename($inventory->image) . '"',
+        ]);
     }
 
     /**
@@ -184,7 +198,7 @@ class InventoryController extends Controller
 
         // Delete image if exists
         if ($inventory->image) {
-            Storage::disk('local')->delete($inventory->image);
+            Storage::disk('inventory')->delete($inventory->image);
         }
 
         $inventory->lendings()->delete();
