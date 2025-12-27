@@ -68,7 +68,7 @@ return [
     'end_date' => 'Enddatum',
     'create_lending' => 'Ausleihe erstellen',
     'no_lendings' => 'Keine Ausleihen für diese/n Schüler/in gefunden.',
-    'danger_zone' => 'Gefahrenbereich',
+    'danger_zone' => 'Achtung',
     'danger_zone_info' => 'Das Löschen dieser/s Schüler/in entfernt alle Daten, einschließlich Anwesenheiten und Sorgeberechtigte, dauerhaft. Diese Aktion kann nicht rückgängig gemacht werden.',
     'delete_student' => 'Schüler/in löschen',
     'delete_student_confirm' => 'Bist du sicher, dass du diese/n Schüler/in löschen möchtest? Alle zugehörigen Daten, einschließlich Anwesenheiten und Sorgeberechtigte, werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.',

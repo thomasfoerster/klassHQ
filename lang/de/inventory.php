@@ -25,9 +25,9 @@ return [
     'status' => 'Status',
     'select_student' => 'Schüler/in auswählen',
     'create_lending' => 'Ausleihe erstellen',
-    'danger_zone' => 'Gefahrenbereich',
+    'danger_zone' => 'Achtung',
     'danger_zone_info' => 'Das Löschen dieses Inventar-Elements entfernt es und alle zugehörigen Ausleihen dauerhaft. Diese Aktion kann nicht rückgängig gemacht werden.',
     'delete_inventory_item' => 'Inventar-Element löschen',
     'delete_inventory_confirm' => 'Bist du sicher, dass du dieses Inventar-Element löschen möchtest? Alle zugehörigen Ausleihen werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.',
     'delete' => 'Löschen',
-]; 
+];
