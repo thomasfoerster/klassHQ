@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'title' => "KlassHQ – Dashboard dla nauczycieli",
+    'title' => "klassHQ – Dashboard dla nauczycieli",
     'main_headline' => "Dashboard dla nauczycieli",
-    'main_sub' => "KlassHQ pomaga nauczycielom muzyki i korepetycji organizować harmonogram, śledzić obecność i dokumentować postępy uczniów.",
+    'main_sub' => "klassHQ pomaga nauczycielom muzyki i korepetycji organizować harmonogram, śledzić obecność i dokumentować postępy uczniów.",
     'attendance_headline' => 'Harmonogram & obecność',
     'attendance_text' => "Miej swój harmonogram pod kontrolą. Zapisuj, kto był, kto nie przyszedł i kto był usprawiedliwiony. Przenoś terminy łatwo metodą drag & drop.",
     'progress_headline' => 'Śledzenie postępów',
@@ -13,7 +13,7 @@ return [
     'waitinglist_headline' => 'Lista oczekujących dla zainteresowanych',
     'waitinglist_text' => "Stwórz publiczną listę oczekujących, na którą mogą się zapisać nowi zainteresowani. Gdy zwolni się miejsce, jednym kliknięciem zamienisz ich w uczniów.",
     'get_started' => 'Zacznij za darmo',
-    'copyright' => '© 2026 KlassHQ. Wszelkie prawa zastrzeżone.',
+    'copyright' => '© 2026 klassHQ. Wszelkie prawa zastrzeżone.',
     'built_with' => 'Stworzone z',
     'for_educators' => 'dla edukatorów',
     'footer_imprint' => 'Nota prawna',

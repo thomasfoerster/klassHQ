@@ -24,9 +24,9 @@ Route::view('/', 'welcome');
 Route::get('/language/{locale}', [App\Http\Controllers\LanguageController::class, 'switchLang'])
     ->name('language.switch');
 
-Route::get('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'show'])
+Route::get('/wl/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'show'])
     ->name('waiting-list.public');
-Route::post('/public-waiting-list/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'store'])
+Route::post('/wl/{slug}', [App\Http\Controllers\PublicWaitingListController::class, 'store'])
     ->name('waiting-list.store');
 
 Route::get('/imprint', [App\Http\Controllers\PageController::class, 'imprint'])->name('pages.imprint');

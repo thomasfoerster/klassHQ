@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'app_name' => 'KlassHQ',
+    'app_name' => 'klassHQ',
     'dashboard' => 'Dashboard',
     'students' => 'Schüler',
     'waiting_list' => 'Warteliste',

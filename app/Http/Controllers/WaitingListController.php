@@ -28,7 +28,7 @@ class WaitingListController extends Controller
             ]);
         }
 
-        $publicUrl = URL::to('/public-waiting-list/' . $settings->waitinglist_slug);
+        $publicUrl = URL::to('/wl/' . $settings->waitinglist_slug);
         $entries = $company->waitingListEntries()->orderBy('created_at', 'desc')->get();
 
         return view('waiting-list.index', [

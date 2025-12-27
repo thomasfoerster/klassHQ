@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'title' => "KlassHQ – The Teacher's Dashboard",
+    'title' => "klassHQ – The Teacher's Dashboard",
     'main_headline' => "The Teacher's Dashboard",
-    'main_sub' => "KlassHQ helps music teachers and tutors organize their schedule, track attendance, and document student progress.",
+    'main_sub' => "klassHQ helps music teachers and tutors organize their schedule, track attendance, and document student progress.",
     'attendance_headline' => 'Schedule & Attendance',
     'attendance_text' => "Keep your schedule in view. Record who showed up, who missed class, and who was excused. Reschedule lessons easily with drag & drop.",
     'progress_headline' => 'Track Learning Progress',
@@ -13,7 +13,7 @@ return [
     'waitinglist_headline' => 'Waiting List for Prospects',
     'waitinglist_text' => "Create a public waiting list where new prospects can sign up. When a spot opens up, turn them into a student with one click.",
     'get_started' => 'Start for Free',
-    'copyright' => '© 2026 KlassHQ. All rights reserved.',
+    'copyright' => '© 2026 klassHQ. All rights reserved.',
     'built_with' => 'Built with',
     'for_educators' => 'for educators',
     'footer_imprint' => 'Imprint',

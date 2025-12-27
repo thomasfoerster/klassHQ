@@ -112,13 +112,13 @@
                                 <x-input-label for="waitinglist_slug" :value="__('company.waitinglist_slug')" />
                                 <div class="flex mt-1">
                                     <span class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md w-full">
-                                        {{ request()->getSchemeAndHttpHost() }}/public-waiting-list/
+                                        {{ request()->getSchemeAndHttpHost() }}/wl/
                                     </span>
                                     <x-text-input id="waitinglist_slug" name="waitinglist_slug" type="text" class="rounded-none rounded-r-md block w-full" :value="old('waitinglist_slug', $settings->waitinglist_slug)" required />
                                 </div>
                                 <p class="mt-1 text-sm text-gray-500">
                                     {{ __('company.waitinglist_url_info') }}
-                                    <a href="{{ request()->getSchemeAndHttpHost() }}/public-waiting-list/{{ $settings->waitinglist_slug }}" class="text-blue-500 hover:text-blue-600" target="_blank">{{ __('company.waitinglist_preview') }}</a>
+                                    <a href="{{ request()->getSchemeAndHttpHost() }}/wl/{{ $settings->waitinglist_slug }}" class="text-blue-500 hover:text-blue-600" target="_blank">{{ __('company.waitinglist_preview') }}</a>
                                 </p>
                                 <x-input-error class="mt-2" :messages="$errors->get('waitinglist_slug')" />
                             </div>

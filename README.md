@@ -1,8 +1,8 @@
-# KlassHQ
+# klassHQ
 
 **Schülerverwaltung für Musikschulen, Nachhilfelehrer und Kursanbieter**
 
-KlassHQ ist eine moderne Verwaltungssoftware für Lehrkräfte und kleine Bildungseinrichtungen. Sie ermöglicht die einfache Verwaltung von Schülern, Unterrichtsterminen, Anwesenheit und Inventar.
+klassHQ ist eine moderne Verwaltungssoftware für Lehrkräfte und kleine Bildungseinrichtungen. Sie ermöglicht die einfache Verwaltung von Schülern, Unterrichtsterminen, Anwesenheit und Inventar.
 
 ## Features
 
