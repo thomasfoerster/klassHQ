@@ -15,7 +15,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
+        <div class="min-h-screen bg-gray-100 flex flex-col">
             <livewire:layout.navigation />
 
             <!-- Page Heading -->
@@ -28,9 +28,31 @@
             @endif
 
             <!-- Page Content -->
-            <main>
+            <main class="flex-grow">
                 {{ $slot }}
             </main>
+
+            <!-- Footer -->
+            <footer class="mt-auto">
+                <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div class="text-sm text-gray-500">
+                            {{ __('homepage.copyright') }}
+                        </div>
+                        <div class="flex gap-4 text-sm text-gray-500">
+                            <a href="{{ route('pages.imprint') }}" class="hover:text-gray-700 transition-colors">
+                                {{ __('homepage.footer_imprint') }}
+                            </a>
+                            <a href="{{ route('pages.privacy') }}" class="hover:text-gray-700 transition-colors">
+                                {{ __('homepage.footer_privacy') }}
+                            </a>
+                            <a href="{{ route('pages.terms') }}" class="hover:text-gray-700 transition-colors">
+                                {{ __('homepage.footer_terms') }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
         </div>
     </body>
 </html>

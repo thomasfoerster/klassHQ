@@ -3,9 +3,24 @@
         <h1 class="text-3xl font-bold text-gray-900 mb-6">{{ __('pages.imprint') }}</h1>
         
         <div class="prose prose-lg text-gray-700">
-            <p>This is placeholder content for the imprint page.</p>
-            <p>Here you would typically find legal information about the company.</p>
-            <p>Contact details and regulatory information would be displayed here.</p>
+            <h2>Angaben gemäß § 5 TMG</h2>
+            
+            <p>
+                Thomas Förster<br>
+                Lärchenbergweg 2<br>
+                02708 Dürrhennersdorf<br>
+                Deutschland
+            </p>
+            
+            <h2>Kontakt</h2>
+            <p>
+                E-Mail: info@klasshq.com<br>
+            </p>
+            
+            <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+            <p>
+                Thomas Förster<br>                
+            </p>            
         </div>
     </div>
 </x-guest-layout>
