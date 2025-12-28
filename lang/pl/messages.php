@@ -3,6 +3,7 @@
 return [
     'app_name' => 'klassHQ',
     'dashboard' => 'Panel',
+    'timetable' => 'Plan zajęć',
     'students' => 'Uczniowie',
     'waiting_list' => 'Lista oczekujących',
     'inventory' => 'Inwentarz',

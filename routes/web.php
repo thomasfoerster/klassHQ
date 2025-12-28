@@ -35,7 +35,7 @@ Route::get('/terms', [App\Http\Controllers\PageController::class, 'terms'])->nam
 
 Route::middleware(['web','auth'])->group(function () {
     Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
-    Route::get('timetable', [App\Http\Controllers\DashboardController::class, 'index'])->name('timetable');
+    Route::get('timetable', [App\Http\Controllers\TimetableController::class, 'index'])->name('timetable');
     Route::put('student-teaching-appointments/{uuid}', [App\Http\Controllers\DashboardController::class, 'updateAppointment'])->name('student-teaching-appointments.update');
 
     Route::view('profile', 'profile')->name('profile');

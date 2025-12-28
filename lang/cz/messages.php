@@ -3,6 +3,7 @@
 return [
     'app_name' => 'klassHQ',
     'dashboard' => 'Nástěnka',
+    'timetable' => 'Rozvrh',
     'students' => 'Studenti',
     'waiting_list' => 'Čekací listina',
     'inventory' => 'Inventář',

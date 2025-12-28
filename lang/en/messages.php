@@ -3,6 +3,7 @@
 return [
     'app_name' => 'klassHQ',
     'dashboard' => 'Dashboard',
+    'timetable' => 'Timetable',
     'students' => 'Students',
     'waiting_list' => 'Waiting list',
     'inventory' => 'Inventory',
