@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * @method static Company create(array $attributes = [])
+ * @method static Company|null find($id)
+ * @method static Company findOrFail($id)
+ */
 class Company extends Model
 {
     use HasFactory;

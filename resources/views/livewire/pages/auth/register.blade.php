@@ -48,12 +48,14 @@ new class extends Component
         $locale = app()->getLocale();
         $countryCode = $countryCodeMap[$locale] ?? 'DE';
 
-        // Create company for the user
-        $company = Company::create([
-            'name' => $validated['name'] . "'s Company",
+        // Create company for the user (Company belongs to User via user_id)
+        Company::create([
+            'user_id' => $user->id,
+            'name' => $validated['name'],
             'country_code' => $countryCode,
         ]);
-        $user->company_id = $company->id;
+
+        // Save locale preference
         $user->locale = $locale;
         $user->save();
 

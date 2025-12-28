@@ -101,7 +101,24 @@ php artisan optimize:clear
 
 # Tests ausführen
 php artisan test
+
+# IDE Helper neu generieren (nach Model-Änderungen)
+php artisan ide-helper:generate
+php artisan ide-helper:models --nowrite
 ```
+
+## IDE Setup
+
+Das Projekt verwendet [barryvdh/laravel-ide-helper](https://github.com/barryvdh/laravel-ide-helper) für bessere Autovervollständigung in PHPStorm/VS Code.
+
+Nach dem Klonen oder nach Model-Änderungen:
+
+```bash
+php artisan ide-helper:generate      # Generiert _ide_helper.php
+php artisan ide-helper:models --nowrite  # Generiert _ide_helper_models.php
+```
+
+Die generierten Dateien (`_ide_helper.php`, `_ide_helper_models.php`) sind in `.gitignore` und müssen lokal generiert werden.
 
 ## Dokumentation
 
