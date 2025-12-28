@@ -19,5 +19,7 @@ return [
     'no' => 'Nie',
     'waitinglist_slug' => 'Adres URL listy oczekujących',
     'waitinglist_url_info' => 'To będzie adres URL, pod którym Twoja lista oczekujących będzie dostępna publicznie. Możesz go udostępnić potencjalnym klientom, np. w e-mailach lub na stronie internetowej.',
-    'waitinglist_preview' => 'Podgląd tutaj',
+    'waitinglist_url' => 'Twój adres URL listy oczekujących',
+    'copy_url' => 'Kopiuj URL',
+    'waitinglist_preview' => 'Otwórz podgląd',
 ];

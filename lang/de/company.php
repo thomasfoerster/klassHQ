@@ -19,5 +19,7 @@ return [
     'no' => 'Nein',
     'waitinglist_slug' => 'Wartelisten-URL-Slug',
     'waitinglist_url_info' => 'Dies ist die URL, unter der deine Warteliste öffentlich zugänglich ist. Du kannst diese URL verwenden, um deine Warteliste mit potenziellen Kunden zu teilen, z.B. in E-Mails oder auf deiner Website.',
-    'waitinglist_preview' => 'Hier ansehen',
+    'waitinglist_url' => 'Deine Wartelisten-URL',
+    'copy_url' => 'URL kopieren',
+    'waitinglist_preview' => 'Vorschau öffnen',
 ];

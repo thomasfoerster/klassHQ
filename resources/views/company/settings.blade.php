@@ -111,15 +111,11 @@
                             <div>
                                 <x-input-label for="waitinglist_slug" :value="__('company.waitinglist_slug')" />
                                 <div class="flex mt-1">
-                                    <span class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md w-full">
+                                    <span class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md">
                                         {{ request()->getSchemeAndHttpHost() }}/wl/
                                     </span>
                                     <x-text-input id="waitinglist_slug" name="waitinglist_slug" type="text" class="rounded-none rounded-r-md block w-full" :value="old('waitinglist_slug', $settings->waitinglist_slug)" required />
                                 </div>
-                                <p class="mt-1 text-sm text-gray-500">
-                                    {{ __('company.waitinglist_url_info') }}
-                                    <a href="{{ request()->getSchemeAndHttpHost() }}/wl/{{ $settings->waitinglist_slug }}" class="text-blue-500 hover:text-blue-600" target="_blank">{{ __('company.waitinglist_preview') }}</a>
-                                </p>
                                 <x-input-error class="mt-2" :messages="$errors->get('waitinglist_slug')" />
                             </div>
 
@@ -137,9 +133,64 @@
                                 @endif
                             </div>
                         </form>
+
+                        @if($settings->waitinglist_slug)
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div>
+                                <x-input-label :value="__('company.waitinglist_url')" />
+                                <div class="flex mt-1">
+                                    <input 
+                                        type="text" 
+                                        id="waitinglist_full_url" 
+                                        value="{{ request()->getSchemeAndHttpHost() }}/wl/{{ $settings->waitinglist_slug }}" 
+                                        readonly 
+                                        class="block w-full border-gray-300 bg-gray-50 text-gray-600 rounded-l-md shadow-sm text-sm"
+                                    />
+                                    <button 
+                                        type="button" 
+                                        onclick="copyWaitinglistUrl(event)"
+                                        class="inline-flex items-center px-3 text-gray-500 bg-gray-100 border border-l-0 border-gray-300 rounded-r-md hover:bg-gray-200 transition-colors"
+                                        title="{{ __('company.copy_url') }}"
+                                    >
+                                        <svg id="copy-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                        </svg>
+                                        <svg id="check-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-500">
+                                    {{ __('company.waitinglist_url_info') }}
+                                </p>
+                                <p class="mt-1 text-sm">
+                                    <a href="{{ request()->getSchemeAndHttpHost() }}/wl/{{ $settings->waitinglist_slug }}" class="text-blue-500 hover:text-blue-600" target="_blank">{{ __('company.waitinglist_preview') }}</a>
+                                </p>
+                            </div>
+                        </div>
+                        @endif
                     </section>
                 </div>
             </div>
         </div>
     </div>
+    <script>
+        function copyWaitinglistUrl(event) {
+            event.preventDefault();
+            
+            const urlInput = document.getElementById('waitinglist_full_url');
+            const copyIcon = document.getElementById('copy-icon');
+            const checkIcon = document.getElementById('check-icon');
+            
+            navigator.clipboard.writeText(urlInput.value).then(() => {
+                copyIcon.classList.add('hidden');
+                checkIcon.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    copyIcon.classList.remove('hidden');
+                    checkIcon.classList.add('hidden');
+                }, 2000);
+            });
+        }
+    </script>
 </x-app-layout>

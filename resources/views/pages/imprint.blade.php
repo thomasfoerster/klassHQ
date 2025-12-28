@@ -13,7 +13,7 @@
             </p>
             
             <h2>Kontakt</h2>
-            <p>
+            <p>ok.
                 E-Mail: info@klasshq.com<br>
             </p>
             

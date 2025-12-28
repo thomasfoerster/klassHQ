@@ -19,5 +19,7 @@ return [
     'no' => 'Ne',
     'waitinglist_slug' => 'URL čekací listiny',
     'waitinglist_url_info' => 'Toto bude adresa, kde bude vaše čekací listina veřejně dostupná. Můžete ji sdílet s potenciálními klienty, např. v e-mailech nebo na webu.',
-    'waitinglist_preview' => 'Náhled zde',
+    'waitinglist_url' => 'Vaše URL čekací listiny',
+    'copy_url' => 'Kopírovat URL',
+    'waitinglist_preview' => 'Otevřít náhled',
 ];

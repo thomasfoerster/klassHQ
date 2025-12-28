@@ -19,5 +19,7 @@ return [
     'no' => 'No',
     'waitinglist_slug' => 'Waitinglist URL Slug',
     'waitinglist_url_info' => 'This will be the URL where your waitinglist can be accessed publicly. You can use this URL to share your waitinglist with potential customers, e.g. in emails or on your website.',
-    'waitinglist_preview' => 'Preview here',
+    'waitinglist_url' => 'Your Waitinglist URL',
+    'copy_url' => 'Copy URL',
+    'waitinglist_preview' => 'Open preview',
 ];
