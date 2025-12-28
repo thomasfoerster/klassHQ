@@ -16,8 +16,13 @@ class DashboardController extends Controller
      */
     public function index(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
-        $company = $user->company ?? null;
+        $company = $user->company;
+
+        if (!$company) {
+            abort(403, 'No company associated with your account.');
+        }
 
         $weekOffset = (int) $request->input('week_offset', 0);
 
@@ -34,14 +39,10 @@ class DashboardController extends Controller
             ];
         }
 
-        $appointments = collect();
-
-        if ($company) {
-            $appointments = StudentTeachingAppointment::where('company_id', $company->id)
-                ->whereBetween('date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
-                ->with(['student', 'teachingAgreement'])
-                ->get();
-        }
+        $appointments = StudentTeachingAppointment::where('company_id', $company->id)
+            ->whereBetween('date', [$startOfWeek->toDateString(), $endOfWeek->toDateString()])
+            ->with(['student', 'teachingAgreement'])
+            ->get();
 
         foreach ($appointments as $appointment) {
             $dayOfWeek = $appointment->date->dayOfWeek;
@@ -79,8 +80,9 @@ class DashboardController extends Controller
 
         $appointment = StudentTeachingAppointment::where('uuid', $uuid)->firstOrFail();
 
+        /** @var \App\Models\User $user */
         $user = Auth::user();
-        $company = $user->company ?? null;
+        $company = $user->company;
 
         if (!$company || $appointment->company_id !== $company->id) {
             abort(403, 'Unauthorized action.');

@@ -14,8 +14,13 @@ class TimetableController extends Controller
      */
     public function index(Request $request)
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
-        $company = $user->company ?? null;
+        $company = $user->company;
+
+        if (!$company) {
+            abort(403, 'No company associated with your account.');
+        }
 
         $weekOffset = (int) $request->input('week_offset', 0);
 
@@ -45,14 +50,11 @@ class TimetableController extends Controller
         }
 
         // Get active teaching agreements
-        $agreements = collect();
-        if ($company) {
-            $agreements = StudentTeachingAgreement::where('company_id', $company->id)
+        $agreements = StudentTeachingAgreement::where('company_id', $company->id)
                 ->where('start_date', '<=', $endOfWeek->toDateString())
                 ->where('end_date', '>=', $startOfWeek->toDateString())
                 ->with('student')
-                ->get();
-        }
+            ->get();
 
         // Map agreements to grid positions
         $slots = [];

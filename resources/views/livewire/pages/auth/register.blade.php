@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Company;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
@@ -34,7 +35,29 @@ new class extends Component
 
         $validated['password'] = Hash::make($validated['password']);
 
-        event(new Registered($user = User::create($validated)));
+        // Create user
+        $user = User::create($validated);
+
+        // Map locale to country code
+        $countryCodeMap = [
+            'de' => 'DE',
+            'en' => 'US',
+            'cz' => 'CZ',
+            'pl' => 'PL',
+        ];
+        $locale = app()->getLocale();
+        $countryCode = $countryCodeMap[$locale] ?? 'DE';
+
+        // Create company for the user
+        $company = Company::create([
+            'name' => $validated['name'] . "'s Company",
+            'country_code' => $countryCode,
+        ]);
+        $user->company_id = $company->id;
+        $user->locale = $locale;
+        $user->save();
+
+        event(new Registered($user));
 
         Auth::login($user);
 
