@@ -53,7 +53,7 @@
     </head>
     <body class="antialiased font-body">
         <!-- Promotional Banner -->
-        <div class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 px-4 text-center text-sm font-semibold tracking-wide">
+        <div class="w-full bg-orange-200/80 text-gray-900 py-2 px-4 text-center text-sm">
             <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
                 <span class="text-lg">🎉</span>
                 {{ __('homepage.banner_free_2026') }}
