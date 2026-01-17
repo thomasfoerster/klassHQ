@@ -5,7 +5,7 @@
           font-size="38" 
           font-weight="500" 
           letter-spacing="-1"
-          fill="#2563EB">
+          fill="#4f46e5">
         klassHQ
     </text>
 </svg>
