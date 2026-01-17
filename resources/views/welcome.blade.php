@@ -49,13 +49,6 @@
                 }
             }
             
-            .music-note {
-                position: absolute;
-                opacity: 0.06;
-                font-size: 120px;
-                color: #4f46e5;
-                pointer-events: none;
-            }
         </style>
     </head>
     <body class="antialiased font-body">
@@ -69,14 +62,9 @@
         
         <!-- Hero Section -->
         <div class="hero-gradient relative overflow-hidden">
-            <!-- Decorative Elements -->
-            <div class="music-note top-20 left-10 rotate-12">♪</div>
-            <div class="music-note top-40 right-20 -rotate-12">♫</div>
-            <div class="music-note bottom-40 left-1/4 rotate-6">♪</div>
-            
             <!-- Navigation -->
             @if (Route::has('login'))
-                <nav class="relative z-10">
+                <nav class="relative z-50">
                     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
@@ -114,24 +102,6 @@
                     </div>
                 </div>
                 
-                <!-- Trust Indicator -->
-                <div class="mt-10 text-center animate-fade-up animate-fade-up-delay-3">
-                    <p class="text-sm text-gray-500 mb-4">{{ __('homepage.perfect_for') }}</p>
-                    <div class="flex flex-wrap justify-center gap-6 text-gray-600 font-medium">
-                        <span class="flex items-center gap-2 bg-white/60 px-4 py-2 rounded-full">
-                            <span class="text-xl">🎹</span> {{ __('homepage.piano_teacher') }}
-                        </span>
-                        <span class="flex items-center gap-2 bg-white/60 px-4 py-2 rounded-full">
-                            <span class="text-xl">🎸</span> {{ __('homepage.guitar_teacher') }}
-                        </span>
-                        <span class="flex items-center gap-2 bg-white/60 px-4 py-2 rounded-full">
-                            <span class="text-xl">🎻</span> {{ __('homepage.violin_teacher') }}
-                        </span>
-                        <span class="flex items-center gap-2 bg-white/60 px-4 py-2 rounded-full">
-                            <span class="text-xl">📚</span> {{ __('homepage.tutor') }}
-                        </span>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -205,10 +175,6 @@
 
         <!-- CTA Section -->
         <section class="py-12 bg-gradient-to-br from-indigo-600 to-purple-600 relative overflow-hidden">
-            <div class="absolute inset-0 opacity-10">
-                <div class="absolute top-10 left-10 text-9xl text-white">♪</div>
-                <div class="absolute bottom-10 right-10 text-9xl text-white">♫</div>
-            </div>
             <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
                 <h2 class="font-display text-4xl md:text-5xl text-white mb-6">
                     {{ __('homepage.cta_headline') }}
