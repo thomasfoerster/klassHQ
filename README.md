@@ -79,7 +79,7 @@ npm run build
 ## Lokale Entwicklung
 
 ```bash
-# Datenbank starten (z.B. mit DBngin oder Docker)
+# Datenbank starten mit DBngin
 
 # Laravel Development Server
 php artisan serve

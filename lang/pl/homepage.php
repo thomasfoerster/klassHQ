@@ -19,5 +19,5 @@ return [
     'footer_imprint' => 'Nota prawna',
     'footer_privacy' => 'Prywatność',
     'footer_terms' => 'Regulamin',
-    'banner_free_2026' => 'Całkowicie za darmo w 2026 dla pierwszych 100 użytkowników!',
+    'banner_free_2026' => 'Całkowicie za darmo w 2026 dla pierwszych 50 użytkowników!',
 ];

@@ -19,5 +19,5 @@ return [
     'footer_imprint' => 'Tiráž',
     'footer_privacy' => 'Ochrana osobních údajů',
     'footer_terms' => 'Obchodní podmínky',
-    'banner_free_2026' => 'V roce 2026 zcela zdarma pro prvních 100 uživatelů!',
+    'banner_free_2026' => 'V roce 2026 zcela zdarma pro prvních 50 uživatelů!',
 ];

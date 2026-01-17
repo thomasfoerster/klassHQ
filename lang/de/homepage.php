@@ -19,5 +19,5 @@ return [
     'footer_imprint' => 'Impressum',
     'footer_privacy' => 'Datenschutz',
     'footer_terms' => 'AGB',
-    'banner_free_2026' => 'Für die ersten 100 Nutzer in 2026 komplett kostenlos!',
+    'banner_free_2026' => 'Für die ersten 50 Nutzer in 2026 komplett kostenlos!',
 ];
