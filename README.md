@@ -53,58 +53,58 @@ klassHQ ist eine moderne Verwaltungssoftware für Lehrkräfte und kleine Bildung
 ## Installation
 
 ### Voraussetzungen
-- PHP 8.2+
-- Composer
-- Node.js & npm
-- MySQL 8
+- Docker (Desktop oder OrbStack)
+- MySQL 8 via DBngin (läuft auf dem Host, Port 3306)
+- make
 
 ### Setup
 
 ```bash
-# Dependencies installieren
-composer install
-npm install
-
 # Environment konfigurieren
 cp .env.example .env
-php artisan key:generate
 
-# Datenbank migrieren und mit Testdaten füllen
-php artisan migrate:fresh --seed
-
-# Assets bauen
-npm run build
+# Alles bauen, starten und Datenbank mit Testdaten seeden
+make all
 ```
+
+PHP, npm/Vite und Mailpit laufen komplett in Docker – lokal muss nichts davon installiert sein.
 
 ## Lokale Entwicklung
 
 ```bash
-# Datenbank starten mit DBngin
-
-# Laravel Development Server
-php artisan serve
-
-# Vite Development Server (in separatem Terminal)
-npm run dev
+# Datenbank starten mit DBngin, dann:
+make up
 ```
 
-Die Anwendung ist dann unter [http://127.0.0.1:8000](http://127.0.0.1:8000) erreichbar.
+### Wo läuft was?
+
+| Dienst | URL |
+|---|---|
+| App | [http://localhost:8100](http://localhost:8100) |
+| Vite Dev Server (HMR) | [http://localhost:5273](http://localhost:5273) |
+| Mailpit UI (lokale Mails) | [http://localhost:8125](http://localhost:8125) |
+| Mailpit SMTP | localhost:1125 |
+| MySQL (DBngin, Host) | localhost:3306 |
+
+Die Ports folgen dem Schema »Standardport + 100« (8000→8100, 5173→5273, 1025→1125, 8025→8125), um Konflikte mit anderen lokalen Projekten zu vermeiden.
 
 ## Nützliche Befehle
 
 ```bash
-# Datenbank zurücksetzen und neu seeden
-php artisan migrate:fresh --seed
+make all         # Bauen, starten, Datenbank fresh seeden (Erststart)
+make up          # Container starten
+make down        # Container stoppen
+make fresh       # Datenbank zurücksetzen und neu seeden
+make test        # Tests ausführen
+make logs        # Container-Logs verfolgen
+make clear-cache # Laravel-Caches leeren
 
-# Cache leeren
-php artisan optimize:clear
-
-# Tests ausführen
-php artisan test
+# Artisan-Befehle im Container ausführen
+docker compose exec app php artisan <befehl>
 
 # IDE Helper neu generieren (nach Model-Änderungen)
-php artisan ide-helper:generate
-php artisan ide-helper:models --nowrite
+docker compose exec app php artisan ide-helper:generate
+docker compose exec app php artisan ide-helper:models --nowrite
 ```
 
 ## IDE Setup
