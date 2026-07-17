@@ -1,0 +1,42 @@
+---
+description: Pest-Testing-Konventionen
+globs: "tests/**/*.php"
+alwaysApply: false
+---
+
+# Testing mit Pest
+
+## Framework
+
+- **Pest** verwenden, nicht PHPUnit
+- Tests ausführen: `php artisan test`
+
+## Struktur: Arrange-Act-Assert
+
+Jede Testmethode folgt dem AAA-Pattern.
+
+### Arrange
+
+Factories mit aussagekräftigen Werten und Variablennamen:
+
+```php
+// Schlecht
+$user1 = User::factory()->create();
+
+// Gut
+$adminUser = User::factory()->create(['email' => 'admin@admin.com']);
+```
+
+### Assert
+
+Folgende Assertions wenn zutreffend:
+
+- **HTTP Status:** `assertStatus()`
+- **Response-Inhalte:** `assertViewHas()`, `assertSee()`, `assertDontSee()`, `assertJsonContains()`
+- **Redirects:** `assertRedirect()`, `assertSessionHas()` (Flash Messages)
+- **DB-Änderungen:** `assertDatabaseHas()`, `assertDatabaseMissing()`, `expect($var)->toBe()`
+
+## Multi-Tenancy in Tests
+
+- Immer sicherstellen, dass Queries den `company_id`-Scope respektieren
+- Testen, dass User keine Daten anderer Companies sehen/ändern können

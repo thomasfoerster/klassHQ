@@ -1,0 +1,38 @@
+---
+description: Allgemeine Projektkonventionen für klassHQ
+alwaysApply: true
+---
+
+# klassHQ – Projektkonventionen
+
+## Projekt
+
+klassHQ ist eine Schülerverwaltung für Musikschulen, Nachhilfelehrer und Kursanbieter. Laravel 12, Livewire 3, Blade, Tailwind CSS 3, MySQL 8, PHP 8.2+.
+
+## Sprache
+
+- Sprich **Deutsch** in Interaktionen
+- Schreibe **Code, Commits und Branches auf Englisch**
+- Commit-Style: kurz, lowercase, beschreibend (z.B. `added privacy`, `improved welcome page`)
+
+## Git
+
+- Dieses Projekt gehört **bergcoder** – niemals die lokale Git-Config ändern
+
+## Code-Style
+
+- 4 Spaces Einrückung, keine Tabs
+- Keine überflüssigen Kommentare – nur bei nicht-offensichtlicher Logik
+- Keine Docblock-Kommentare für offensichtliche Methoden
+- `/** @var Type $var */` nur wenn nötig für IDE-Support
+
+## Mehrsprachigkeit
+
+- 4 Sprachen: `de`, `en`, `cz`, `pl`
+- Sprachdateien liegen in `lang/{locale}/` als PHP-Arrays
+- Neue UI-Texte immer in allen 4 Sprachen anlegen
+
+## Multi-Tenancy
+
+- Jeder User hat eine `Company` – alle Queries müssen `company_id` filtern
+- Nie Daten ohne Company-Scope abfragen

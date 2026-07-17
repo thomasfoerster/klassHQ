@@ -1,0 +1,26 @@
+---
+description: Blade-Templates und Tailwind-CSS-Konventionen
+globs: "**/*.blade.php"
+alwaysApply: false
+---
+
+# Blade & Tailwind Konventionen
+
+## Blade
+
+- Alle UI-Texte über `__('file.key')` lokalisieren – nie hardcoded
+- Neue Übersetzungen in allen 4 Sprachen anlegen: `lang/de/`, `lang/en/`, `lang/cz/`, `lang/pl/`
+- Blade Components in `resources/views/components/` nutzen und wiederverwenden
+- Layouts: `layouts/app.blade.php` (auth), `layouts/guest.blade.php` (public)
+
+## Tailwind CSS
+
+- Tailwind CSS 3 Utility Classes direkt im Markup
+- Projekt-konsistente Patterns aus bestehenden Views übernehmen
+- Responsive Design mit Tailwind Breakpoints
+
+## Formulare
+
+- CSRF-Token nicht vergessen: `@csrf`
+- Method-Spoofing bei PUT/DELETE: `@method('PUT')` / `@method('DELETE')`
+- Validation Errors anzeigen mit `<x-input-error>` Component

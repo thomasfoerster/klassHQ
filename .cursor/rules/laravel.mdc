@@ -1,0 +1,43 @@
+---
+description: Laravel- und PHP-Konventionen für klassHQ
+globs: "**/*.php"
+alwaysApply: false
+---
+
+# Laravel & PHP Konventionen
+
+## PHP
+
+- PHP 8.2+ Features nutzen: Constructor Property Promotion, `match` statt `switch`, Named Arguments
+- Keine leere Constructor-Methode ohne Parameter
+- Immer Return Types und Type-Hints verwenden
+- Single Quotes für Strings (außer bei Interpolation)
+- Short Array Syntax `[]` statt `array()`
+- Alle Klassen per `use` importieren – keine voll-qualifizierten Namen im Code
+
+## Laravel
+
+- **Validation:** In Form Request Klassen, `$request->validated()` verwenden
+- **Controller:** Schlank halten, größere Logik in Service-Klassen auslagern
+- **Single-Action Controller:** `__invoke()` verwenden; Multi-Action: `Route::resource()->only([])`
+- **Services in Controllern:** Bei Nutzung in einer Methode: direkt dort injecten. Bei mehreren Methoden: im Constructor
+- **Laravel Helpers** statt Facades: `auth()->id()` statt `Auth::id()`, `redirect()->route()` statt `Redirect::route()`
+- Kein `::query()` bei `create()`: `User::create()` statt `User::query()->create()`
+- Kein `whereKey()` / `whereKeyNot()` – explizite Felder nutzen: `->where('id', '!=', $user->id)`
+
+## Eloquent & Datenbank
+
+- Pivot-Tabellen alphabetisch benennen: `project_role` statt `role_project`
+- Bei `timestamps()` in Pivot-Migrations: `withTimestamps()` an der `BelongsToMany`-Relation
+- Bei neuen Migration-Columns: `$fillable` im Model aktualisieren
+- Observers per PHP Attribute registrieren: `#[ObservedBy([UserObserver::class])]`
+- UUIDs: Modelle verwenden `uuid` als öffentlichen Identifier in Routes
+
+## Enums
+
+- Immer in `app/Enums/` ablegen
+- Enum-Cases überall verwenden statt Raw-Strings (Routes, Migrations, Seeds, Configs, UI)
+
+## Livewire
+
+- Nur Livewire Class Components, **kein Livewire Volt** (trotz Dependency in composer.json)
