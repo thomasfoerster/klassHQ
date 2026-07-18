@@ -53,10 +53,12 @@
 
             <h2 class="mt-8 mb-2 text-xl font-semibold text-gray-900">6. Hosting</h2>
             <p>
-                Diese Website wird gehostet bei <strong>Amazon Web Services (AWS)</strong>,
+                Diese Website wird gehostet bei <strong>Laravel Cloud</strong>
+                (Laravel Holdings Inc.), betrieben auf Infrastruktur von
+                <strong>Amazon Web Services (AWS)</strong>,
                 Amazon Web Services EMEA SARL, 38 Avenue John F. Kennedy, L-1855 Luxemburg.
                 Die Server stehen in der EU (Region Frankfurt am Main, Deutschland).
-                Mit AWS besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.
+                Mit den Auftragsverarbeitern bestehen Auftragsverarbeitungsverträge nach Art. 28 DSGVO.
             </p>
 
             <h2 class="mt-8 mb-2 text-xl font-semibold text-gray-900">7. E-Mail-Versand</h2>
