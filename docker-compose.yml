@@ -8,14 +8,15 @@ services:
     volumes:
       - .:/var/www/html
     environment:
-      # DBngin läuft auf dem Host
-      DB_HOST: host.docker.internal
+      DB_HOST: mysql
+      DB_PORT: 3306
       MAIL_HOST: mailpit
       MAIL_PORT: 1025
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     depends_on:
-      - mailpit
+      mysql:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
 
   vite:
     image: node:22-alpine
@@ -27,6 +28,25 @@ services:
     volumes:
       - .:/var/www/html
 
+  mysql:
+    image: mysql:8
+    container_name: klasshq-mysql
+    restart: unless-stopped
+    ports:
+      - "3406:3306"
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: klasshq
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # legt zusätzlich die Testing-Datenbank an
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
   mailpit:
     image: axllent/mailpit
     container_name: klasshq-mailpit
@@ -34,3 +54,6 @@ services:
     ports:
       - "1125:1025" # SMTP
       - "8125:8025" # Web UI: http://localhost:8125
+
+volumes:
+  mysql-data:

@@ -54,7 +54,6 @@ klassHQ ist eine moderne Verwaltungssoftware für Lehrkräfte und kleine Bildung
 
 ### Voraussetzungen
 - Docker (Desktop oder OrbStack)
-- MySQL 8 via DBngin (läuft auf dem Host, Port 3306)
 - make
 
 ### Setup
@@ -67,12 +66,11 @@ cp .env.example .env
 make all
 ```
 
-PHP, npm/Vite und Mailpit laufen komplett in Docker – lokal muss nichts davon installiert sein.
+PHP, npm/Vite, MySQL und Mailpit laufen komplett in Docker – lokal muss nichts davon installiert sein.
 
 ## Lokale Entwicklung
 
 ```bash
-# Datenbank starten mit DBngin, dann:
 make up
 ```
 
@@ -84,9 +82,11 @@ make up
 | Vite Dev Server (HMR) | [http://localhost:5273](http://localhost:5273) |
 | Mailpit UI (lokale Mails) | [http://localhost:8125](http://localhost:8125) |
 | Mailpit SMTP | localhost:1125 |
-| MySQL (DBngin, Host) | localhost:3306 |
+| MySQL (Docker) | localhost:3406 |
 
-Die Ports folgen dem Schema »Standardport + 100« (8000→8100, 5173→5273, 1025→1125, 8025→8125), um Konflikte mit anderen lokalen Projekten zu vermeiden.
+Die Ports folgen dem Schema »Standardport + 100« (8000→8100, 5173→5273, 1025→1125, 8025→8125, 3306→3406), um Konflikte mit anderen lokalen Projekten zu vermeiden.
+
+Die MySQL-Daten liegen in einem Docker-Volume (`mysql-data`) und überleben `make down`. Neben `klasshq` wird automatisch auch die Datenbank `klasshq_testing` für die Tests angelegt.
 
 ## Nützliche Befehle
 
