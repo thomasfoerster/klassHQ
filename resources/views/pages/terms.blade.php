@@ -41,7 +41,7 @@
                 (1) Mit erfolgreich abgeschlossener Registrierung kommt ein Nutzungsverhältnis zustande.
             </p>
             <p>
-                (2) Für die ersten 50 registrierten Nutzer ist die Nutzung von klassHQ kostenlos.
+                (2) Für die ersten 50 registrierten Nutzer ist die Nutzung von klassHQ im Jahr 2026 kostenlos.
                 Für alle weiteren Nutzer wird ein Jahrespreis festgelegt, der vor Vertragsschluss transparent
                 mitgeteilt wird.
             </p>
@@ -50,7 +50,7 @@
                 Nutzers zustande – niemals automatisch.
             </p>
             <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
-                <strong>Kurz gesagt:</strong> Gehörst du zu den ersten 50 Nutzern, ist klassHQ für dich
+                <strong>Kurz gesagt:</strong> Gehörst du zu den ersten 50 Nutzern, ist klassHQ für dich im Jahr 2026
                 kostenlos. Danach gilt ein Jahrespreis, den du vor der Anmeldung erfährst.
             </div>
 
