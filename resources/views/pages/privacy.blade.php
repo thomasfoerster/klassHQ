@@ -64,9 +64,9 @@
             <h2 class="mt-8 mb-2 text-xl font-semibold text-gray-900">7. E-Mail-Versand</h2>
             <p>
                 Für den Versand von E-Mails (z.B. Passwort zurücksetzen) nutzen wir
-                <strong>Postmark</strong> (ActiveCampaign, LLC, 1 North Dearborn Street, Chicago, IL 60602, USA).
-                Dabei wird deine E-Mail-Adresse an Postmark übermittelt. Die Übermittlung in die USA erfolgt
-                auf Grundlage des EU-U.S. Data Privacy Framework, für das ActiveCampaign zertifiziert ist.
+                <strong>IONOS</strong> (IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Deutschland).
+                Dabei wird deine E-Mail-Adresse an IONOS übermittelt. Die Verarbeitung erfolgt auf Servern
+                in Deutschland. Mit IONOS besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.
             </p>
 
             <h2 class="mt-8 mb-2 text-xl font-semibold text-gray-900">8. Verschlüsselung</h2>

@@ -29,7 +29,7 @@ return [
     | mailers below. You are free to add additional mailers as required.
     |
     | Supported: "smtp", "sendmail", "mailgun", "ses", "ses-v2",
-    |            "postmark", "log", "array", "failover", "roundrobin"
+    |            "log", "array", "failover", "roundrobin"
     |
     */
 
@@ -48,14 +48,6 @@ return [
 
         'ses' => [
             'transport' => 'ses',
-        ],
-
-        'postmark' => [
-            'transport' => 'postmark',
-            // 'message_stream_id' => null,
-            // 'client' => [
-            //     'timeout' => 5,
-            // ],
         ],
 
         'mailgun' => [
@@ -91,7 +83,7 @@ return [
             'transport' => 'roundrobin',
             'mailers' => [
                 'ses',
-                'postmark',
+                'smtp',
             ],
         ],
     ],
