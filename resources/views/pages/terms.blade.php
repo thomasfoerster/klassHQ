@@ -42,8 +42,8 @@
             </p>
             <p>
                 (2) Für die ersten 50 registrierten Nutzer ist die Nutzung von klassHQ im Jahr 2026 kostenlos.
-                Für alle weiteren Nutzer wird ein Jahrespreis festgelegt, der vor Vertragsschluss transparent
-                mitgeteilt wird.
+                Nach Ablauf des kostenlosen Zeitraums sowie für alle weiteren Nutzer beträgt der Preis
+                90 Euro pro Jahr. Der Preis wird vor Vertragsschluss transparent mitgeteilt.
             </p>
             <p>
                 (3) Ein kostenpflichtiges Vertragsverhältnis kommt nur durch ausdrückliche Zustimmung des
@@ -51,7 +51,7 @@
             </p>
             <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Gehörst du zu den ersten 50 Nutzern, ist klassHQ für dich im Jahr 2026
-                kostenlos. Danach gilt ein Jahrespreis, den du vor der Anmeldung erfährst.
+                kostenlos. Danach kostet klassHQ 90 Euro im Jahr – kostenpflichtig wird es aber nie automatisch.
             </div>
 
             <h2 class="mt-8 mb-2 text-xl font-semibold text-gray-900">4. Projektstatus</h2>

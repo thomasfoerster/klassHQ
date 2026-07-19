@@ -19,7 +19,7 @@ return [
     'footer_imprint' => 'Tiráž',
     'footer_privacy' => 'Ochrana osobních údajů',
     'footer_terms' => 'Obchodní podmínky',
-    'banner_free_2026' => 'V roce 2026 zcela zdarma pro prvních 50 uživatelů!',
+    'banner_free_2026' => 'V roce 2026 zcela zdarma pro prvních 50 uživatelů – poté 90 € ročně!',
     'learn_more' => 'Zjistit více',
     'perfect_for' => 'Ideální pro',
     'piano_teacher' => 'Učitele klavíru',

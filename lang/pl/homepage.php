@@ -19,7 +19,7 @@ return [
     'footer_imprint' => 'Nota prawna',
     'footer_privacy' => 'Prywatność',
     'footer_terms' => 'Regulamin',
-    'banner_free_2026' => 'Całkowicie za darmo w 2026 dla pierwszych 50 użytkowników!',
+    'banner_free_2026' => 'Całkowicie za darmo w 2026 dla pierwszych 50 użytkowników – potem 90 € rocznie!',
     'learn_more' => 'Dowiedz się więcej',
     'perfect_for' => 'Idealne dla',
     'piano_teacher' => 'Nauczyciele pianina',

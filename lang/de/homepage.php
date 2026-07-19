@@ -19,7 +19,7 @@ return [
     'footer_imprint' => 'Impressum',
     'footer_privacy' => 'Datenschutz',
     'footer_terms' => 'AGB',
-    'banner_free_2026' => 'Für die ersten 50 Nutzer in 2026 komplett kostenlos!',
+    'banner_free_2026' => 'Für die ersten 50 Nutzer in 2026 komplett kostenlos – danach 90 € im Jahr!',
     'learn_more' => 'Mehr erfahren',
     'perfect_for' => 'Perfekt für',
     'piano_teacher' => 'Klavierlehrer',

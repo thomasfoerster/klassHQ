@@ -19,7 +19,7 @@ return [
     'footer_imprint' => 'Imprint',
     'footer_privacy' => 'Privacy',
     'footer_terms' => 'Terms & Conditions',
-    'banner_free_2026' => 'Completely free in 2026 for the first 50 users!',
+    'banner_free_2026' => 'Completely free in 2026 for the first 50 users – then €90 per year!',
     'learn_more' => 'Learn more',
     'perfect_for' => 'Perfect for',
     'piano_teacher' => 'Piano teachers',
