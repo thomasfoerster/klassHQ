@@ -1,0 +1,11 @@
+---
+description: Never install packages or tools without explicit user approval
+alwaysApply: true
+---
+
+# Keine Installation ohne Nachfrage
+
+- **Niemals** Pakete, Libraries oder Tools installieren, ohne vorher explizit zu fragen
+- Das gilt für: `composer require`, `npm install`/`npm i`, `pip install`, `brew install`, globale CLIs, Docker-Images pullen zum Zweck einer Installation, usw.
+- Auch „kurz mal eben“ / `--user` / lokale venvs / Dev-Dependencies: zuerst fragen, warten auf Zustimmung
+- Wenn etwas fehlt: Alternativen vorschlagen oder nachfragen, ob installiert werden darf – nicht selbst installieren
