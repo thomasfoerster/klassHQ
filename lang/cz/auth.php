@@ -32,4 +32,8 @@ return [
     'confirm_password_info' => 'Toto je zabezpečená část aplikace. Potvrďte prosím své heslo pro pokračování.',
     'confirm' => 'Potvrdit',
     'email_password_reset_link' => 'Odeslat odkaz na obnovení hesla',
+    'promo_title' => 'Pro prvních 50 uživatelů je rok 2026 zcela zdarma!',
+    'promo_trial' => '14denní zkušební období po registraci',
+    'promo_no_credit_card' => 'Není potřeba kreditní karta',
+    'promo_price' => 'Poté jen 90 € ročně',
 ];

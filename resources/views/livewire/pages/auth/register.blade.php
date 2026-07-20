@@ -74,7 +74,31 @@ new class extends Component
         </a>
     </div>
 
-    <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+    <div class="w-full sm:max-w-md mt-6 px-6 py-5 bg-gradient-to-br from-indigo-600 to-indigo-800 shadow-md sm:rounded-lg text-white">
+        <p class="text-base font-semibold">{{ __('auth.promo_title') }}</p>
+        <ul class="mt-3 space-y-2 text-sm text-indigo-100">
+            <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 flex-shrink-0 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                {{ __('auth.promo_trial') }}
+            </li>
+            <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 flex-shrink-0 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                {{ __('auth.promo_no_credit_card') }}
+            </li>
+            <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 flex-shrink-0 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                {{ __('auth.promo_price') }}
+            </li>
+        </ul>
+    </div>
+
+    <div class="w-full sm:max-w-md mt-4 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
         <form wire:submit="register">
             <!-- Name -->
             <div>

@@ -32,5 +32,9 @@ return [
     'confirm_password_info' => 'Dies ist ein geschützter Bereich der Anwendung. Bitte bestätige dein Passwort, bevor du fortfährst.',
     'confirm' => 'Bestätigen',
     'email_password_reset_link' => 'Link zum Zurücksetzen senden',
+    'promo_title' => 'Für die ersten 50 Nutzer ist das Jahr 2026 komplett kostenlos!',
+    'promo_trial' => '14 Tage Testphase nach der Registrierung',
+    'promo_no_credit_card' => 'Keine Kreditkarte nötig',
+    'promo_price' => 'Danach nur 90 € pro Jahr',
 
 ];

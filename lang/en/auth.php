@@ -32,4 +32,8 @@ return [
     'confirm_password_info' => 'This is a secure area of the application. Please confirm your password before continuing.',
     'confirm' => 'Confirm',
     'email_password_reset_link' => 'Email Password Reset Link',
+    'promo_title' => 'For the first 50 users, 2026 is completely free!',
+    'promo_trial' => '14-day trial period after registration',
+    'promo_no_credit_card' => 'No credit card required',
+    'promo_price' => 'After that just €90 per year',
 ];
