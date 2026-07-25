@@ -19,6 +19,7 @@ return [
     'footer_imprint' => 'Nota prawna',
     'footer_privacy' => 'Prywatność',
     'footer_terms' => 'Regulamin',
+    'footer_roadmap' => 'Plan rozwoju',
     'banner_free_2026' => 'Całkowicie za darmo w 2026 dla pierwszych 50 użytkowników – potem 90 € rocznie!',
     'learn_more' => 'Dowiedz się więcej',
     'perfect_for' => 'Idealne dla',

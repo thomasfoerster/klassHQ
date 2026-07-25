@@ -32,6 +32,7 @@ Route::post('/wl/{slug}', [App\Http\Controllers\PublicWaitingListController::cla
 Route::get('/imprint', [App\Http\Controllers\PageController::class, 'imprint'])->name('pages.imprint');
 Route::get('/privacy', [App\Http\Controllers\PageController::class, 'privacy'])->name('pages.privacy');
 Route::get('/terms', [App\Http\Controllers\PageController::class, 'terms'])->name('pages.terms');
+Route::get('/roadmap', [App\Http\Controllers\PageController::class, 'roadmap'])->name('pages.roadmap');
 
 Route::middleware(['web','auth'])->group(function () {
     Route::get('dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');

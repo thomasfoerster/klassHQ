@@ -19,6 +19,7 @@ return [
     'footer_imprint' => 'Impressum',
     'footer_privacy' => 'Datenschutz',
     'footer_terms' => 'AGB',
+    'footer_roadmap' => 'Roadmap',
     'banner_free_2026' => 'Für die ersten 50 Nutzer in 2026 komplett kostenlos – danach 90 € im Jahr!',
     'learn_more' => 'Mehr erfahren',
     'perfect_for' => 'Perfekt für',

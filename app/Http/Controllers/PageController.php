@@ -27,4 +27,9 @@ class PageController extends Controller
     {
         return view('pages.terms');
     }
+
+    public function roadmap()
+    {
+        return view('pages.roadmap');
+    }
 }
