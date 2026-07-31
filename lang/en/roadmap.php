@@ -21,4 +21,13 @@ return [
 
     'student_absence_title' => 'Self-Service Absence Reporting',
     'student_absence_description' => 'Students or parents can independently report absences or sick days.',
+
+    'attendance_stats_title' => 'Attendance Statistics',
+    'attendance_stats_description' => 'Summary of attendance, excused and unexcused absences directly on the student page.',
+
+    'csv_export_title' => 'Data Export',
+    'csv_export_description' => 'Export students and attendance records as a CSV file.',
+
+    'waitinglist_confirmation_title' => 'Waiting List Confirmation Email',
+    'waitinglist_confirmation_description' => 'Prospects automatically receive a confirmation email after signing up for the waiting list.',
 ];

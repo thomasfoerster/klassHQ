@@ -21,4 +21,13 @@ return [
 
     'student_absence_title' => 'Samostatné odhlášení',
     'student_absence_description' => 'Studenti nebo rodiče se mohou samostatně odhlásit z termínů nebo nahlásit nemoc.',
+
+    'attendance_stats_title' => 'Statistika docházky',
+    'attendance_stats_description' => 'Přehled docházky, omluvených a neomluvených absencí přímo na stránce studenta.',
+
+    'csv_export_title' => 'Export dat',
+    'csv_export_description' => 'Export studentů a docházky do souboru CSV.',
+
+    'waitinglist_confirmation_title' => 'Potvrzovací e-mail pro zájemce',
+    'waitinglist_confirmation_description' => 'Zájemci po přihlášení na čekací listinu automaticky obdrží potvrzení e-mailem.',
 ];

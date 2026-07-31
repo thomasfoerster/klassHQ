@@ -33,6 +33,8 @@
             .animate-fade-up-delay-2 { animation-delay: 0.2s; }
             .animate-fade-up-delay-3 { animation-delay: 0.3s; }
             .animate-fade-up-delay-4 { animation-delay: 0.4s; }
+            .animate-fade-up-delay-5 { animation-delay: 0.5s; }
+            .animate-fade-up-delay-6 { animation-delay: 0.6s; }
 
             @keyframes fadeUp {
                 from { opacity: 0; transform: translateY(20px); }
@@ -138,13 +140,73 @@
                             </div>
                         </div>
 
+                        <!-- Attendance Statistics -->
+                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-4">
+                            <div class="flex items-start gap-5">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-6 h-6 stroke-indigo-600">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-4 mb-2">
+                                        <h3 class="text-xl font-bold text-gray-900">{{ __('roadmap.attendance_stats_title') }}</h3>
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 whitespace-nowrap">
+                                            {{ __('roadmap.status_planned') }}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed">{{ __('roadmap.attendance_stats_description') }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Export -->
+                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-5">
+                            <div class="flex items-start gap-5">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-6 h-6 stroke-indigo-600">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-4 mb-2">
+                                        <h3 class="text-xl font-bold text-gray-900">{{ __('roadmap.csv_export_title') }}</h3>
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 whitespace-nowrap">
+                                            {{ __('roadmap.status_planned') }}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed">{{ __('roadmap.csv_export_description') }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Waiting List Confirmation Email -->
+                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-6">
+                            <div class="flex items-start gap-5">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-6 h-6 stroke-indigo-600">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-4 mb-2">
+                                        <h3 class="text-xl font-bold text-gray-900">{{ __('roadmap.waitinglist_confirmation_title') }}</h3>
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 whitespace-nowrap">
+                                            {{ __('roadmap.status_planned') }}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed">{{ __('roadmap.waitinglist_confirmation_description') }}</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
 
-                    <h2 class="font-display text-2xl text-gray-900 mt-16 mb-6 animate-fade-up animate-fade-up-delay-4">{{ __('roadmap.done_headline') }}</h2>
+                    <h2 class="font-display text-2xl text-gray-900 mt-16 mb-6 animate-fade-up animate-fade-up-delay-6">{{ __('roadmap.done_headline') }}</h2>
                     <div class="grid grid-cols-1 gap-6">
 
                         <!-- Configurable Offerings -->
-                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-4">
+                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-6">
                             <div class="flex items-start gap-5">
                                 <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-6 h-6 stroke-green-600">

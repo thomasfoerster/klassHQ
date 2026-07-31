@@ -21,4 +21,13 @@ return [
 
     'student_absence_title' => 'Samodzielne odwoływanie zajęć',
     'student_absence_description' => 'Uczniowie lub rodzice mogą samodzielnie zgłaszać nieobecności lub choroby.',
+
+    'attendance_stats_title' => 'Statystyki obecności',
+    'attendance_stats_description' => 'Podsumowanie obecności oraz usprawiedliwionych i nieusprawiedliwionych nieobecności bezpośrednio na stronie ucznia.',
+
+    'csv_export_title' => 'Eksport danych',
+    'csv_export_description' => 'Eksport uczniów i obecności do pliku CSV.',
+
+    'waitinglist_confirmation_title' => 'E-mail potwierdzający dla zainteresowanych',
+    'waitinglist_confirmation_description' => 'Zainteresowani automatycznie otrzymują e-mail z potwierdzeniem po zapisaniu się na listę oczekujących.',
 ];

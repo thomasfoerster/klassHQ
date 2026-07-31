@@ -21,4 +21,13 @@ return [
 
     'student_absence_title' => 'Selbstständige Abmeldung',
     'student_absence_description' => 'Schüler oder Eltern können sich eigenständig von Terminen abmelden oder krankmelden.',
+
+    'attendance_stats_title' => 'Anwesenheits-Statistik',
+    'attendance_stats_description' => 'Auswertung von Anwesenheiten, Entschuldigungen und Fehlzeiten direkt auf der Schülerseite.',
+
+    'csv_export_title' => 'Daten-Export',
+    'csv_export_description' => 'Schüler und Anwesenheiten als CSV-Datei exportieren.',
+
+    'waitinglist_confirmation_title' => 'Bestätigungsmail für Interessenten',
+    'waitinglist_confirmation_description' => 'Interessenten erhalten nach der Anmeldung auf der Warteliste automatisch eine Bestätigung per E-Mail.',
 ];
