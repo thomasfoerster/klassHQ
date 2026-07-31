@@ -57,6 +57,7 @@ class WaitingListTest extends TestCase
             'company_id' => $company->id,
             'waitinglist_active' => true,
             'waitinglist_slug' => 'test-slug',
+            'waitinglist_offerings' => ['Violin Beginner', 'Piano Advanced'],
         ]);
 
         $response = $this->get(route('waiting-list.public', ['slug' => 'test-slug']));
@@ -66,6 +67,8 @@ class WaitingListTest extends TestCase
         $response->assertSee('Test Street');
         $response->assertSee('Test City');
         $response->assertSee('Join Our Waiting List');
+        $response->assertSee('Violin Beginner');
+        $response->assertSee('Piano Advanced');
     }
 
     /**
@@ -103,6 +106,7 @@ class WaitingListTest extends TestCase
             'company_id' => $company->id,
             'waitinglist_active' => true,
             'waitinglist_slug' => 'test-slug',
+            'waitinglist_offerings' => ['Violin Beginner', 'Piano Advanced'],
         ]);
 
         $response = $this->post(route('waiting-list.store', ['slug' => 'test-slug']), [
@@ -129,6 +133,36 @@ class WaitingListTest extends TestCase
             'city' => 'Test City',
             'country_code' => 'DE',
             'teaching_lesson' => 'Violin Beginner',
+        ]);
+    }
+
+    /**
+     * Test that a waiting list entry is rejected when the lesson is not part of the offerings.
+     */
+    public function test_waiting_list_entry_rejected_when_lesson_not_offered(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $settings = CompanySettings::create([
+            'company_id' => $company->id,
+            'waitinglist_active' => true,
+            'waitinglist_slug' => 'test-slug',
+            'waitinglist_offerings' => ['Violin Beginner', 'Piano Advanced'],
+        ]);
+
+        $response = $this->post(route('waiting-list.store', ['slug' => 'test-slug']), [
+            'name' => 'Test Student',
+            'email' => 'test@example.com',
+            'teaching_lesson' => 'Drums Expert',
+        ]);
+
+        $response->assertSessionHasErrors('teaching_lesson');
+        $this->assertDatabaseMissing('waiting_list_entries', [
+            'company_id' => $company->id,
+            'name' => 'Test Student',
         ]);
     }
 

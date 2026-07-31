@@ -23,8 +23,11 @@
                         <h2 class="text-xl font-semibold mb-4">{{ __('waitinglist.join_headline') }}</h2>
                         <p class="mb-4">{{ __('waitinglist.join_info') }}</p>
 
-                        <!-- Session Status -->
-                        <x-auth-session-status class="mb-4" :status="session('status')" />
+                        @if (session('status') === 'waiting-list-entry-created')
+                            <div class="mb-4 font-medium text-sm text-green-600">
+                                {{ __('waitinglist.entry_created') }}
+                            </div>
+                        @endif
 
                         <form method="POST" action="{{ route('waiting-list.store', ['slug' => request()->route('slug')]) }}">
                             @csrf
@@ -320,7 +323,12 @@
                             <!-- Teaching Lesson -->
                             <div class="mt-4">
                                 <x-input-label for="teaching_lesson" :value="__('waitinglist.teaching_lesson')" />
-                                <x-text-input id="teaching_lesson" class="block mt-1 w-full" type="text" name="teaching_lesson" :value="old('teaching_lesson')" required placeholder="{{ __('waitinglist.eg_lesson') }}" />
+                                <select id="teaching_lesson" name="teaching_lesson" required class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                    <option value="" disabled {{ old('teaching_lesson') ? '' : 'selected' }}>{{ __('waitinglist.select_lesson') }}</option>
+                                    @foreach($offerings as $offering)
+                                        <option value="{{ $offering }}" {{ old('teaching_lesson') === $offering ? 'selected' : '' }}>{{ $offering }}</option>
+                                    @endforeach
+                                </select>
                                 <x-input-error :messages="$errors->get('teaching_lesson')" class="mt-2" />
                             </div>
 

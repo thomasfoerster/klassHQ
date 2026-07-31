@@ -73,6 +73,7 @@ class CompanySettingsTest extends TestCase
             ->patch(route('company.settings.update.waitinglist'), [
                 'waitinglist_active' => true,
                 'waitinglist_slug' => 'new-test-slug',
+                'waitinglist_offerings' => "Violin Beginner\nPiano Advanced\n\nViolin Beginner",
             ]);
 
         $response->assertRedirect(route('company.settings'));
@@ -81,6 +82,34 @@ class CompanySettingsTest extends TestCase
             'waitinglist_active' => true,
             'waitinglist_slug' => 'new-test-slug',
         ]);
+        $this->assertEquals(['Violin Beginner', 'Piano Advanced'], $settings->fresh()->waitinglist_offerings);
+    }
+
+    /**
+     * Test that waitinglist offerings are required.
+     */
+    public function test_waitinglist_offerings_are_required(): void
+    {
+        $user = User::factory()->create();
+        $company = Company::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $settings = CompanySettings::create([
+            'company_id' => $company->id,
+            'waitinglist_active' => false,
+            'waitinglist_slug' => 'test-slug-' . uniqid(),
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->patch(route('company.settings.update.waitinglist'), [
+                'waitinglist_active' => true,
+                'waitinglist_slug' => 'new-test-slug',
+                'waitinglist_offerings' => '',
+            ]);
+
+        $response->assertSessionHasErrors('waitinglist_offerings');
     }
 
     /**
@@ -109,6 +138,7 @@ class CompanySettingsTest extends TestCase
             ->patch(route('company.settings.update.waitinglist'), [
                 'waitinglist_active' => true,
                 'waitinglist_slug' => 'unique-slug', // Same as company1
+                'waitinglist_offerings' => 'Violin Beginner',
             ]);
 
         $response->assertSessionHasErrors('waitinglist_slug');
@@ -118,6 +148,7 @@ class CompanySettingsTest extends TestCase
             ->patch(route('company.settings.update.waitinglist'), [
                 'waitinglist_active' => true,
                 'waitinglist_slug' => 'different-slug',
+                'waitinglist_offerings' => 'Violin Beginner',
             ]);
 
         $response->assertRedirect(route('company.settings'));

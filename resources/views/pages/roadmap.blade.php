@@ -75,6 +75,7 @@
             <!-- Roadmap Items -->
             <section class="flex-1 py-12 sm:py-16 bg-white">
                 <div class="max-w-4xl mx-auto px-6 lg:px-8">
+                    <h2 class="font-display text-2xl text-gray-900 mb-6 animate-fade-up">{{ __('roadmap.planned_headline') }}</h2>
                     <div class="grid grid-cols-1 gap-6">
 
                         <!-- Parent Reports -->
@@ -117,28 +118,8 @@
                             </div>
                         </div>
 
-                        <!-- Configurable Offerings -->
-                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-3">
-                            <div class="flex items-start gap-5">
-                                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-6 h-6 stroke-indigo-600">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
-                                    </svg>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between gap-4 mb-2">
-                                        <h3 class="text-xl font-bold text-gray-900">{{ __('roadmap.waitinglist_offerings_title') }}</h3>
-                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 whitespace-nowrap">
-                                            {{ __('roadmap.status_planned') }}
-                                        </span>
-                                    </div>
-                                    <p class="text-gray-600 leading-relaxed">{{ __('roadmap.waitinglist_offerings_description') }}</p>
-                                </div>
-                            </div>
-                        </div>
-
                         <!-- Student Absence -->
-                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-4">
+                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-3">
                             <div class="flex items-start gap-5">
                                 <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-6 h-6 stroke-indigo-600">
@@ -153,6 +134,31 @@
                                         </span>
                                     </div>
                                     <p class="text-gray-600 leading-relaxed">{{ __('roadmap.student_absence_description') }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <h2 class="font-display text-2xl text-gray-900 mt-16 mb-6 animate-fade-up animate-fade-up-delay-4">{{ __('roadmap.done_headline') }}</h2>
+                    <div class="grid grid-cols-1 gap-6">
+
+                        <!-- Configurable Offerings -->
+                        <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200 animate-fade-up animate-fade-up-delay-4">
+                            <div class="flex items-start gap-5">
+                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-6 h-6 stroke-green-600">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-4 mb-2">
+                                        <h3 class="text-xl font-bold text-gray-900">{{ __('roadmap.waitinglist_offerings_title') }}</h3>
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 whitespace-nowrap">
+                                            {{ __('roadmap.status_done') }} &middot; {{ __('roadmap.waitinglist_offerings_done_date') }}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed">{{ __('roadmap.waitinglist_offerings_description') }}</p>
                                 </div>
                             </div>
                         </div>

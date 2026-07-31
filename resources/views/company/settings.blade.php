@@ -119,6 +119,22 @@
                                 <x-input-error class="mt-2" :messages="$errors->get('waitinglist_slug')" />
                             </div>
 
+                            <div>
+                                <x-input-label for="waitinglist_offerings" :value="__('company.waitinglist_offerings')" />
+                                <textarea
+                                    id="waitinglist_offerings"
+                                    name="waitinglist_offerings"
+                                    rows="5"
+                                    required
+                                    class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    placeholder="{{ __('company.waitinglist_offerings_placeholder') }}"
+                                >{{ old('waitinglist_offerings', implode("\n", $settings->waitinglist_offerings ?? [])) }}</textarea>
+                                <p class="mt-2 text-sm text-gray-500">
+                                    {{ __('company.waitinglist_offerings_info') }}
+                                </p>
+                                <x-input-error class="mt-2" :messages="$errors->get('waitinglist_offerings')" />
+                            </div>
+
                             <div class="flex items-center gap-4">
                                 <x-primary-button>{{ __('company.save') }}</x-primary-button>
 

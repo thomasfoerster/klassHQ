@@ -6,6 +6,7 @@ use App\Models\CompanySettings;
 use App\Models\WaitingListEntry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Validation\Rule;
 
 class PublicWaitingListController extends Controller
 {
@@ -24,6 +25,7 @@ class PublicWaitingListController extends Controller
         
         return view('waiting-list.public', [
             'company' => $company,
+            'offerings' => $settings->waitinglist_offerings ?? [],
         ]);
     }
     
@@ -40,6 +42,8 @@ class PublicWaitingListController extends Controller
         
         $company = $settings->company;
         
+        $offerings = $settings->waitinglist_offerings ?? [];
+        
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'string', 'email', 'max:255'],
@@ -48,7 +52,7 @@ class PublicWaitingListController extends Controller
             'zipcode' => ['nullable', 'string', 'max:20'],
             'city' => ['nullable', 'string', 'max:255'],
             'country_code' => ['nullable', 'string', 'size:2'],
-            'teaching_lesson' => ['required', 'string', 'max:255'],
+            'teaching_lesson' => ['required', 'string', 'max:255', Rule::in($offerings)],
         ]);
         
         $validated['company_id'] = $company->id;

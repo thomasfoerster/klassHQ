@@ -5,6 +5,9 @@ return [
     'headline' => 'Plán vývoje',
     'sub' => 'Na čem právě pracujeme. Máte nápady nebo přání? Napište nám na info@klasshq.com.',
     'status_planned' => 'Plánováno',
+    'status_done' => 'Hotovo',
+    'planned_headline' => 'Plánováno',
+    'done_headline' => 'Již hotovo',
 
     'parent_reports_title' => 'Měsíční zprávy pro zákonné zástupce',
     'parent_reports_description' => 'Automatické zasílání přehledů docházky a pokroků studentů zákonným zástupcům.',
@@ -13,6 +16,7 @@ return [
     'waitinglist_notifications_description' => 'Okamžité oznámení e-mailem, když se někdo nový zapíše na vaši čekací listinu.',
 
     'waitinglist_offerings_title' => 'Konfigurovatelná nabídka čekací listiny',
+    'waitinglist_offerings_done_date' => 'červenec 2026',
     'waitinglist_offerings_description' => 'Definujte své nabídky jako volitelné možnosti místo volného textového pole.',
 
     'student_absence_title' => 'Samostatné odhlášení',

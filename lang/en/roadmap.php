@@ -5,6 +5,9 @@ return [
     'headline' => 'Roadmap',
     'sub' => 'What we\'re building next. Got ideas or feature requests? Reach out at info@klasshq.com.',
     'status_planned' => 'Planned',
+    'status_done' => 'Done',
+    'planned_headline' => 'Planned',
+    'done_headline' => 'Already shipped',
 
     'parent_reports_title' => 'Monthly Guardian Reports',
     'parent_reports_description' => 'Automatically send attendance and learning progress summaries to guardians.',
@@ -13,6 +16,7 @@ return [
     'waitinglist_notifications_description' => 'Get notified by email instantly when someone new signs up for your waiting list.',
 
     'waitinglist_offerings_title' => 'Configurable Waiting List Offerings',
+    'waitinglist_offerings_done_date' => 'July 2026',
     'waitinglist_offerings_description' => 'Define your offerings as selectable options instead of a free text field.',
 
     'student_absence_title' => 'Self-Service Absence Reporting',

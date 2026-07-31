@@ -71,6 +71,24 @@ class CompanySettingsController extends Controller
 
         $settingsValidated = $request->validate([
             'waitinglist_active' => ['boolean'],
+            'waitinglist_offerings' => [
+                'required',
+                'string',
+                'max:5000',
+                function ($attribute, $value, $fail) {
+                    $lines = collect(preg_split('/\r\n|\r|\n/', $value))
+                        ->map(fn (string $line): string => trim($line))
+                        ->filter();
+
+                    if ($lines->isEmpty()) {
+                        $fail(__('company.waitinglist_offerings_required'));
+                    }
+
+                    if ($lines->contains(fn (string $line): bool => mb_strlen($line) > 255)) {
+                        $fail(__('company.waitinglist_offerings_too_long'));
+                    }
+                },
+            ],
             'waitinglist_slug' => [
                 'required',
                 'string',
@@ -87,6 +105,13 @@ class CompanySettingsController extends Controller
                 },
             ],
         ]);
+
+        $settingsValidated['waitinglist_offerings'] = collect(preg_split('/\r\n|\r|\n/', $settingsValidated['waitinglist_offerings']))
+            ->map(fn (string $offering): string => trim($offering))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
 
         $settings->fill($settingsValidated);
         $settings->save();

@@ -5,6 +5,9 @@ return [
     'headline' => 'Plan rozwoju',
     'sub' => 'Nad czym pracujemy. Masz pomysły lub życzenia? Napisz do nas na info@klasshq.com.',
     'status_planned' => 'Planowane',
+    'status_done' => 'Zrobione',
+    'planned_headline' => 'Planowane',
+    'done_headline' => 'Już zrealizowane',
 
     'parent_reports_title' => 'Miesięczne raporty dla opiekunów',
     'parent_reports_description' => 'Automatyczne wysyłanie podsumowań obecności i postępów w nauce do opiekunów.',
@@ -13,6 +16,7 @@ return [
     'waitinglist_notifications_description' => 'Natychmiastowe powiadomienie e-mailem, gdy ktoś nowy zapisze się na Twoją listę oczekujących.',
 
     'waitinglist_offerings_title' => 'Konfigurowalne oferty listy oczekujących',
+    'waitinglist_offerings_done_date' => 'lipiec 2026',
     'waitinglist_offerings_description' => 'Definiuj swoje oferty jako opcje do wyboru zamiast pola tekstowego.',
 
     'student_absence_title' => 'Samodzielne odwoływanie zajęć',

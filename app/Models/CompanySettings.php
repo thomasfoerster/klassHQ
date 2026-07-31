@@ -15,6 +15,7 @@ class CompanySettings extends Model
         'company_id',
         'waitinglist_active',
         'waitinglist_slug',
+        'waitinglist_offerings',
     ];
 
     /**
@@ -24,6 +25,7 @@ class CompanySettings extends Model
      */
     protected $casts = [
         'waitinglist_active' => 'boolean',
+        'waitinglist_offerings' => 'array',
     ];
 
     /**
