@@ -6,7 +6,7 @@
             </h1>
             <button
                 type="button"
-                class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150"
+                class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition ease-in-out duration-150"
                 onclick="document.getElementById('add-student-modal').classList.remove('hidden')"
             >
                 {{ __('students.add_student') }}
@@ -38,7 +38,7 @@
                                         <td class="px-6 py-4 whitespace-nowrap">{{ $student->email }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap">{{ $student->phone }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <a href="{{ route('students.show', $student->uuid) }}" class="text-indigo-600 hover:text-indigo-900" onclick="event.stopPropagation()">{{ __('students.view') }}</a>
+                                            <a href="{{ route('students.show', $student->uuid) }}" class="text-teal-600 hover:text-teal-900" onclick="event.stopPropagation()">{{ __('students.view') }}</a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -67,7 +67,7 @@
 
                             <div class="mb-4">
                                 <label for="name" class="block text-sm font-medium text-gray-700">{{ __('students.name') }}</label>
-                                <input type="text" name="name" id="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required minlength="3">
+                                <input type="text" name="name" id="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm" required minlength="3">
                                 @error('name')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -75,7 +75,7 @@
 
                             <div class="mb-4">
                                 <label for="email" class="block text-sm font-medium text-gray-700">{{ __('students.email') }}</label>
-                                <input type="email" name="email" id="email" value="{{ old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                <input type="email" name="email" id="email" value="{{ old('email') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm" required>
                                 @error('email')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -83,7 +83,7 @@
 
                             <div class="mb-4">
                                 <label for="phone" class="block text-sm font-medium text-gray-700">{{ __('students.phone') }}</label>
-                                <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm">
                                 @error('phone')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -91,7 +91,7 @@
 
                             <div class="mb-4">
                                 <label for="street" class="block text-sm font-medium text-gray-700">{{ __('students.street') }}</label>
-                                <input type="text" name="street" id="street" value="{{ old('street') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                <input type="text" name="street" id="street" value="{{ old('street') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm">
                                 @error('street')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -100,7 +100,7 @@
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="mb-4">
                                     <label for="zipcode" class="block text-sm font-medium text-gray-700">{{ __('students.zipcode') }}</label>
-                                    <input type="text" name="zipcode" id="zipcode" value="{{ old('zipcode') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                    <input type="text" name="zipcode" id="zipcode" value="{{ old('zipcode') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm">
                                     @error('zipcode')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                     @enderror
@@ -108,7 +108,7 @@
 
                                 <div class="mb-4">
                                     <label for="city" class="block text-sm font-medium text-gray-700">{{ __('students.city') }}</label>
-                                    <input type="text" name="city" id="city" value="{{ old('city') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                    <input type="text" name="city" id="city" value="{{ old('city') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm">
                                     @error('city')
                                         <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                     @enderror
@@ -117,17 +117,17 @@
 
                             <div class="mb-4">
                                 <label for="countryCode" class="block text-sm font-medium text-gray-700">{{ __('students.country_code') }}</label>
-                                <input type="text" name="countryCode" id="countryCode" value="{{ old('countryCode', 'DE') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                <input type="text" name="countryCode" id="countryCode" value="{{ old('countryCode', 'DE') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm">
                                 @error('countryCode')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
-                                <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-teal-600 text-base font-medium text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 sm:ml-3 sm:w-auto sm:text-sm">
                                     {{ __('students.add_student') }}
                                 </button>
-                                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm" onclick="document.getElementById('add-student-modal').classList.add('hidden')">
+                                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 sm:mt-0 sm:w-auto sm:text-sm" onclick="document.getElementById('add-student-modal').classList.add('hidden')">
                                     {{ __('students.cancel') }}
                                 </button>
                             </div>

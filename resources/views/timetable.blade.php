@@ -12,7 +12,7 @@
                     {{ __('dashboard.week_back') }}
                 </a>
                 @if(!$currentWeek)
-                <a href="{{ route('timetable') }}" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                <a href="{{ route('timetable') }}" class="px-4 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-600">
                     {{ __('dashboard.show_current_week') }}
                 </a>
                 @endif
@@ -44,11 +44,11 @@
                                 <tr>
                                     <th class="w-16 p-2 border bg-gray-50 text-xs text-gray-500"></th>
                                     @foreach($days as $day)
-                                        <th class="p-2 border text-center {{ $day['isToday'] ? 'bg-blue-50' : 'bg-gray-50' }}">
-                                            <div class="text-sm font-medium {{ $day['isToday'] ? 'text-blue-600' : 'text-gray-700' }}">
+                                        <th class="p-2 border text-center {{ $day['isToday'] ? 'bg-teal-50' : 'bg-gray-50' }}">
+                                            <div class="text-sm font-medium {{ $day['isToday'] ? 'text-teal-600' : 'text-gray-700' }}">
                                                 {{ __('timetable.' . $day['name']) }}
                                             </div>
-                                            <div class="text-xs {{ $day['isToday'] ? 'text-blue-500' : 'text-gray-500' }}">
+                                            <div class="text-xs {{ $day['isToday'] ? 'text-teal-600' : 'text-gray-500' }}">
                                                 {{ $day['date']->format('d.m.') }}
                                             </div>
                                         </th>
@@ -67,15 +67,15 @@
                                                 $slotKey = $dayIndex . '-' . $hour;
                                                 $slotItems = $slots[$slotKey] ?? [];
                                             @endphp
-                                            <td class="border p-1 h-16 align-top {{ $day['isToday'] ? 'bg-blue-50/30' : '' }}">
+                                            <td class="border p-1 h-16 align-top {{ $day['isToday'] ? 'bg-teal-50/30' : '' }}">
                                                 @if(count($slotItems) > 0)
                                                     @foreach($slotItems as $item)
                                                         <a href="{{ route('students.show', $item['student']->uuid) }}" 
-                                                           class="block p-1.5 mb-1 rounded text-xs bg-blue-100 hover:bg-blue-200 border-l-4 border-blue-500 transition-colors">
-                                                            <div class="font-medium text-blue-800 truncate">
+                                                           class="block p-1.5 mb-1 rounded text-xs bg-teal-100 hover:bg-teal-200 border-l-4 border-teal-500 transition-colors">
+                                                            <div class="font-medium text-teal-800 truncate">
                                                                 {{ $item['student']->name }}
                                                             </div>
-                                                            <div class="text-blue-600 text-[10px]">
+                                                            <div class="text-teal-600 text-[10px]">
                                                                 {{ $item['time'] }} · {{ $item['duration'] }}min
                                                             </div>
                                                         </a>
@@ -94,7 +94,7 @@
                     <!-- Legend -->
                     <div class="mt-6 flex items-center gap-6 text-sm text-gray-600">
                         <div class="flex items-center gap-2">
-                            <div class="w-4 h-4 bg-blue-100 border-l-4 border-blue-500 rounded"></div>
+                            <div class="w-4 h-4 bg-teal-100 border-l-4 border-teal-500 rounded"></div>
                             <span>{{ __('timetable.booked') }}</span>
                         </div>
                         <div class="flex items-center gap-2">

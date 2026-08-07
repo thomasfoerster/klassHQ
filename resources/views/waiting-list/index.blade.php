@@ -24,11 +24,11 @@
                         <div class="mt-6 space-y-6">
                             @if($settings->waitinglist_active)
                                 <div class="flex items-center gap-4">
-                                    <input id="waiting-list-public-url" type="text" value="{{ $publicUrl }}" class="mt-1 block w-8/12 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" readonly />
-                                    <button onclick="copyIt()" class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 text-xs">
+                                    <input id="waiting-list-public-url" type="text" value="{{ $publicUrl }}" class="mt-1 block w-8/12 border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm" readonly />
+                                    <button onclick="copyIt()" class="inline-flex items-center px-4 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-600 text-xs">
                                         {{ __('waitinglist.copy_url') }}
                                     </button>
-                                    <a href="{{ route('company.settings') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
+                                    <a href="{{ route('company.settings') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
                                         {{ __('waitinglist.settings') }}
                                     </a>
                                 </div>
@@ -53,7 +53,7 @@
                                     <p class="text-sm text-red-600">
                                         {{ __('waitinglist.disabled_info') }}
                                     </p>
-                                    <a href="{{ route('company.settings') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
+                                    <a href="{{ route('company.settings') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
                                         {{ __('waitinglist.settings') }}
                                     </a>
                                 </div>
@@ -121,7 +121,7 @@
                                                         {{ $entry->created_at->format('d.m.Y H:i') }}
                                                     </td>
                                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                        <a href="{{ route('waiting-list.show', $entry) }}" class="text-indigo-600 hover:text-indigo-900">
+                                                        <a href="{{ route('waiting-list.show', $entry) }}" class="text-teal-600 hover:text-teal-900">
                                                             {{ __('waitinglist.view') }}
                                                         </a>
                                                     </td>

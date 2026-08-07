@@ -101,7 +101,7 @@
 
                             <div>
                                 <x-input-label for="waitinglist_active" :value="__('company.waitinglist_enable')" />
-                                <select id="waitinglist_active" name="waitinglist_active" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                <select id="waitinglist_active" name="waitinglist_active" class="mt-1 block w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm">
                                     <option value="0" {{ old('waitinglist_active', $settings->waitinglist_active) ? '' : 'selected' }}>{{ __('company.no') }}</option>
                                     <option value="1" {{ old('waitinglist_active', $settings->waitinglist_active) ? 'selected' : '' }}>{{ __('company.yes') }}</option>
                                 </select>
@@ -126,7 +126,7 @@
                                     name="waitinglist_offerings"
                                     rows="5"
                                     required
-                                    class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    class="mt-1 block w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm"
                                     placeholder="{{ __('company.waitinglist_offerings_placeholder') }}"
                                 >{{ old('waitinglist_offerings', implode("\n", $settings->waitinglist_offerings ?? [])) }}</textarea>
                                 <p class="mt-2 text-sm text-gray-500">
@@ -180,7 +180,7 @@
                                     {{ __('company.waitinglist_url_info') }}
                                 </p>
                                 <p class="mt-1 text-sm">
-                                    <a href="{{ request()->getSchemeAndHttpHost() }}/wl/{{ $settings->waitinglist_slug }}" class="text-blue-500 hover:text-blue-600" target="_blank">{{ __('company.waitinglist_preview') }}</a>
+                                    <a href="{{ request()->getSchemeAndHttpHost() }}/wl/{{ $settings->waitinglist_slug }}" class="text-teal-600 hover:text-teal-600" target="_blank">{{ __('company.waitinglist_preview') }}</a>
                                 </p>
                             </div>
                         </div>

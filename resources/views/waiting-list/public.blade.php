@@ -76,7 +76,7 @@
 
                             <div class="mt-4">
                                 <x-input-label for="country_code" :value="__('waitinglist.country')" />
-                                <select id="country_code" name="country_code" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                <select id="country_code" name="country_code" class="block mt-1 w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm">
                                     <option value="AF">{{ __('Afghanistan') }}</option>
                                     <option value="AL">{{ __('Albania') }}</option>
                                     <option value="DZ">{{ __('Algeria') }}</option>
@@ -323,7 +323,7 @@
                             <!-- Teaching Lesson -->
                             <div class="mt-4">
                                 <x-input-label for="teaching_lesson" :value="__('waitinglist.teaching_lesson')" />
-                                <select id="teaching_lesson" name="teaching_lesson" required class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                <select id="teaching_lesson" name="teaching_lesson" required class="block mt-1 w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm">
                                     <option value="" disabled {{ old('teaching_lesson') ? '' : 'selected' }}>{{ __('waitinglist.select_lesson') }}</option>
                                     @foreach($offerings as $offering)
                                         <option value="{{ $offering }}" {{ old('teaching_lesson') === $offering ? 'selected' : '' }}>{{ $offering }}</option>

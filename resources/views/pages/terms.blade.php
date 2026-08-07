@@ -14,7 +14,7 @@
                 (2) Mit der Erstellung eines Accounts erkennt der Nutzer diese AGB an. Abweichende Bedingungen
                 des Nutzers finden keine Anwendung.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Mit deiner Registrierung gelten diese Bedingungen für uns beide.
             </div>
 
@@ -31,7 +31,7 @@
                 verbessern, sofern dies für den Nutzer zumutbar ist. Ein Anspruch auf bestimmte Funktionen oder
                 deren Beibehaltung besteht nicht.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> klassHQ hilft dir, deinen Unterricht zu organisieren – und wird
                 laufend weiterentwickelt.
             </div>
@@ -49,7 +49,7 @@
                 (3) Ein kostenpflichtiges Vertragsverhältnis kommt nur durch ausdrückliche Zustimmung des
                 Nutzers zustande – niemals automatisch.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Gehörst du zu den ersten 50 Nutzern, ist klassHQ für dich im Jahr 2026
                 kostenlos. Danach kostet klassHQ 90 Euro im Jahr – kostenpflichtig wird es aber nie automatisch.
             </div>
@@ -60,7 +60,7 @@
                 auf dauerhaften Betrieb des Dienstes besteht nicht. Im Falle einer Einstellung des Dienstes gilt
                 die Kündigungsregelung in Ziffer 5.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> klassHQ ist ein junges Projekt. Wir geben unser Bestes – versprechen
                 können wir die Zukunft aber nicht. Falls Schluss sein sollte, erfährst du es früh genug, um deine
                 Daten mitzunehmen.
@@ -83,7 +83,7 @@
                 (4) Nach Beendigung des Nutzungsverhältnisses werden die Daten des Accounts gelöscht. Der Nutzer
                 hat bis dahin die Möglichkeit, seine Daten zu exportieren.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Du kannst jederzeit aufhören und deine Daten vorher exportieren.
                 Kündigen wir, hast du mindestens 120 Tage Vorlauf.
             </div>
@@ -104,7 +104,7 @@
             <p>
                 (4) Der Betreiber ist berechtigt, rechtswidrige oder missbräuchliche Inhalte unverzüglich zu löschen.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Halte dein Passwort geheim, geh verantwortungsvoll mit den Daten
                 deiner Schüler um und nutze klassHQ nur für das, wofür es gedacht ist.
             </div>
@@ -115,7 +115,7 @@
                 jedoch nicht. Wartungsarbeiten, Weiterentwicklung oder Umstände außerhalb des Einflussbereichs
                 des Betreibers können zu vorübergehenden Einschränkungen führen.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Kein Dienst läuft immer perfekt – wir geben aber unser Bestes,
                 dass du klassHQ so selten wie möglich vermissen musst.
             </div>
@@ -131,7 +131,7 @@
             <p>
                 (3) Die Haftung nach dem Produkthaftungsgesetz bleibt unberührt.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Für einen kostenlosen Dienst haften wir nur in dem Umfang, den das
                 Gesetz zwingend vorsieht. Sichere wichtige Daten daher zusätzlich selbst.
             </div>
@@ -141,7 +141,7 @@
                 Der Betreiber verarbeitet nur die personenbezogenen Daten, die für die Erbringung des Dienstes
                 erforderlich sind. Einzelheiten regelt die <a href="{{ route('pages.privacy') }}">Datenschutzerklärung</a>.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Deine Daten gehören dir. Wir verarbeiten nur, was für den Betrieb
                 nötig ist – Details stehen in der Datenschutzerklärung.
             </div>
@@ -154,7 +154,7 @@
                 geänderten AGB als angenommen; hierauf wird in der Änderungsmitteilung gesondert hingewiesen.
                 Im Fall eines Widerspruchs kann jede Seite das Nutzungsverhältnis beenden.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Wenn sich hier etwas ändert, bekommst du rechtzeitig eine E-Mail
                 und kannst widersprechen.
             </div>
@@ -167,7 +167,7 @@
                 (2) Der Betreiber ist nicht bereit und nicht verpflichtet, an einem Streitbeilegungsverfahren vor
                 einer Verbraucherschlichtungsstelle teilzunehmen.
             </p>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 my-4 text-base">
+            <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 text-base">
                 <strong>Kurz gesagt:</strong> Mehr ist es nicht. Bei Fragen oder Problemen erreichst du uns
                 jederzeit per E-Mail.
             </div>

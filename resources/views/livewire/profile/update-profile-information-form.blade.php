@@ -96,7 +96,7 @@ new class extends Component
                     <p class="text-sm mt-2 text-gray-800">
                         {{ __('profile.email_unverified') }}
 
-                        <button wire:click.prevent="sendVerification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button wire:click.prevent="sendVerification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
                             {{ __('profile.resend_verification') }}
                         </button>
                     </p>
@@ -112,7 +112,7 @@ new class extends Component
 
         <div>
             <x-input-label for="locale" :value="__('profile.language')" />
-            <select wire:model="locale" id="locale" name="locale" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+            <select wire:model="locale" id="locale" name="locale" class="mt-1 block w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm">
                 <option value="en">{{ __('profile.english') }}</option>
                 <option value="de">{{ __('profile.german') }}</option>
                 <option value="pl">{{ __('profile.polish') }}</option>

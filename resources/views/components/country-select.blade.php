@@ -5,7 +5,7 @@
 <select
     @if(isset($id)) id="{{ $id }}" @endif
     name="{{ $name ?? 'country_code' }}"
-    {{ $attributes->merge(['class' => 'mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm']) }}
+    {{ $attributes->merge(['class' => 'mt-1 block w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm']) }}
     @if(isset($required) && $required) required @endif
 >
     @foreach($countries as $code => $label)

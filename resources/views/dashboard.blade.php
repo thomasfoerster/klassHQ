@@ -12,7 +12,7 @@
                     {{ __('dashboard.week_back') }}
                 </a>
                 @if(!$currentWeek)
-                <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-600">
                     {{ __('dashboard.show_current_week') }}
                 </a>
                 @endif
@@ -58,7 +58,7 @@
                                     @if(count($day['appointments']) > 0)
                                         <div class="space-y-4">
                                             @foreach($day['appointments'] as $appointment)
-                                                <div class="flex border-l-4 border-blue-500 pl-3 py-2">
+                                                <div class="flex border-l-4 border-teal-500 pl-3 py-2">
                                                     <div class="w-20 text-gray-600 font-medium">
                                                         {{ $appointment->time->format('H:i') }}
                                                     </div>
@@ -67,7 +67,7 @@
                                                             {{ $appointment->teachingAgreement->title }} <span class="text-sm text-gray-500">{{ $appointment->duration }}min</span>
                                                         </div>
                                                         <div class="flex justify-between items-center mt-1">
-                                                            <a href="{{ route('students.show', $appointment->student->uuid) }}" class="text-blue-600 hover:underline">
+                                                            <a href="{{ route('students.show', $appointment->student->uuid) }}" class="text-teal-600 hover:underline">
                                                                 {{ $appointment->student->name }}
                                                             </a>
                                                             <div class="flex space-x-2">
@@ -80,7 +80,7 @@
                                                                 <button
                                                                     type="button"
                                                                     onclick="openAttendanceModal('{{ $appointment->student->uuid }}', '{{ $appointment->student->name }}', '{{ $appointment->date->format('Y-m-d') }}', '{{ $appointment->time->format('H') }}', '{{ $appointment->time->format('i') }}')"
-                                                                    class="text-xs bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded">
+                                                                    class="text-xs bg-teal-600 hover:bg-teal-600 text-white py-1 px-2 rounded">
                                                                     {{ __('dashboard.add_attendance') }}
                                                                 </button>
                                                             </div>
@@ -111,12 +111,12 @@
                     <div class="mt-4">
                         <div class="mb-4">
                             <label for="attendance-date" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.date') }}</label>
-                            <input type="date" id="attendance-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" value="{{ date('Y-m-d') }}" required>
+                            <input type="date" id="attendance-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" value="{{ date('Y-m-d') }}" required>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
                                 <label for="attendance-hour" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.hour') }}</label>
-                                <select id="attendance-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                                <select id="attendance-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 24; $i++)
                                         <option value="{{ $i }}" {{ $i == date('H') ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
                                     @endfor
@@ -124,7 +124,7 @@
                             </div>
                             <div>
                                 <label for="attendance-minute" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.minute') }}</label>
-                                <select id="attendance-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                                <select id="attendance-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 60; $i += 5)
                                         <option value="{{ $i }}" {{ $i == floor(date('i') / 5) * 5 ? 'selected' : '' }}>{{ sprintf('%02d', $i) }}</option>
                                     @endfor
@@ -133,7 +133,7 @@
                         </div>
                         <div class="mb-4">
                             <label for="attendance-status" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.status') }}</label>
-                            <select id="attendance-status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                            <select id="attendance-status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" required>
                                 <option value="attended">{{ __('dashboard.status_attended') }}</option>
                                 <option value="excused">{{ __('dashboard.status_excused') }}</option>
                                 <option value="unexcused">{{ __('dashboard.status_unexcused') }}</option>
@@ -141,14 +141,14 @@
                         </div>
                         <div class="mb-4">
                             <label for="attendance-notes" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.notes') }}</label>
-                            <textarea id="attendance-notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
+                            <textarea id="attendance-notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50"></textarea>
                         </div>
                     </div>
                     <div class="flex justify-between mt-4">
                         <button type="button" onclick="closeAttendanceModal()" class="px-4 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
                             {{ __('dashboard.cancel') }}
                         </button>
-                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                        <button type="submit" class="px-4 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-600">
                             {{ __('dashboard.save') }}
                         </button>
                     </div>
@@ -169,12 +169,12 @@
                     <div class="mt-4">
                         <div class="mb-4">
                             <label for="appointment-date" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.date') }}</label>
-                            <input type="date" id="appointment-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                            <input type="date" id="appointment-date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" required>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
                                 <label for="appointment-hour" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.hour') }}</label>
-                                <select id="appointment-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                                <select id="appointment-hour" name="hour" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 24; $i++)
                                         <option value="{{ $i }}">{{ sprintf('%02d', $i) }}</option>
                                     @endfor
@@ -182,7 +182,7 @@
                             </div>
                             <div>
                                 <label for="appointment-minute" class="mt-2 block text-left text-sm font-medium text-gray-700">{{ __('dashboard.minute') }}</label>
-                                <select id="appointment-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                                <select id="appointment-minute" name="minute" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" required>
                                     @for($i = 0; $i < 60; $i += 5)
                                         <option value="{{ $i }}">{{ sprintf('%02d', $i) }}</option>
                                     @endfor
@@ -191,14 +191,14 @@
                         </div>
                         <div class="mb-4">
                             <label for="appointment-duration" class="mt-1 block w-full text-left text-sm font-medium text-gray-700">{{ __('dashboard.duration') }}</label>
-                            <input type="number" id="appointment-duration" name="duration" min="15" step="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
+                            <input type="number" id="appointment-duration" name="duration" min="15" step="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-300 focus:ring focus:ring-teal-200 focus:ring-opacity-50" required>
                         </div>
                     </div>
                     <div class="flex justify-between mt-4">
                         <button type="button" onclick="closeEditAppointmentModal()" class="px-4 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
                             {{ __('dashboard.cancel') }}
                         </button>
-                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                        <button type="submit" class="px-4 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-600">
                             {{ __('dashboard.save') }}
                         </button>
                     </div>

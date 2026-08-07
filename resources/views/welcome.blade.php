@@ -1,223 +1,465 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ __('homepage.title') }}</title>
+    <meta name="description" content="{{ __('homepage.meta_description') }}">
+    <meta property="og:title" content="{{ __('homepage.og_title') }}">
+    <meta property="og:description" content="{{ __('homepage.og_description') }}">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=fraunces:700|figtree:400,500,600,700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        :root {
+            --text: #134e4a;
+            --text-muted: #3f6864;
+            --text-muted-2: #5f807c;
+            --border: #d5e5e2;
+            --bg-subtle: #f3faf8;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-soft: rgba(15, 118, 110, 0.08);
+            --panel: #ccfbf1;
+            --ok: #059669;
+            --hero-glow: #99f6e4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Figtree', system-ui, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background:
+                radial-gradient(1200px 500px at 50% -10%, rgba(153, 246, 228, 0.45), transparent 60%),
+                radial-gradient(800px 400px at 100% 20%, rgba(204, 251, 241, 0.5), transparent 55%),
+                #fff;
+        }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+        .brand { font-family: 'Fraunces', Georgia, serif; font-weight: 700; letter-spacing: -0.02em; }
+        .brand span { color: var(--primary); }
+        a { color: inherit; }
 
-        <title>{{ __('homepage.title') }}</title>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="icon" href="/favicon.ico" sizes="any">
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 50;
+        }
+        .nav-inner { display: flex; align-items: center; gap: 22px; height: 64px; }
+        .nav-inner .brand { font-size: 1.55rem; margin-right: auto; text-decoration: none; }
+        .nav-inner a:not(.brand):not(.btn) {
+            text-decoration: none;
+            font-size: 15px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .nav-inner a:not(.brand):not(.btn):hover { color: var(--primary); }
+        .nav-lang { margin-left: 4px; }
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 15px;
+            transition: all .15s;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { border: 1px solid var(--border); color: var(--text); background: #fff; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
+        .hero { padding: 72px 0 40px; text-align: center; }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.35rem);
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0f3d3a;
+            animation: fadeUp .7s ease-out both;
+        }
+        .hero h1 em { font-style: normal; color: var(--primary); }
+        .hero p.sub {
+            max-width: 640px;
+            margin: 20px auto 0;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            animation: fadeUp .7s ease-out .08s both;
+        }
+        .hero .ctas {
+            margin-top: 32px;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp .7s ease-out .16s both;
+        }
+        .hero .ctas .btn { padding: 13px 28px; font-size: 16px; }
+        .hero .note {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--text-muted-2);
+            animation: fadeUp .7s ease-out .22s both;
+        }
+        .shot {
+            margin: 52px auto 0;
+            max-width: 980px;
+            padding: 0 24px;
+            animation: fadeUp .8s ease-out .28s both;
+        }
+        .shot img {
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 24px 60px -24px rgba(15, 61, 58, 0.28);
+            display: block;
+            background: #fff;
+        }
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        section { padding: 72px 0; }
+        section.alt {
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .kicker {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        h2.title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-top: 8px;
+            color: #0f3d3a;
+        }
+        p.lead { color: var(--text-muted); margin-top: 10px; max-width: 620px; }
+        .text-center { text-align: center; }
+        .text-center .lead { margin-left: auto; margin-right: auto; }
 
-        <style>
-            .font-display { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.025em; }
-            .font-body { font-family: 'DM Sans', system-ui, sans-serif; }
-            
-            .hero-gradient {
-                background: linear-gradient(160deg, #eef2ff 0%, #f8fafc 55%, #ffffff 100%);
-            }
-            
-            .card-hover {
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-            .card-hover:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
-            }
-            
-            .animate-fade-up {
-                animation: fadeUp 0.8s ease-out forwards;
-                opacity: 0;
-            }
-            .animate-fade-up-delay-1 { animation-delay: 0.1s; }
-            .animate-fade-up-delay-2 { animation-delay: 0.2s; }
-            .animate-fade-up-delay-3 { animation-delay: 0.3s; }
-            .animate-fade-up-delay-4 { animation-delay: 0.4s; }
-            
-            @keyframes fadeUp {
-                from {
-                    opacity: 0;
-                    transform: translateY(20px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-            
-        </style>
-    </head>
-    <body class="antialiased font-body">
-        <!-- Promotional Banner -->
-        <div class="w-full bg-indigo-600 text-white py-2 px-4 text-center text-sm font-medium">
-            <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
-                <span class="text-lg">🎉</span>
-                {{ __('homepage.banner_free_2026') }}
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        @media (max-width: 860px) {
+            .grid { grid-template-columns: 1fr; }
+            .nav-inner a:not(.brand):not(.btn):not(.nav-mobile) { display: none; }
+        }
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -18px rgba(15, 61, 58, 0.25);
+        }
+        .card .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--panel);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 18px;
+        }
+        .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: #0f3d3a; }
+        .card p { font-size: 14.5px; color: var(--text-muted); }
+
+        .compare-wrap { overflow-x: auto; margin-top: 40px; }
+        table.compare {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            min-width: 560px;
+        }
+        .compare th, .compare td {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 14.5px;
+            border-bottom: 1px solid var(--border);
+        }
+        .compare thead th {
+            background: var(--bg-subtle);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+        .compare tr:last-child td { border-bottom: none; }
+        .compare td.yes { color: var(--ok); font-weight: 600; }
+        .compare td.no { color: var(--text-muted-2); }
+        .compare .hq { background: rgba(204, 251, 241, 0.45); font-weight: 600; }
+
+        .plans {
+            display: grid;
+            grid-template-columns: minmax(0, 440px);
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .plan {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+        .plan.featured {
+            border-color: var(--primary);
+            box-shadow: 0 12px 40px -18px rgba(15, 118, 110, 0.35);
+            position: relative;
+        }
+        .plan .tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .plan h3 { font-size: 1.1rem; font-weight: 700; }
+        .plan .price { font-size: 2.2rem; font-weight: 700; margin: 10px 0 2px; color: #0f3d3a; }
+        .plan .price small { font-size: 0.95rem; color: var(--text-muted-2); font-weight: 500; }
+        .plan .price-note { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+        .plan ul { list-style: none; margin: 18px 0 24px; font-size: 14.5px; color: var(--text-muted); }
+        .plan li { padding: 5px 0 5px 26px; position: relative; }
+        .plan li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 16px;
+            height: 16px;
+            background-color: var(--ok);
+            border-radius: 4px;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px no-repeat;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px no-repeat;
+        }
+        .plan .btn { margin-top: auto; text-align: center; }
+
+        footer { border-top: 1px solid var(--border); padding: 32px 0; background: #fff; }
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-muted-2);
+        }
+        .footer-inner .brand { font-size: 1.1rem; text-decoration: none; }
+        .footer-inner a { text-decoration: none; }
+        .footer-inner a:hover { color: var(--primary); }
+        .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-inner">
+            <a href="/" class="brand">klass<span>HQ</span></a>
+            <a href="#features">{{ __('homepage.nav_features') }}</a>
+            <a href="#compare">{{ __('homepage.nav_compare') }}</a>
+            <a href="#pricing">{{ __('homepage.nav_pricing') }}</a>
+            <div class="nav-lang">
+                <x-language-switcher />
+            </div>
+            @auth
+                <a href="{{ url('/dashboard') }}" class="btn btn-outline">{{ __('homepage.nav_dashboard') }}</a>
+            @else
+                <a href="{{ route('login') }}">{{ __('homepage.nav_login') }}</a>
+                <a href="{{ route('register') }}" class="btn btn-primary">{{ __('homepage.get_started') }}</a>
+            @endauth
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>{!! __('homepage.main_headline') !!}</h1>
+            <p class="sub">{{ __('homepage.main_sub') }}</p>
+            <div class="ctas">
+                <a href="{{ route('register') }}" class="btn btn-primary">{{ __('homepage.get_started_free') }}</a>
+                <a href="#features" class="btn btn-outline">{{ __('homepage.learn_more') }}</a>
+            </div>
+            <p class="note">{{ __('homepage.hero_note') }}</p>
+        </div>
+        <div class="shot">
+            <img
+                src="{{ asset('images/screenshot-dashboard.png') }}"
+                alt="{{ __('homepage.screenshot_alt') }}"
+                width="2240"
+                height="1400"
+            >
+        </div>
+    </header>
+
+    <section id="features">
+        <div class="container">
+            <span class="kicker">{{ __('homepage.features_kicker') }}</span>
+            <h2 class="title">{{ __('homepage.features_headline') }}</h2>
+            <p class="lead">{{ __('homepage.features_sub') }}</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">▦</div>
+                    <h3>{{ __('homepage.attendance_headline') }}</h3>
+                    <p>{{ __('homepage.attendance_text') }}</p>
+                </div>
+                <div class="card">
+                    <div class="icon">↗</div>
+                    <h3>{{ __('homepage.progress_headline') }}</h3>
+                    <p>{{ __('homepage.progress_text') }}</p>
+                </div>
+                <div class="card">
+                    <div class="icon">☰</div>
+                    <h3>{{ __('homepage.inventory_headline') }}</h3>
+                    <p>{{ __('homepage.inventory_text') }}</p>
+                </div>
+                <div class="card">
+                    <div class="icon">◎</div>
+                    <h3>{{ __('homepage.waitinglist_headline') }}</h3>
+                    <p>{{ __('homepage.waitinglist_text') }}</p>
+                </div>
+                <div class="card">
+                    <div class="icon">◷</div>
+                    <h3>{{ __('homepage.timetable_headline') }}</h3>
+                    <p>{{ __('homepage.timetable_text') }}</p>
+                </div>
+                <div class="card">
+                    <div class="icon">◆</div>
+                    <h3>{{ __('homepage.students_headline') }}</h3>
+                    <p>{{ __('homepage.students_text') }}</p>
+                </div>
             </div>
         </div>
-        
-        <!-- Hero Section -->
-        <div class="hero-gradient relative overflow-hidden">
-            <!-- Navigation -->
-            @if (Route::has('login'))
-                <nav class="relative z-50">
-                    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center">
-                                <x-application-logo class="h-10 w-auto fill-current text-indigo-700" />
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <livewire:welcome.navigation />
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            @endif
+    </section>
 
-            <!-- Hero Content -->
-            <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-12 pb-12">
-                <div class="text-center max-w-4xl mx-auto">
-                    <h1 class="font-display text-5xl md:text-6xl text-gray-900 leading-tight animate-fade-up">
-                        {{ __('homepage.main_headline') }}
-                    </h1>
-                    
-                    <p class="mt-8 text-xl md:text-2xl text-gray-600 leading-relaxed max-w-2xl mx-auto animate-fade-up animate-fade-up-delay-1">
-                        {{ __('homepage.main_sub') }}
-                    </p>
-                    
-                    <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center animate-fade-up animate-fade-up-delay-2">
-                        <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-indigo-500/30 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-indigo-500/40">
-                            {{ __('homepage.get_started') }}
-                            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg>
-                        </a>
-                        <a href="#features" class="inline-flex items-center justify-center px-8 py-4 bg-white/80 hover:bg-white text-gray-700 font-semibold rounded-full border border-gray-200 transition-all duration-300">
-                            {{ __('homepage.learn_more') }}
-                        </a>
-                    </div>
-                </div>
-                
+    <section id="compare" class="alt">
+        <div class="container">
+            <span class="kicker">{{ __('homepage.compare_kicker') }}</span>
+            <h2 class="title">{{ __('homepage.compare_headline') }}</h2>
+            <p class="lead">{{ __('homepage.compare_sub') }}</p>
+            <div class="compare-wrap">
+                <table class="compare">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th class="hq">klassHQ</th>
+                            <th>{{ __('homepage.compare_excel') }}</th>
+                            <th>{{ __('homepage.compare_notebook') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ __('homepage.compare_row_schedule') }}</td>
+                            <td class="hq yes">{{ __('homepage.compare_yes') }}</td>
+                            <td class="no">{{ __('homepage.compare_manual') }}</td>
+                            <td class="no">{{ __('homepage.compare_paper') }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('homepage.compare_row_attendance') }}</td>
+                            <td class="hq yes">{{ __('homepage.compare_yes') }}</td>
+                            <td class="no">{{ __('homepage.compare_manual') }}</td>
+                            <td class="no">{{ __('homepage.compare_paper') }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('homepage.compare_row_progress') }}</td>
+                            <td class="hq yes">{{ __('homepage.compare_yes') }}</td>
+                            <td class="no">{{ __('homepage.compare_scattered') }}</td>
+                            <td class="no">{{ __('homepage.compare_paper') }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('homepage.compare_row_inventory') }}</td>
+                            <td class="hq yes">{{ __('homepage.compare_yes') }}</td>
+                            <td class="no">{{ __('homepage.compare_manual') }}</td>
+                            <td class="no">{{ __('homepage.compare_no') }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('homepage.compare_row_waiting') }}</td>
+                            <td class="hq yes">{{ __('homepage.compare_yes') }}</td>
+                            <td class="no">{{ __('homepage.compare_no') }}</td>
+                            <td class="no">{{ __('homepage.compare_no') }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('homepage.compare_row_access') }}</td>
+                            <td class="hq yes">{{ __('homepage.compare_anywhere') }}</td>
+                            <td class="no">{{ __('homepage.compare_one_device') }}</td>
+                            <td class="no">{{ __('homepage.compare_one_place') }}</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
+    </section>
 
-        <!-- Features Section -->
-        <section id="features" class="py-12 bg-white">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                <div class="text-center mb-10">
-                    <h2 class="font-display text-3xl md:text-4xl text-gray-900">
-                        {{ __('homepage.features_headline') }}
-                    </h2>
-                    <p class="mt-4 text-xl text-gray-500">
-                        {{ __('homepage.features_sub') }}
-                    </p>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Feature 1: Attendance -->
-                    <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200">
-                        <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-7 h-7 stroke-indigo-600">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">{{ __('homepage.attendance_headline') }}</h3>
-                        <p class="text-gray-600 leading-relaxed">
-                            {{ __('homepage.attendance_text') }}
-                        </p>
-                    </div>
-
-                    <!-- Feature 2: Progress -->
-                    <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200">
-                        <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-7 h-7 stroke-indigo-600">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">{{ __('homepage.progress_headline') }}</h3>
-                        <p class="text-gray-600 leading-relaxed">
-                            {{ __('homepage.progress_text') }}
-                        </p>
-                    </div>
-
-                    <!-- Feature 3: Inventory -->
-                    <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200">
-                        <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-7 h-7 stroke-indigo-600">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">{{ __('homepage.inventory_headline') }}</h3>
-                        <p class="text-gray-600 leading-relaxed">
-                            {{ __('homepage.inventory_text') }}
-                        </p>
-                    </div>
-
-                    <!-- Feature 4: Waiting List -->
-                    <div class="card-hover p-8 bg-slate-50 rounded-2xl border border-slate-200">
-                        <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="w-7 h-7 stroke-indigo-600">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">{{ __('homepage.waitinglist_headline') }}</h3>
-                        <p class="text-gray-600 leading-relaxed">
-                            {{ __('homepage.waitinglist_text') }}
-                        </p>
-                    </div>
+    <section id="pricing">
+        <div class="container">
+            <div class="text-center">
+                <span class="kicker">{{ __('homepage.pricing_kicker') }}</span>
+                <h2 class="title">{{ __('homepage.pricing_headline') }}</h2>
+                <p class="lead">{{ __('homepage.pricing_sub') }}</p>
+            </div>
+            <div class="plans">
+                <div class="plan featured">
+                    <span class="tag">{{ __('homepage.pricing_tag') }}</span>
+                    <h3>klassHQ</h3>
+                    <div class="price">{{ __('homepage.pricing_amount') }} <small>{{ __('homepage.pricing_period') }}</small></div>
+                    <p class="price-note">{{ __('homepage.pricing_note') }}</p>
+                    <ul>
+                        <li>{{ __('homepage.pricing_li_students') }}</li>
+                        <li>{{ __('homepage.pricing_li_attendance') }}</li>
+                        <li>{{ __('homepage.pricing_li_inventory') }}</li>
+                        <li>{{ __('homepage.pricing_li_waiting') }}</li>
+                        <li>{{ __('homepage.pricing_li_languages') }}</li>
+                    </ul>
+                    <a href="{{ route('register') }}" class="btn btn-primary">{{ __('homepage.get_started') }}</a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- CTA Section -->
-        <section class="py-12 bg-indigo-600 relative overflow-hidden">
-            <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
-                <h2 class="font-display text-3xl md:text-4xl text-white mb-6">
-                    {{ __('homepage.cta_headline') }}
-                </h2>
-                <p class="text-xl text-indigo-100 mb-10">
-                    {{ __('homepage.cta_text') }}
-                </p>
-                <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-10 py-5 bg-white hover:bg-gray-50 text-indigo-600 font-bold text-lg rounded-full shadow-xl transition-all duration-300 hover:scale-105">
-                    {{ __('homepage.get_started') }}
-                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                </a>
+    <footer>
+        <div class="container footer-inner">
+            <a href="/" class="brand">klass<span>HQ</span></a>
+            <span>{{ __('homepage.footer_tagline') }}</span>
+            <div class="footer-links">
+                <a href="{{ route('pages.roadmap') }}">{{ __('homepage.footer_roadmap') }}</a>
+                <a href="{{ route('pages.imprint') }}">{{ __('homepage.footer_imprint') }}</a>
+                <a href="{{ route('pages.privacy') }}">{{ __('homepage.footer_privacy') }}</a>
+                <a href="{{ route('pages.terms') }}">{{ __('homepage.footer_terms') }}</a>
             </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="py-12 bg-gray-50 border-t border-gray-100">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="flex items-center gap-3">
-                        <x-application-logo class="h-8 w-auto fill-current text-gray-400" />
-                        <span class="text-sm text-gray-500">{{ __('homepage.copyright') }}</span>
-                    </div>
-                    
-                    <div class="flex items-center gap-6 text-sm">
-                        <a href="{{ route('pages.roadmap') }}" class="text-gray-500 hover:text-gray-700 transition-colors font-medium">
-                            {{ __('homepage.footer_roadmap') }}
-                        </a>
-                        <a href="{{ route('pages.imprint') }}" class="text-gray-500 hover:text-gray-700 transition-colors">
-                            {{ __('homepage.footer_imprint') }}
-                        </a>
-                        <a href="{{ route('pages.privacy') }}" class="text-gray-500 hover:text-gray-700 transition-colors">
-                            {{ __('homepage.footer_privacy') }}
-                        </a>
-                        <a href="{{ route('pages.terms') }}" class="text-gray-500 hover:text-gray-700 transition-colors">
-                            {{ __('homepage.footer_terms') }}
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </body>
+            <div>{{ __('homepage.copyright') }}</div>
+        </div>
+    </footer>
+</body>
 </html>

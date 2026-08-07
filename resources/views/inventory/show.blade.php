@@ -28,7 +28,7 @@
                         </div>
                         <button
                             type="button"
-                            class="inline-flex items-center px-3 py-1 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150"
+                            class="inline-flex items-center px-3 py-1 bg-teal-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition ease-in-out duration-150"
                             onclick="document.getElementById('edit-inventory-modal').classList.remove('hidden')"
                         >
                             {{ __('inventory.edit') }}
@@ -37,7 +37,7 @@
                     <div class="mt-4">
                         <button
                             type="button"
-                            class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150"
+                            class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition ease-in-out duration-150"
                             onclick="document.getElementById('add-lending-modal').classList.remove('hidden')"
                         >
                             {{ __('inventory.add_lending') }}
@@ -68,7 +68,7 @@
                                 @foreach ($lendings as $lending)
                                     <tr>
                                         <td class="px-6 py-4 whitespace-nowrap">
-                                            <a href="{{ route('students.show', $lending->student->uuid) }}" class="text-indigo-600 hover:text-indigo-900">
+                                            <a href="{{ route('students.show', $lending->student->uuid) }}" class="text-teal-600 hover:text-teal-900">
                                                 {{ $lending->student->name }}
                                             </a>
                                         </td>
@@ -93,7 +93,7 @@
                                             @if($lending->status === 'active')
                                                 <button
                                                     type="button"
-                                                    class="text-indigo-600 hover:text-indigo-900"
+                                                    class="text-teal-600 hover:text-teal-900"
                                                     onclick="openReturnModal('{{ $lending->uuid }}')"
                                                 >
                                                     {{ __('inventory.return') }}
@@ -125,7 +125,7 @@
 
                             <div class="mb-4">
                                 <label for="student_id" class="block text-sm font-medium text-gray-700">{{ __('inventory.student') }}</label>
-                                <select id="student_id" name="student_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                <select id="student_id" name="student_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm" required>
                                     <option value="">{{ __('inventory.select_student') }}</option>
                                     @foreach(App\Models\Student::orderBy('name')->get() as $student)
                                         <option value="{{ $student->id }}">{{ $student->name }}</option>
@@ -138,7 +138,7 @@
 
                             <div class="mb-4">
                                 <label for="start_date" class="block text-sm font-medium text-gray-700">{{ __('inventory.start_date') }}</label>
-                                <input type="date" name="start_date" id="start_date" value="{{ date('Y-m-d') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                <input type="date" name="start_date" id="start_date" value="{{ date('Y-m-d') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm" required>
                                 @error('start_date')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -146,7 +146,7 @@
 
                             <div class="mb-4">
                                 <label for="end_date" class="block text-sm font-medium text-gray-700">{{ __('inventory.end_date') }}</label>
-                                <input type="date" name="end_date" id="end_date" value="{{ date('Y-m-d', strtotime('+1 month')) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                <input type="date" name="end_date" id="end_date" value="{{ date('Y-m-d', strtotime('+1 month')) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm" required>
                                 @error('end_date')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -155,14 +155,14 @@
                             <div class="flex justify-end mt-4 space-x-3">
                                 <button 
                                     type="button" 
-                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
                                     onclick="document.getElementById('add-lending-modal').classList.add('hidden')"
                                 >
                                     {{ __('inventory.cancel') }}
                                 </button>
                                 <button 
                                     type="submit" 
-                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
                                 >
                                     {{ __('inventory.create_lending') }}
                                 </button>
@@ -190,7 +190,7 @@
                             
                             <div class="mb-4">
                                 <label for="name" class="block text-sm font-medium text-gray-700">{{ __('inventory.name') }}</label>
-                                <input type="text" name="name" id="name" value="{{ old('name', $inventory->name) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                <input type="text" name="name" id="name" value="{{ old('name', $inventory->name) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm" required>
                                 @error('name')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -198,7 +198,7 @@
                             
                             <div class="mb-4">
                                 <label for="description" class="block text-sm font-medium text-gray-700">{{ __('inventory.description') }}</label>
-                                <textarea name="description" id="description" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">{{ old('description', $inventory->description) }}</textarea>
+                                <textarea name="description" id="description" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm">{{ old('description', $inventory->description) }}</textarea>
                                 @error('description')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
@@ -215,7 +215,7 @@
                                         </label>
                                     </div>
                                 @endif
-                                <input type="file" name="image" id="edit_image" accept=".jpg,.jpeg,.png" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                                <input type="file" name="image" id="edit_image" accept=".jpg,.jpeg,.png" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
                                 <p class="mt-1 text-xs text-gray-500">{{ __('inventory.image_help') }}</p>
                                 @error('image')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -225,14 +225,14 @@
                             <div class="flex justify-end mt-4 space-x-3">
                                 <button 
                                     type="button" 
-                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
                                     onclick="document.getElementById('edit-inventory-modal').classList.add('hidden')"
                                 >
                                     {{ __('inventory.cancel') }}
                                 </button>
                                 <button 
                                     type="submit" 
-                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
                                 >
                                     {{ __('inventory.update_inventory') }}
                                 </button>
@@ -278,20 +278,20 @@
 
                             <div class="mb-4">
                                 <label for="return_comment" class="block text-sm font-medium text-gray-700">{{ __('inventory.return_comment') }}</label>
-                                <textarea name="return_comment" id="return_comment" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="{{ __('inventory.return_comment_placeholder') }}"></textarea>
+                                <textarea name="return_comment" id="return_comment" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm" placeholder="{{ __('inventory.return_comment_placeholder') }}"></textarea>
                             </div>
 
                             <div class="flex justify-end mt-4 space-x-3">
                                 <button
                                     type="button"
-                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
                                     onclick="document.getElementById('return-lending-modal').classList.add('hidden')"
                                 >
                                     {{ __('inventory.cancel') }}
                                 </button>
                                 <button
                                     type="submit"
-                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
                                 >
                                     {{ __('inventory.confirm_return') }}
                                 </button>
@@ -341,7 +341,7 @@
                         {{ __('inventory.delete') }}
                     </button>
                 </form>
-                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('delete-inventory-modal').classList.add('hidden')">
+                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="document.getElementById('delete-inventory-modal').classList.add('hidden')">
                     {{ __('inventory.cancel') }}
                 </button>
             </div>
