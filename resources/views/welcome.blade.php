@@ -461,5 +461,8 @@
             <div>{{ __('homepage.copyright') }}</div>
         </div>
     </footer>
+
+    {{-- No Livewire component on this page, so assets (incl. Alpine for the language dropdown) must be injected manually --}}
+    @livewireScripts
 </body>
 </html>
