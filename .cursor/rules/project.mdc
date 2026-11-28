@@ -17,7 +17,7 @@ klassHQ ist eine Schülerverwaltung für Musikschulen, Nachhilfelehrer und Kursa
 
 ## Git
 
-- Dieses Projekt gehört **bergcoder** – niemals die lokale Git-Config ändern
+- Git-Identität und Remotes sind lokal konfiguriert und dürfen nicht verändert werden
 
 ## Code-Style
 
